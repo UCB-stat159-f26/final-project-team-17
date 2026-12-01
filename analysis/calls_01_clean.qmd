@@ -52,10 +52,10 @@ The columns we use:
 | `CreateDatetime` | When the call was created (milliseconds since 1970, in UTC) |
 | `Call_Type` | What the call was about, for example `CFS 415E - Noise Disturbance` |
 | `Source` | How the call started: telephone, 911, online, or by an officer |
-| `Priority` | Priority level given by dispatch |
 
-The other columns (address, ZIP code, disposition) are not needed for our
-two questions.
+We also keep `Priority` in the clean table but do not use it. The other
+columns (address, ZIP code, disposition) are not needed for our two
+questions.
 
 ```{r}
 #| label: missing-values
@@ -75,8 +75,9 @@ call would be shifted by 7 to 8 hours.
 
 Two checks that the conversion is right:
 
-1. The first call in the table should be just after midnight on
-   January 1, 2021 in Berkeley time, because the Hub's data starts in 2021.
+1. The first call in the table should fall at a sensible local time. If the
+   table starts at the beginning of a year, we expect it just after
+   midnight on January 1 in Berkeley time.
 2. The quietest hour should be in the middle of the night, not at lunch time.
 
 ```{r}
@@ -127,15 +128,12 @@ cat("Complete months:", nrow(monthly), "\n")
 cat("Calls per month: lowest", min(monthly$calls), "and highest", max(monthly$calls), "\n")
 ```
 
-The snapshot ends part-way through a day. The days just before the end can
-also still change: we downloaded the table once before, on November 17, and
-by December 1 the last three full days before November 17 had each gained 3
-or 4 late calls. Everything up to October 31 differed by fewer than 20 calls
-out of about 357,000.
-
-To stay on the safe side we keep whole months only: **January 1, 2021 to
-October 31, 2026** (70 months). Monthly totals in that range are steady
-(between about 4,300 and 5,800 calls), so there are no gaps in the data.
+The snapshot ends part-way through November 30, so the last complete day is
+November 29. We do not know how quickly BPD finishes entering the calls of
+the most recent days, so to stay on the safe side we keep whole months only:
+**January 1, 2021 to October 31, 2026** (70 months). This is a cautious
+choice, not a necessary one. Monthly totals in that range are steady
+(between about 4,300 and 5,800 calls), so we see no sign of missing months.
 
 ```{r}
 #| label: clean

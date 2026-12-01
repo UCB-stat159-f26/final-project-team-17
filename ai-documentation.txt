@@ -26,6 +26,11 @@ What I used it for
     comparing every number in the text with the output, and writing the
     same analysis a second time in Python to confirm that both versions
     give the same numbers (the Python version is not in this repository).
+  - An independent review by a second AI agent, which recomputed the numbers
+    from the raw file. After that review the AI added the tables for calls
+    per day, for each year and for evening / late night in
+    calls_03_day_night.qmd, and rewrote several conclusions that said more
+    than the data supports.
 
   The research questions and the choice of dataset are my own.
 

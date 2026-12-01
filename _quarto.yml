@@ -2,8 +2,12 @@ project:
   type: website
   output-dir: _site
   render:
+    # Listed one by one because the order matters: 02 and 03 read the file
+    # that 01 writes.
     - index.qmd
-    - analysis/*.qmd
+    - analysis/calls_01_clean.qmd
+    - analysis/calls_02_hourly.qmd
+    - analysis/calls_03_day_night.qmd
 
 website:
   title: "Berkeley Police Data - STAT 159 Team 17"

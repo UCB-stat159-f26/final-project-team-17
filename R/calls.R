@@ -15,7 +15,7 @@ OFFICER_SOURCES <- c("Officer Initiated", "On View", "Traffic Stop")
 # Sources that mean the call came from outside the department.
 PUBLIC_SOURCES <- c(
   "Telephone", "911 Call", "OnLine", "Cellular",
-  "Voice over Internet Protocol", "CHP Transfer", "Alarm"
+  "Voice over Internet Protocol", "CHP Transfer", "CHP", "Alarm"
 )
 
 OTHER_TYPES <- "All other types"
@@ -230,13 +230,17 @@ label_period <- function(hour, day_start = 6, day_end = 18) {
 #' @param lat,lon Latitude and longitude of the place. Default: Berkeley.
 #' @param tz Local time zone of the place, used to find the calendar day.
 #' @return Character vector: "Day" if the call was made between sunrise and
-#'   sunset on its local calendar day, otherwise "Night".
+#'   sunset on its local calendar day, otherwise "Night". Missing times give
+#'   NA.
 label_sun_period <- function(created_utc, lat = BERKELEY_LAT, lon = BERKELEY_LON, tz = PACIFIC) {
   local_date <- as_date(with_tz(created_utc, tz))
+  if (all(is.na(local_date))) {
+    return(rep(NA_character_, length(created_utc)))
+  }
   # Ask for local time: with tz = "UTC" the evening sunset falls on the next
   # UTC date and suncalc returns the previous evening's sunset instead.
   sun <- suncalc::getSunlightTimes(
-    date = unique(local_date), lat = lat, lon = lon,
+    date = unique(local_date[!is.na(local_date)]), lat = lat, lon = lon,
     keep = c("sunrise", "sunset"), tz = tz
   )
   row <- match(local_date, sun$date)

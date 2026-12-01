@@ -61,10 +61,10 @@ test_that("split_call_type handles values without CFS or without a separator", {
 })
 
 test_that("classify_source groups the sources", {
-  source <- c("Telephone", "911 Call", "Officer Initiated", "On View", "Other", NA)
+  source <- c("Telephone", "911 Call", "CHP", "Officer Initiated", "On View", "Other", NA)
   expect_equal(
     classify_source(source),
-    c("Public", "Public", "Officer", "Officer", "Unknown", "Unknown")
+    c("Public", "Public", "Public", "Officer", "Officer", "Unknown", "Unknown")
   )
 })
 
@@ -178,6 +178,26 @@ test_that("label_sun_period follows the seasons in Berkeley", {
     tz = "UTC"
   )
   expect_equal(label_sun_period(times), c("Day", "Day", "Night", "Day", "Night", "Night"))
+})
+
+test_that("label_sun_period returns NA for missing times", {
+  times <- as.POSIXct(c("2025-06-21 19:00", NA), tz = "UTC")
+  expect_equal(label_sun_period(times), c("Day", NA))
+  expect_equal(label_sun_period(as.POSIXct(NA, tz = "UTC")), NA_character_)
+})
+
+test_that("label_sun_period is right just before and after sunset", {
+  # Sunset in Berkeley on 2025-06-21 is at about 8:35 pm local = 03:35 UTC.
+  times <- as.POSIXct(c("2025-06-22 03:25", "2025-06-22 03:45"), tz = "UTC")
+  expect_equal(label_sun_period(times), c("Day", "Night"))
+})
+
+test_that("clean_calls gives hour 1 to both 1 am hours on the day clocks go back", {
+  raw <- make_raw()
+  # 2025-11-02: 1:30 am PDT is 08:30 UTC, 1:30 am PST is 09:30 UTC.
+  raw$CreateDatetime <- c(ms("2025-11-02 08:30"), NA, ms("2025-11-02 09:30"), ms("2025-11-02 10:30"))
+  clean <- clean_calls(raw, "2025-11-02", "2025-11-02")
+  expect_equal(clean$hour, c(1L, 1L, 2L))
 })
 
 test_that("type_shares matches a small example worked out by hand", {

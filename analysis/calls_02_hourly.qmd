@@ -176,14 +176,17 @@ kable(block_share, digits = 1)
 * From 10 am to 4 pm the level is high and fairly flat, between about 9.4
   and 10.5 calls per hour. There are two near-equal high points, at 1 pm and
   4 pm (both about 10.5), with a small dip at 2 pm and 3 pm.
-* After 5 pm the number falls slowly. It is still above 6 per hour at 11 pm
-  and keeps falling until 5 am.
+* After 5 pm the number falls slowly to about 7 per hour at 8 pm, stays
+  near that level until 10 pm (with a small rise at 9 pm), and then falls
+  through the night until 5 am.
 
 The busiest hour has about five times as many calls as the quietest hour.
 The confidence intervals in the table are narrow (at most about ±0.2 calls),
 so with almost six years of data the averages are precise. Single days still
-differ a lot, as the shaded band shows. About 62% of all calls arrive in the
-12 hours from 6 am to 6 pm.
+differ a lot, as the shaded band shows. The band is the spread of single
+days (`p10` to `p90`), not the confidence interval. The confidence interval
+is too narrow to see at this scale. About 62% of all calls arrive in the 12
+hours from 6 am to 6 pm.
 
 ### Is the pattern real, or could it be chance?
 
@@ -332,7 +335,7 @@ fig_day_type <- ggplot(day_type_profile, aes(x = hour, y = mean, colour = day_ty
                       labels = c(Weekday = "Weekdays (Mon-Fri)", Weekend = "Weekends (Sat-Sun)")) +
   scale_x_hours() +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
-  labs(title = "Weekdays are busier in the daytime, weekends after midnight",
+  labs(title = "Weekdays are busier by day, weekends by night",
        y = "Average calls per hour") +
   theme_report()
 
@@ -369,10 +372,10 @@ fig_heat
   weekend days.
 * On **weekdays** the daytime is clearly busier: about 11 calls per hour at
   midday, against about 8 on weekends.
-* On **weekends** the hours after midnight are busier: about 7 calls at
-  midnight on weekends, against about 4.4 on weekdays. The heat map shows
-  that these are the early hours of Saturday and Sunday, that is, Friday
-  night and Saturday night.
+* On **weekends** the night is busier, from 7 pm until about 4 am. The gap
+  is largest after midnight: about 7 calls at midnight on weekends, against
+  about 4.4 on weekdays. The heat map shows that these are the early hours
+  of Saturday and Sunday, that is, Friday night and Saturday night.
 * Weekend mornings start later. At 8 am weekends have about 5 calls,
   weekdays about 8.
 
@@ -447,13 +450,13 @@ daily cycle.
 1. **Lowest before dawn.** About 2 calls per hour at 5 am.
 2. **Fast rise in the morning.** From about 3 calls at 6 am to about 9 at 9 am.
 3. **High plateau from 10 am to 4 pm.** About 9.4 to 10.5 calls per hour,
-   five times the 5 am level. About 62% of all calls arrive between 6 am and
-   6 pm.
+   four to five times the 5 am level. About 62% of all calls arrive between
+   6 am and 6 pm.
 4. **Slow decline in the evening.** Still more than 6 calls per hour at 11 pm.
 
 The pattern holds for calls from the public alone, in each of the six years,
 and on both weekdays and weekends. Weekends shift it later: fewer calls in
-the morning and more after midnight.
+the morning and more in the evening and after midnight.
 
 ## Limits
 
@@ -465,5 +468,9 @@ the morning and more after midnight.
   time of the event.
 * About a quarter of calls are started by officers. Their timing reflects
   patrol activity. We show public calls separately for that reason.
-* The data starts in January 2021, when COVID-19 rules were still in place.
-  The yearly curves suggest this did not change the hourly shape.
+* The data starts in January 2021. We cannot say whether the pattern was
+  the same before that.
+* We average over the whole year. We did not look at seasons, although
+  later sunsets in summer could move the evening part of the curve.
+* We compared 1 pm with 4 am only as one clear example of a busy hour and a
+  quiet hour.

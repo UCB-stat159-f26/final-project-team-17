@@ -21,7 +21,8 @@ Plan:
 2. Compare their day share and night share.
 3. Look at which types lean most towards the night or the day.
 4. Repeat for calls from the public only.
-5. Check that the answer does not depend on how "night" is defined.
+5. Check that the answer does not depend on how "night" is defined, and
+   look at the evening and the late night separately.
 
 ```{r}
 #| label: setup
@@ -72,6 +73,9 @@ Two things to keep in mind when reading this list:
 * **Wireless 911** seems to describe how the call arrived (a 911 call from a
   mobile phone), not what the problem was. BPD does not publish a definition
   of each call type, so this reading is our own.
+* We write call types exactly as they appear in the data. Some are
+  abbreviations, such as `Susp. Circ.` and `Susp. Person` (we read these as
+  suspicious circumstances and suspicious person) and `PC Violation`.
 
 ## 2. Day share and night share
 
@@ -161,15 +165,84 @@ fig_diff
 * **Noise Disturbance** changes the most. It is under 1% of daytime calls
   and about 8.6% of night calls, roughly ten times the share.
 * **Audible Alarm** and **Traffic Stop** also take a clearly larger share at
-  night (about +3.8 and +2.8 points).
+  night (about +3.8 and +2.8 points). Traffic stops are started by officers,
+  so this shows when officers make stops.
 * **Security Check**, **Parking Violation**, **Theft** and **Advice** take a
   larger share in the day (between about -1.5 and -2.8 points).
 * **Disturbance**, **Wireless 911** and **Welfare Check** change little
   (less than 1 point each).
 
-None of the ten intervals includes zero, so each of these differences is
-larger than what day-to-day variation would produce. Some are still small in
+None of the ten intervals includes zero. The intervals only describe random
+variation from one day to the next. They do not cover slower changes from
+year to year, which we check next. Some differences are also small in
 practical terms, such as +0.5 points for Disturbance.
+
+### Shares and actual numbers
+
+A share can fall at night simply because other types (noise, alarms) take up
+more of the night. To see what happens in actual numbers, the table shows
+the average number of calls per calendar day in the 12 day hours and in the
+12 night hours.
+
+```{r}
+#| label: calls-per-day
+n_days <- n_distinct(calls$date)
+
+per_day <- shares |>
+  transmute(
+    call_label,
+    day_calls_per_day = day_n / n_days,
+    night_calls_per_day = night_n / n_days,
+    night_to_day = night_calls_per_day / day_calls_per_day
+  )
+
+write_csv(per_day, here("results", "calls_types_per_day.csv"))
+kable(per_day, digits = 2)
+```
+
+In actual numbers, only **Noise Disturbance** (about 0.9 calls per day in
+the day hours, 5.5 in the night hours) and **Audible Alarm** (4.8 and 5.5)
+have more calls at night. Traffic Stop is almost level (5.6 and 5.3). Every
+other type has fewer calls at night. Theft, for example, drops from about
+4.8 to 1.7 calls per day, so its lower night share is a real drop and not
+only an effect of the other types growing.
+
+### Is the difference the same in every year?
+
+```{r}
+#| label: by-year
+by_year <- calls |>
+  mutate(year = year(date)) |>
+  group_split(year) |>
+  map(\(one_year) {
+    type_shares(one_year, top_types) |>
+      transmute(call_label, year = one_year$year[1], diff_pp)
+  }) |>
+  bind_rows() |>
+  pivot_wider(names_from = year, values_from = diff_pp)
+
+year_columns <- as.matrix(by_year[, -1])
+by_year <- by_year |>
+  mutate(same_direction_every_year = apply(sign(year_columns), 1, \(signs) n_distinct(signs) == 1))
+
+write_csv(by_year, here("results", "calls_types_by_year.csv"))
+kable(by_year, digits = 2)
+```
+
+The table shows night share minus day share for each year (2026 is January
+to October).
+
+* Eight of the ten types keep the same direction in all six years: Noise
+  Disturbance, Audible Alarm and Traffic Stop are always higher at night;
+  Security Check, Parking Violation, Theft, Advice and Welfare Check are
+  always higher in the day.
+* **Disturbance** and **Wireless 911** change sign in one year each. Their
+  differences are small and not stable, so we treat them as "about the same
+  in both periods".
+* The sizes move from year to year. Security Check goes from -5.4 points in
+  2021 to -0.9 in 2024, and Traffic Stop from +3.9 in 2022 to +1.1 in 2026.
+  Both are officer-initiated, so this probably reflects changes in police
+  activity. Noise Disturbance stays between +6.4 and +8.8.
 
 ### The top-10 list itself changes
 
@@ -201,8 +274,14 @@ kable(ranks)
 
 In the day the list is led by Security Check. At night Disturbance is first
 and Noise Disturbance is second, although Noise Disturbance is not even in
-the daytime top 10. Parking Violation, Advice and Aid to Citizen drop out of
-the top 10 at night. Suspicious Circumstances and Suspicious Person come in.
+the daytime top 10. Parking Violation and Advice are clearly lower at night
+(Parking Violation falls from 4.3% to 1.6%), and `Susp. Circ.` is clearly
+higher (2.3% of day calls, 4.2% of night calls).
+
+The last places should not be read closely. In both lists the types around
+rank 10 are almost tied, within 0.05 percentage points of each other (Theft,
+`Susp. Person` and Aid to Citizen at night; Aid to Citizen and Trespassing
+in the day). Which of them is "in the top 10" is a matter of chance.
 
 ### A test of independence
 
@@ -224,16 +303,21 @@ cat("Cramér's V =", round(v, 2), "\n")
 
 tibble(
   item = c("chi_square", "dof", "p_value", "cramers_v"),
-  value = c(independence_test$statistic, independence_test$parameter, independence_test$p.value, v)
+  value = c(
+    round(independence_test$statistic, 1), independence_test$parameter,
+    format.pval(independence_test$p.value), round(v, 4)
+  )
 ) |>
   write_csv(here("results", "calls_types_chi_square.csv"))
 ```
 
 The test clearly rejects independence. As in RQ1, the p-value should not be
 read literally: calls are not fully independent of each other and the sample
-is very large. Cramér's V of about 0.24 is the more useful number. It says
-the link between call type and period is moderate. The mix of calls changes
-at night, but day and night are not two completely different worlds.
+is very large. Cramér's V of about 0.24 is the more useful number. By the
+usual rule of thumb (0.1 small, 0.3 medium) the link between call type and
+period is small to medium. The mix of calls changes at night, but day and
+night are not two completely different worlds. The value also depends on how
+the types are grouped (here: ten types plus "all other types").
 
 ## 3. Which types lean most towards night or day?
 
@@ -298,10 +382,15 @@ fig_lean
 Names are as BPD writes them, including the spelling "Suspicoius Vehicle".
 The number in brackets is the number of calls of that type.
 
-* **Night-leaning types** are about noise and things that look suspicious:
-  Loud Report and Noise Disturbance (about 86-87% at night), then the
-  "Suspicoius Vehicle" type (72%), Suspicious Circumstances and Audible
-  Alarm (both about 53-54%).
+* **Night-leaning types** are mostly about noise and things that look
+  suspicious: Loud Report and Noise Disturbance (about 86-87% at night),
+  then "Suspicoius Vehicle" (72%), `Susp. Circ.` and Audible Alarm (both
+  about 53-54%). Family Disturbance, Unknown Injuries and Traffic Stop are
+  close to half (48-50%). Traffic Stop is officer-initiated.
+* The data has two suspicious-vehicle types with different codes:
+  "Suspicoius Vehicle" (code 1196, 72% at night) and `Susp. Vehicle` (code
+  SUSVEH, 45% at night). We do not know how BPD decides between them, so we
+  keep them apart and do not read much into the 72%.
 * **Day-leaning types** are mostly routine tasks and reports:
   Transportation, Abandoned Vehicle, PC Violation, Parking Violation,
   Identity Theft, Found Property, Lost Property and Stolen Vehicle. Less
@@ -351,8 +440,14 @@ The picture for public calls is the same where the types overlap:
 * Disturbance and Wireless 911 are the same in both periods. Their intervals
   include zero.
 
-So the main result is not caused by officer-initiated calls. Among public
-calls the link is slightly stronger (Cramér's V about 0.26).
+So for Noise Disturbance, Audible Alarm, Theft and Advice the result does
+not come from officer-initiated calls. Welfare Check is more clearly a
+daytime type here (-1.1 points) than in the table for all calls. This check
+says nothing about Security Check, Traffic Stop and Parking Violation,
+because those are mostly officer-initiated and are not in the public top 10.
+
+Cramér's V is about 0.26 here. It should not be compared directly with the
+0.24 above, because the ten types are not the same.
 
 ## 5. Does the definition of "night" matter?
 
@@ -394,25 +489,88 @@ kable(robust, digits = 2)
 ```
 
 The table shows night share minus day share (percentage points) under each
-definition. Every type keeps the same direction, and the sizes are close.
-Noise Disturbance is the largest change under all three. Audible Alarm rises
-a little more with the alternative definitions. The answer does not depend
-on where exactly we draw the line.
+definition. All ten types keep the same direction, and Noise Disturbance is
+the largest change under all three. (The "all other types" row is fixed by
+the other rows, because the differences add up to zero.) The sizes do move:
+Audible Alarm rises from +3.8 to between +4.6 and +5.1, Theft goes from -1.9
+to about -2.4, and the small Disturbance difference shrinks from +0.5 to
+about +0.2. We only computed intervals for the main definition. The
+direction of the answer does not depend on where exactly we draw the line.
+
+### Evening and late night
+
+"Night" joins two different parts of the day: the evening (6 pm to
+midnight), when most people are awake, and the late night (midnight to
+6 am). The table shows the share of each type in the three parts.
+
+```{r}
+#| label: three-parts
+three_parts <- calls |>
+  mutate(
+    part = case_when(
+      hour >= 6 & hour < 18 ~ "day_pct",
+      hour >= 18 ~ "evening_pct",
+      .default = "late_night_pct"
+    ),
+    call_label = if_else(call_label %in% top_types, call_label, OTHER_TYPES),
+    call_label = factor(call_label, levels = c(top_types, OTHER_TYPES))
+  ) |>
+  count(part, call_label) |>
+  group_by(part) |>
+  mutate(percent = 100 * n / sum(n)) |>
+  ungroup() |>
+  select(-n) |>
+  pivot_wider(names_from = part, values_from = percent)
+
+write_csv(three_parts, here("results", "calls_types_three_parts.csv"))
+
+calls |>
+  mutate(part = case_when(
+    hour >= 6 & hour < 18 ~ "Day (6 am - 6 pm)",
+    hour >= 18 ~ "Evening (6 pm - midnight)",
+    .default = "Late night (midnight - 6 am)"
+  )) |>
+  count(part, name = "calls") |>
+  mutate(percent_of_all_calls = 100 * calls / sum(calls)) |>
+  kable(digits = 1, format.args = list(big.mark = ","))
+
+kable(three_parts, digits = 1)
+```
+
+The two halves of the night are not alike:
+
+* **Audible Alarm** is mainly a late-night type: 4.7% of day calls, 6.4% of
+  evening calls and 13.2% of late-night calls.
+* **Noise Disturbance** is high in both halves (7.5% in the evening, 10.9%
+  late at night) and under 1% in the day.
+* **Theft**, **Parking Violation** and **Advice** fall step by step. Theft
+  goes from 4.6% in the day to 3.5% in the evening and 0.9% late at night.
+* **Disturbance**, **Wireless 911**, **Security Check** and **Traffic Stop**
+  have about the same share in the evening and late at night.
+
+So a single "night" number hides part of the story, most of all for Audible
+Alarm and Theft.
 
 ## Answer to RQ2
 
 The most common call types are not the same in the day and at night.
 
-1. **Night is about noise, alarms and stops.** Noise Disturbance goes from
-   under 1% of daytime calls to about 8.6% of night calls. Audible Alarm
-   goes from 4.7% to 8.5% and Traffic Stop from 5.4% to 8.2%.
-2. **Day is about routine and reported matters.** Security Check, Parking
-   Violation, Theft and Advice each take a larger share in the day.
-3. **Some types do not depend on the clock.** Disturbance, Wireless 911 and
-   Welfare Check have nearly the same share in both periods.
-4. The link between call type and period is moderate (Cramér's V about
-   0.24). The result holds for public calls alone and for other definitions
-   of night.
+1. **Night has far more noise and alarm calls.** Noise Disturbance goes from
+   under 1% of daytime calls to about 8.6% of night calls, and Audible Alarm
+   from 4.7% to 8.5% (13% after midnight). These are the only two of the ten
+   types with more calls at night in actual numbers. Both results hold in
+   every year and for public calls alone.
+2. **Theft and Advice are daytime types.** Their share and their actual
+   number both fall at night, in every year and for public calls alone.
+3. **Officer-initiated types follow police activity.** Traffic Stop takes a
+   larger share at night (5.4% to 8.2%), Security Check and Parking
+   Violation a larger share in the day. These tell us when officers do
+   these tasks, and their size changes a lot from year to year.
+4. **Disturbance and Wireless 911 do not depend on the clock.** Their
+   differences are under half a point and change sign between years.
+5. Overall the link between call type and period is small to medium
+   (Cramér's V about 0.24). The direction of each difference stays the same
+   under three definitions of night.
 
 ## Limits
 
@@ -423,6 +581,8 @@ The most common call types are not the same in the day and at night.
   daytime even if the event happened at night.
 * Officer-initiated types (Security Check, Traffic Stop) reflect when
   officers do those tasks. Section 4 removes them.
-* We compare shares. A type with a higher share at night can still have
-  fewer calls at night in absolute numbers, because the night has fewer
-  calls overall.
+* We mostly compare shares. A type with a higher share at night can still
+  have fewer calls at night in actual numbers, because the night has fewer
+  calls overall. Section 2 gives the actual numbers for the top 10.
+* The bootstrap intervals describe day-to-day variation only. The yearly
+  table shows that some differences also drift over the years.
