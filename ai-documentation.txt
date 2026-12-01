@@ -1,0 +1,57 @@
+AI documentation - STAT 159 Project 3, Team 17
+================================================
+
+Each team member describes their own AI use below.
+
+
+Xiaoyang Yan - Calls for Service (RQ1 and RQ2)
+----------------------------------------------
+
+Tool and version
+  Claude Code (desktop app), model Claude Fable 5.2, on December 1, 2026.
+  An earlier Claude Code session on November 17, 2026 was used for a first
+  look at the data and a draft of my proposal answers.
+
+What I used it for
+  - Reading the Project 3 instructions and listing the deliverables.
+  - Downloading the Calls for Service table from the Transparency Hub.
+  - Writing the helper functions in R/ (calls.R, download.R, plotting.R)
+    and their tests in tests/testthat/test-calls.R.
+  - Writing the code and a first draft of the text for the three notebooks:
+    analysis/calls_01_clean.qmd, calls_02_hourly.qmd and
+    calls_03_day_night.qmd.
+  - Writing the first version of environment.yml, Makefile, _quarto.yml,
+    index.qmd and .gitignore.
+  - Checking the work: running the tests, rendering the notebooks,
+    comparing every number in the text with the output, and writing the
+    same analysis a second time in Python to confirm that both versions
+    give the same numbers (the Python version is not in this repository).
+
+  The research questions and the choice of dataset are my own.
+
+Primary prompts (translated from Chinese)
+  1. "Visit https://stat159.berkeley.edu/fall-2026/. I am about to do
+     Project 3, a group project. I will send you our group's topics."
+  2. "Dataset: Calls for Service Data. RQ1: How does the number of calls for
+     service vary by hour of day in Berkeley? RQ2: How do the most common
+     types of calls for service differ between daytime and nighttime in
+     Berkeley? This is my topic."
+  3. I gave it the link to our team repository.
+  4. I pasted the full Project 3 instructions.
+  5. "I want to use R. Does it affect me what the others use?"
+
+Where it was applied
+  All files listed above. The AI chose the specific methods (bootstrap by
+  day, chi-square tests, Cramer's V, the sunrise/sunset check) and wrote the
+  code and the first draft of the notebook text.
+
+What I did myself
+  [Xiaoyang: fill this in before submitting - for example which parts you
+  read and checked, what you changed, and what you rewrote in your own
+  words.]
+
+
+Other team members
+------------------
+
+[Add your own section here.]

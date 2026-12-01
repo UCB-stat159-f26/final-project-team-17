@@ -1,0 +1,11 @@
+rank,day_type,day_percent,night_type,night_percent
+1,Security Check,11.2,Disturbance,9.1
+2,Disturbance,8.6,Noise Disturbance,8.6
+3,Traffic Stop,5.4,Audible Alarm,8.5
+4,Welfare Check,5.1,Security Check,8.3
+5,Audible Alarm,4.7,Traffic Stop,8.2
+6,Theft,4.6,Wireless 911,4.8
+7,Wireless 911,4.4,Welfare Check,4.4
+8,Parking Violation,4.3,Susp. Circ.,4.2
+9,Advice,3.8,Theft,2.7
+10,Aid to Citizen,2.6,Susp. Person,2.7

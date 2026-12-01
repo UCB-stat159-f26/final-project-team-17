@@ -1,0 +1,11 @@
+item,value
+snapshot_rows,361972
+rows_without_timestamp,82
+first_date,2021-01-01
+last_date,2026-10-31
+days,2130
+calls_kept,357483
+calls_per_day,167.8
+call_types,135
+percent_public,75.2
+percent_officer,24.8

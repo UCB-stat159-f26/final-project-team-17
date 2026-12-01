@@ -1,0 +1,237 @@
+---
+title: "Calls for Service: getting the data ready"
+author: "Xiaoyang Yan"
+---
+
+This notebook takes the raw *Calls for Service* table from the
+[Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search)
+and turns it into the clean table used by the next two notebooks:
+
+* `calls_02_hourly.qmd`: how the number of calls changes by hour of day (RQ1)
+* `calls_03_day_night.qmd`: how the most common call types differ between day and night (RQ2)
+
+Each row of the table is one **call for service**: a request for police
+service. It can come from the public (phone, 911, online report) or be
+started by an officer (for example a traffic stop). A call is not the same
+thing as a crime. Many calls are alarms, welfare checks or parking problems.
+
+```{r}
+#| label: setup
+#| message: false
+library(tidyverse)
+library(here)
+library(knitr)
+
+source(here("R", "calls.R"))
+
+raw_path <- here("data", "raw", "calls_for_service_raw.csv.gz")
+clean_path <- here("data", "processed", "calls_clean.csv.gz")
+dir.create(here("data", "processed"), showWarnings = FALSE)
+dir.create(here("results"), showWarnings = FALSE)
+```
+
+## 1. Load the raw snapshot
+
+The file in `data/raw` is a snapshot downloaded on **December 1, 2026**
+with `scripts/download_calls.R`. BPD adds new calls every day, so we keep a
+fixed snapshot in the repository. That way everyone who runs the notebooks
+gets the same numbers.
+
+```{r}
+#| label: load-raw
+raw <- read_csv(raw_path, col_types = cols(.default = col_character()))
+cat(format(nrow(raw), big.mark = ","), "rows,", ncol(raw), "columns\n")
+kable(head(raw, 5))
+```
+
+The columns we use:
+
+| Column | Meaning |
+|---|---|
+| `Incident_Number` | ID of the call |
+| `CreateDatetime` | When the call was created (milliseconds since 1970, in UTC) |
+| `Call_Type` | What the call was about, for example `CFS 415E - Noise Disturbance` |
+| `Source` | How the call started: telephone, 911, online, or by an officer |
+| `Priority` | Priority level given by dispatch |
+
+The other columns (address, ZIP code, disposition) are not needed for our
+two questions.
+
+```{r}
+#| label: missing-values
+raw |>
+  summarise(across(everything(), \(column) sum(is.na(column)))) |>
+  pivot_longer(everything(), names_to = "column", values_to = "missing values") |>
+  mutate(percent = round(100 * `missing values` / nrow(raw), 2)) |>
+  kable()
+```
+
+## 2. Time zone
+
+This step matters most for our questions, because both are about the hour
+of day. `CreateDatetime` is stored in UTC. Berkeley is 8 hours behind UTC in
+winter and 7 hours behind in summer. If we skipped the conversion, every
+call would be shifted by 7 to 8 hours.
+
+Two checks that the conversion is right:
+
+1. The first call in the table should be just after midnight on
+   January 1, 2021 in Berkeley time, because the Hub's data starts in 2021.
+2. The quietest hour should be in the middle of the night, not at lunch time.
+
+```{r}
+#| label: time-zone-check
+local_time <- to_pacific(raw$CreateDatetime)
+utc_time <- with_tz(local_time, "UTC")
+
+quietest_hour <- function(time) {
+  hours <- hour(time[!is.na(time)])
+  as.integer(names(which.min(table(hours))))
+}
+
+cat("First call, read as UTC:     ", format(min(utc_time, na.rm = TRUE), "%Y-%m-%d %H:%M:%S %Z"), "\n")
+cat("First call, Berkeley time:   ", format(min(local_time, na.rm = TRUE), "%Y-%m-%d %H:%M:%S %Z"), "\n")
+cat("Quietest hour, read as UTC:  ", hour_label(quietest_hour(utc_time)), "\n")
+cat("Quietest hour, Berkeley time:", hour_label(quietest_hour(local_time)), "\n")
+```
+
+Both checks pass. In Berkeley time the first call is a few minutes after
+midnight on January 1, 2021, and the quietest hour is before dawn. Read as
+UTC, the quietest hour would be around noon, which is not believable.
+
+## 3. Which days to keep
+
+We only want **complete days**. If the last day of the snapshot stops in the
+morning, its night hours would look too quiet.
+
+```{r}
+#| label: last-days
+cat("Last call in the snapshot (Berkeley time):",
+    format(max(local_time, na.rm = TRUE), "%Y-%m-%d %H:%M:%S"), "\n")
+cat("Rows with no timestamp:", sum(is.na(local_time)), "\n")
+
+tibble(date = as_date(local_time)) |>
+  filter(!is.na(date)) |>
+  count(date, name = "calls") |>
+  slice_tail(n = 10) |>
+  kable()
+```
+
+```{r}
+#| label: monthly-totals
+monthly <- tibble(month = floor_date(as_date(local_time), "month")) |>
+  filter(!is.na(month), month <= as.Date("2026-10-01")) |>
+  count(month, name = "calls")
+
+cat("Complete months:", nrow(monthly), "\n")
+cat("Calls per month: lowest", min(monthly$calls), "and highest", max(monthly$calls), "\n")
+```
+
+The snapshot ends part-way through a day. The days just before the end can
+also still change: we downloaded the table once before, on November 17, and
+by December 1 the last three full days before November 17 had each gained 3
+or 4 late calls. Everything up to October 31 differed by fewer than 20 calls
+out of about 357,000.
+
+To stay on the safe side we keep whole months only: **January 1, 2021 to
+October 31, 2026** (70 months). Monthly totals in that range are steady
+(between about 4,300 and 5,800 calls), so there are no gaps in the data.
+
+```{r}
+#| label: clean
+first_date <- "2021-01-01"
+last_date <- "2026-10-31"
+
+calls <- clean_calls(raw, first_date, last_date)
+n_days <- as.integer(as.Date(last_date) - as.Date(first_date)) + 1
+
+cat(format(nrow(calls), big.mark = ","), "calls on", format(n_days, big.mark = ","), "days:",
+    round(nrow(calls) / n_days, 1), "per day\n")
+kable(head(calls, 5))
+```
+
+## 4. Who started the call
+
+About one call in four is started by an officer, not by a member of the
+public. These calls tell us when police are active, which is a different
+thing from when the public asks for help. We keep a `source_group` column so
+that later notebooks can look at the two groups separately.
+
+```{r}
+#| label: source-table
+calls |>
+  mutate(source = replace_na(source, "(missing)")) |>
+  count(source_group, source, name = "calls") |>
+  arrange(source_group, desc(calls)) |>
+  kable(format.args = list(big.mark = ","))
+```
+
+```{r}
+#| label: source-share
+group_share <- calls |>
+  count(source_group, name = "calls") |>
+  mutate(percent = round(100 * calls / sum(calls), 1))
+
+kable(group_share, format.args = list(big.mark = ","))
+```
+
+## 5. Call types
+
+The raw call type looks like `CFS 415E - Noise Disturbance`. We split it
+into a code (`415E`) and a readable label (`Noise Disturbance`). A few rare
+values have no ` - ` separator; for those the whole text is used as the
+label. Two labels appear under two different codes each. Because the
+analysis uses the label, those are counted together.
+
+```{r}
+#| label: call-types
+codes_per_label <- calls |>
+  distinct(call_label, call_code) |>
+  count(call_label, name = "codes")
+
+cat("Different call types:", n_distinct(calls$call_label), "\n")
+cat("Labels shared by more than one code:", sum(codes_per_label$codes > 1), "\n")
+
+calls |>
+  count(call_label, name = "calls", sort = TRUE) |>
+  mutate(percent = round(100 * calls / sum(calls), 1)) |>
+  slice_head(n = 15) |>
+  kable(format.args = list(big.mark = ","))
+```
+
+## 6. Save
+
+The clean table goes to `data/processed/calls_clean.csv.gz`. The other
+notebooks start from this file, so they do not have to repeat the steps
+above.
+
+```{r}
+#| label: save
+save_clean_calls(calls, clean_path)
+
+percent_of <- function(group) group_share$percent[group_share$source_group == group]
+
+summary_table <- tibble(
+  item = c(
+    "snapshot_rows", "rows_without_timestamp", "first_date", "last_date", "days",
+    "calls_kept", "calls_per_day", "call_types", "percent_public", "percent_officer"
+  ),
+  value = as.character(c(
+    nrow(raw), sum(is.na(local_time)), first_date, last_date, n_days,
+    nrow(calls), round(nrow(calls) / n_days, 1), n_distinct(calls$call_label),
+    percent_of("Public"), percent_of("Officer")
+  ))
+)
+write_csv(summary_table, here("results", "calls_cleaning_summary.csv"))
+kable(summary_table)
+```
+
+## Summary of cleaning decisions
+
+* Times are converted from UTC to Berkeley time (`America/Los_Angeles`),
+  which also takes care of daylight saving time.
+* Rows with no timestamp are dropped (a tiny share of the table).
+* Only complete months are kept: January 2021 to October 2026.
+* Calls are grouped by who started them: `Public`, `Officer` or `Unknown`.
+* Call types are split into a code and a readable label. We do not merge
+  types by hand, so "Disturbance" and "Noise Disturbance" stay separate.

@@ -1,0 +1,29 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - analysis/*.qmd
+
+website:
+  title: "Berkeley Police Data - STAT 159 Team 17"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: "Calls for Service"
+        menu:
+          - href: analysis/calls_01_clean.qmd
+            text: "1. Getting the data ready"
+          - href: analysis/calls_02_hourly.qmd
+            text: "2. RQ1: calls by hour of day"
+          - href: analysis/calls_03_day_night.qmd
+            text: "3. RQ2: call types, day and night"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+
+execute:
+  warning: false

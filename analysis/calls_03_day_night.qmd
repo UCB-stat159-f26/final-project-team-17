@@ -1,0 +1,428 @@
+---
+title: "RQ2: How do the most common call types differ between day and night?"
+author: "Xiaoyang Yan"
+---
+
+This notebook uses the clean table made in `calls_01_clean.qmd`
+(January 2021 to October 2026).
+
+**Definitions**
+
+* **Day** is 6:00 am to 5:59 pm. **Night** is 6:00 pm to 5:59 am. Both are
+  12 hours long. Section 5 checks other definitions.
+* The **share** of a call type is its percent of all calls in that period.
+  We compare shares, not raw counts, because the day has many more calls
+  than the night (see RQ1). With raw counts almost every type would look
+  "more common in the day".
+
+Plan:
+
+1. Find the 10 most common call types overall.
+2. Compare their day share and night share.
+3. Look at which types lean most towards the night or the day.
+4. Repeat for calls from the public only.
+5. Check that the answer does not depend on how "night" is defined.
+
+```{r}
+#| label: setup
+#| message: false
+library(tidyverse)
+library(here)
+library(knitr)
+
+source(here("R", "calls.R"))
+source(here("R", "plotting.R"))
+
+dir.create(here("figures"), showWarnings = FALSE)
+dir.create(here("results"), showWarnings = FALSE)
+
+calls <- load_clean_calls(here("data", "processed", "calls_clean.csv.gz")) |>
+  mutate(period = label_period(hour, day_start = 6, day_end = 18))
+
+calls |>
+  count(period, name = "calls") |>
+  mutate(percent = 100 * calls / sum(calls)) |>
+  kable(digits = 1, format.args = list(big.mark = ","))
+```
+
+## 1. The 10 most common call types
+
+```{r}
+#| label: top-types
+top_n_types <- 10
+
+overall <- calls |>
+  group_by(call_label) |>
+  summarise(calls = n(), percent_started_by_officers = 100 * mean(source_group == "Officer")) |>
+  mutate(percent_of_all_calls = 100 * calls / sum(calls)) |>
+  slice_max(calls, n = top_n_types) |>
+  relocate(percent_of_all_calls, .after = calls)
+
+top_types <- overall$call_label
+
+cat("The top", top_n_types, "types cover", round(sum(overall$percent_of_all_calls), 1), "% of all calls\n")
+kable(overall, digits = c(0, 0, 1, 0), format.args = list(big.mark = ","))
+```
+
+Two things to keep in mind when reading this list:
+
+* **Security Check** and **Traffic Stop** are almost always started by
+  officers. About half of **Parking Violation** calls are too. Their timing
+  shows when officers do these tasks.
+* **Wireless 911** seems to describe how the call arrived (a 911 call from a
+  mobile phone), not what the problem was. BPD does not publish a definition
+  of each call type, so this reading is our own.
+
+## 2. Day share and night share
+
+`type_shares()` gives the share of each type within the day and within the
+night. `diff_pp` is the night share minus the day share, in percentage
+points. `ratio` is the night share divided by the day share.
+
+`share_diff_ci()` gives a 95% bootstrap confidence interval for each
+difference. As in RQ1 we resample whole days (2,000 times, seed 159).
+
+```{r}
+#| label: day-night-shares
+shares <- type_shares(calls, top_types)
+intervals <- share_diff_ci(calls, top_types, n_boot = 2000, seed = 159)
+
+comparison <- shares |>
+  left_join(select(intervals, call_label, low, high), by = "call_label") |>
+  mutate(ratio = night_pct / day_pct)
+
+write_csv(comparison, here("results", "calls_types_day_night.csv"))
+kable(comparison, digits = 2, format.args = list(big.mark = ","))
+```
+
+```{r}
+#| label: fig-day-night
+#| fig-cap: "Share of day calls and share of night calls for the 10 most common call types."
+#| fig-width: 8
+#| fig-height: 4.6
+plot_data <- comparison |>
+  filter(call_label != OTHER_TYPES) |>
+  mutate(
+    call_label = fct_reorder(call_label, diff_pp),
+    leans = if_else(diff_pp > 0, "Night", "Day")
+  )
+
+share_points <- plot_data |>
+  select(call_label, Day = day_pct, Night = night_pct) |>
+  pivot_longer(c(Day, Night), names_to = "period", values_to = "percent")
+
+fig_share <- ggplot(plot_data, aes(y = call_label)) +
+  geom_segment(aes(x = day_pct, xend = night_pct, yend = call_label), colour = "#c3c2b7", linewidth = 1) +
+  geom_point(data = share_points, aes(x = percent, colour = period), size = 3) +
+  scale_colour_manual(
+    values = REPORT_COLORS[c("Day", "Night")],
+    labels = c(Day = "Day (6 am - 6 pm)", Night = "Night (6 pm - 6 am)")
+  ) +
+  scale_x_continuous(limits = c(0, 13), breaks = seq(0, 12, by = 2)) +
+  labs(title = "The 10 most common call types: share of calls in the day and at night",
+       x = "Percent of calls in that period", y = NULL) +
+  theme_report() +
+  theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = GRID, linewidth = 0.4))
+
+ggsave(here("figures", "calls_types_day_night.png"), fig_share, width = 8, height = 4.6, dpi = 200)
+fig_share
+```
+
+```{r}
+#| label: fig-difference
+#| fig-cap: "Night share minus day share for the 10 most common call types. The black bars are 95% bootstrap intervals."
+#| fig-width: 8
+#| fig-height: 4.6
+fig_diff <- ggplot(plot_data, aes(y = call_label)) +
+  geom_col(aes(x = diff_pp, fill = leans), width = 0.55) +
+  geom_errorbar(aes(xmin = low, xmax = high), width = 0.25, colour = INK, orientation = "y") +
+  geom_vline(xintercept = 0, colour = INK_SOFT) +
+  geom_text(
+    aes(x = if_else(diff_pp > 0, high + 0.3, low - 0.3), label = sprintf("%+.1f", diff_pp),
+        hjust = if_else(diff_pp > 0, 0, 1)),
+    size = 3.4, colour = INK
+  ) +
+  scale_fill_manual(
+    values = REPORT_COLORS[c("Day", "Night")],
+    labels = c(Day = "Larger share in the day", Night = "Larger share at night")
+  ) +
+  scale_x_continuous(limits = c(-5, 10), breaks = seq(-4, 10, by = 2)) +
+  labs(title = "Night share minus day share, with 95% interval",
+       x = "Difference (percentage points)", y = NULL) +
+  theme_report() +
+  theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = GRID, linewidth = 0.4))
+
+ggsave(here("figures", "calls_types_difference.png"), fig_diff, width = 8, height = 4.6, dpi = 200)
+fig_diff
+```
+
+**What changes between day and night**
+
+* **Noise Disturbance** changes the most. It is under 1% of daytime calls
+  and about 8.6% of night calls, roughly ten times the share.
+* **Audible Alarm** and **Traffic Stop** also take a clearly larger share at
+  night (about +3.8 and +2.8 points).
+* **Security Check**, **Parking Violation**, **Theft** and **Advice** take a
+  larger share in the day (between about -1.5 and -2.8 points).
+* **Disturbance**, **Wireless 911** and **Welfare Check** change little
+  (less than 1 point each).
+
+None of the ten intervals includes zero, so each of these differences is
+larger than what day-to-day variation would produce. Some are still small in
+practical terms, such as +0.5 points for Disturbance.
+
+### The top-10 list itself changes
+
+```{r}
+#| label: ranks
+rank_in_period <- function(which_period) {
+  calls |>
+    filter(period == which_period) |>
+    count(call_label, name = "calls") |>
+    mutate(percent = round(100 * calls / sum(calls), 1)) |>
+    slice_max(calls, n = top_n_types) |>
+    mutate(rank = row_number()) |>
+    select(rank, call_label, percent)
+}
+
+ranks <- rank_in_period("Day") |>
+  rename(day_type = call_label, day_percent = percent) |>
+  left_join(
+    rank_in_period("Night") |> rename(night_type = call_label, night_percent = percent),
+    by = "rank"
+  )
+
+write_csv(ranks, here("results", "calls_types_rank_day_night.csv"))
+
+cat("Only in the day top 10:  ", paste(sort(setdiff(ranks$day_type, ranks$night_type)), collapse = ", "), "\n")
+cat("Only in the night top 10:", paste(sort(setdiff(ranks$night_type, ranks$day_type)), collapse = ", "), "\n")
+kable(ranks)
+```
+
+In the day the list is led by Security Check. At night Disturbance is first
+and Noise Disturbance is second, although Noise Disturbance is not even in
+the daytime top 10. Parking Violation, Advice and Aid to Citizen drop out of
+the top 10 at night. Suspicious Circumstances and Suspicious Person come in.
+
+### A test of independence
+
+A chi-square test asks whether call type (the 10 types plus "all other
+types") and period (day or night) are independent. **Cramér's V** turns the
+chi-square value into a number between 0 (no link) and 1 (perfect link) that
+does not grow with the sample size.
+
+```{r}
+#| label: independence-test
+count_table <- as.matrix(shares[, c("day_n", "night_n")])
+rownames(count_table) <- shares$call_label
+
+independence_test <- chisq.test(count_table)
+independence_test
+
+v <- cramers_v(count_table)
+cat("Cramér's V =", round(v, 2), "\n")
+
+tibble(
+  item = c("chi_square", "dof", "p_value", "cramers_v"),
+  value = c(independence_test$statistic, independence_test$parameter, independence_test$p.value, v)
+) |>
+  write_csv(here("results", "calls_types_chi_square.csv"))
+```
+
+The test clearly rejects independence. As in RQ1, the p-value should not be
+read literally: calls are not fully independent of each other and the sample
+is very large. Cramér's V of about 0.24 is the more useful number. It says
+the link between call type and period is moderate. The mix of calls changes
+at night, but day and night are not two completely different worlds.
+
+## 3. Which types lean most towards night or day?
+
+The top 10 is a short list. Here we look at every call type with at least
+1,000 calls and ask: what percent of this type's calls happen at night? Over
+all calls the answer is about 38%. A type far above that leans towards the
+night, and a type far below it leans towards the day.
+
+```{r}
+#| label: night-percent
+min_calls <- 1000
+night_share_all <- 100 * mean(calls$period == "Night")
+
+by_type <- calls |>
+  group_by(call_label) |>
+  summarise(calls = n(), night_percent = 100 * mean(period == "Night")) |>
+  filter(calls >= min_calls) |>
+  arrange(night_percent)
+
+write_csv(by_type, here("results", "calls_types_night_percent.csv"))
+
+cat(nrow(by_type), "call types have at least", format(min_calls, big.mark = ","), "calls\n")
+cat("Overall,", round(night_share_all, 1), "% of calls happen at night\n")
+
+extremes <- bind_rows(slice_head(by_type, n = 8), slice_tail(by_type, n = 8))
+kable(extremes, digits = 1, format.args = list(big.mark = ","))
+```
+
+```{r}
+#| label: fig-night-percent
+#| fig-cap: "Percent of calls made at night, for the 8 most day-leaning and 8 most night-leaning call types with at least 1,000 calls."
+#| fig-width: 8
+#| fig-height: 5.6
+fig_lean <- extremes |>
+  mutate(
+    type_label = paste0(call_label, " (", format(calls, big.mark = ",", trim = TRUE), ")"),
+    type_label = fct_reorder(type_label, night_percent),
+    leans = if_else(night_percent > night_share_all, "Night", "Day")
+  ) |>
+  ggplot(aes(y = type_label, colour = leans)) +
+  geom_segment(aes(x = night_share_all, xend = night_percent, yend = type_label), linewidth = 1) +
+  geom_point(aes(x = night_percent), size = 3) +
+  geom_vline(xintercept = night_share_all, colour = INK_SOFT) +
+  geom_text(
+    aes(x = if_else(leans == "Night", night_percent + 2, night_percent - 2),
+        label = paste0(round(night_percent), "%"), hjust = if_else(leans == "Night", 0, 1)),
+    size = 3.4, colour = INK
+  ) +
+  annotate("text", x = night_share_all + 1.5, y = 4.5, hjust = 0, size = 3.4, colour = INK_SOFT,
+           lineheight = 0.95, label = paste0("All calls:\n", round(night_share_all), "% at night")) +
+  scale_colour_manual(values = REPORT_COLORS[c("Day", "Night")], guide = "none") +
+  scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, by = 20)) +
+  labs(title = "The 8 most day-leaning and 8 most night-leaning call types",
+       x = "Percent of this type's calls made at night (6 pm - 6 am)", y = NULL) +
+  theme_report() +
+  theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = GRID, linewidth = 0.4))
+
+ggsave(here("figures", "calls_types_night_percent.png"), fig_lean, width = 8, height = 5.6, dpi = 200)
+fig_lean
+```
+
+Names are as BPD writes them, including the spelling "Suspicoius Vehicle".
+The number in brackets is the number of calls of that type.
+
+* **Night-leaning types** are about noise and things that look suspicious:
+  Loud Report and Noise Disturbance (about 86-87% at night), then the
+  "Suspicoius Vehicle" type (72%), Suspicious Circumstances and Audible
+  Alarm (both about 53-54%).
+* **Day-leaning types** are mostly routine tasks and reports:
+  Transportation, Abandoned Vehicle, PC Violation, Parking Violation,
+  Identity Theft, Found Property, Lost Property and Stolen Vehicle. Less
+  than a quarter of each of these happen at night.
+
+Several day-leaning types are reports of something found out later (a stolen
+car, identity theft, lost property). The time of the call is when the person
+reported it, which is usually in the daytime. It does not tell us when the
+event happened.
+
+## 4. Calls from the public only
+
+Security Check and Traffic Stop are officer-initiated, so their day and
+night shares reflect police activity. Here we repeat the comparison using
+only calls that came from the public, with the top 10 public call types.
+
+```{r}
+#| label: public-only
+public_calls <- filter(calls, source_group == "Public")
+public_top <- public_calls |>
+  count(call_label, name = "calls") |>
+  slice_max(calls, n = top_n_types) |>
+  pull(call_label)
+
+public_shares <- type_shares(public_calls, public_top)
+public_comparison <- public_shares |>
+  left_join(
+    select(share_diff_ci(public_calls, public_top, n_boot = 2000, seed = 159), call_label, low, high),
+    by = "call_label"
+  ) |>
+  mutate(ratio = night_pct / day_pct)
+
+write_csv(public_comparison, here("results", "calls_types_day_night_public.csv"))
+
+cat(format(nrow(public_calls), big.mark = ","), "public calls,",
+    round(100 * mean(public_calls$period == "Night"), 1), "% at night\n")
+cat("Cramér's V =", round(cramers_v(public_shares[, c("day_n", "night_n")]), 2), "\n")
+kable(public_comparison, digits = 2, format.args = list(big.mark = ","))
+```
+
+The picture for public calls is the same where the types overlap:
+
+* Noise Disturbance and Audible Alarm take a much larger share at night
+  (about +9.8 and +4.5 points). Suspicious Circumstances also rises (+2.7).
+* Theft, Advice, Welfare Check and Trespassing take a larger share in the
+  day.
+* Disturbance and Wireless 911 are the same in both periods. Their intervals
+  include zero.
+
+So the main result is not caused by officer-initiated calls. Among public
+calls the link is slightly stronger (Cramér's V about 0.26).
+
+## 5. Does the definition of "night" matter?
+
+The 6 am / 6 pm split is simple but arbitrary. We try two other definitions:
+
+* **7 am to 7 pm** as day.
+* **Sunrise to sunset** in Berkeley on each date (computed with the
+  `suncalc` package). In June the day is then almost 15 hours long, in
+  December about 9.5 hours.
+
+```{r}
+#| label: robustness
+definitions <- list(
+  "6 am - 6 pm (main)" = calls$period,
+  "7 am - 7 pm" = label_period(calls$hour, 7, 19),
+  "sunrise - sunset" = label_sun_period(calls$created_utc)
+)
+
+robust <- map(definitions, \(labels) type_shares(mutate(calls, period = labels), top_types)$diff_pp) |>
+  as_tibble() |>
+  mutate(call_label = shares$call_label, .before = 1)
+
+write_csv(robust, here("results", "calls_types_robustness.csv"))
+
+tibble(
+  definition = names(definitions),
+  percent_of_calls_at_night = map_dbl(definitions, \(labels) 100 * mean(labels == "Night"))
+) |>
+  kable(digits = 1)
+
+agreement <- 100 * mean(definitions[["sunrise - sunset"]] == calls$period)
+cat("Sunrise/sunset and 6 am/6 pm agree for", round(agreement, 1), "% of calls\n")
+
+same_direction <- apply(sign(as.matrix(robust[, -1])), 1, \(signs) n_distinct(signs) == 1)
+cat("Types whose difference has the same sign under all three definitions:",
+    sum(same_direction), "of", nrow(robust), "\n")
+
+kable(robust, digits = 2)
+```
+
+The table shows night share minus day share (percentage points) under each
+definition. Every type keeps the same direction, and the sizes are close.
+Noise Disturbance is the largest change under all three. Audible Alarm rises
+a little more with the alternative definitions. The answer does not depend
+on where exactly we draw the line.
+
+## Answer to RQ2
+
+The most common call types are not the same in the day and at night.
+
+1. **Night is about noise, alarms and stops.** Noise Disturbance goes from
+   under 1% of daytime calls to about 8.6% of night calls. Audible Alarm
+   goes from 4.7% to 8.5% and Traffic Stop from 5.4% to 8.2%.
+2. **Day is about routine and reported matters.** Security Check, Parking
+   Violation, Theft and Advice each take a larger share in the day.
+3. **Some types do not depend on the clock.** Disturbance, Wireless 911 and
+   Welfare Check have nearly the same share in both periods.
+4. The link between call type and period is moderate (Cramér's V about
+   0.24). The result holds for public calls alone and for other definitions
+   of night.
+
+## Limits
+
+* A call type is the label given by dispatch when the call comes in. It can
+  be wrong or incomplete, and it is not a confirmed crime.
+* The time is when the call was created. For reports made after the fact
+  (theft, stolen vehicle, identity theft), people tend to report in the
+  daytime even if the event happened at night.
+* Officer-initiated types (Security Check, Traffic Stop) reflect when
+  officers do those tasks. Section 4 removes them.
+* We compare shares. A type with a higher share at night can still have
+  fewer calls at night in absolute numbers, because the night has fewer
+  calls overall.

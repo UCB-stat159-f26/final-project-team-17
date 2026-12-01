@@ -1,0 +1,17 @@
+---
+title: "Berkeley Police Data"
+subtitle: "STAT 159 Final Project, Team 17"
+---
+
+::: {.callout-note}
+This page is a placeholder. The team's main narrative will go here.
+:::
+
+This site presents our analysis of data from the
+[Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search).
+
+## Calls for Service (Xiaoyang Yan)
+
+1. [Getting the data ready](analysis/calls_01_clean.qmd)
+2. [RQ1: How does the number of calls for service vary by hour of day?](analysis/calls_02_hourly.qmd)
+3. [RQ2: How do the most common call types differ between day and night?](analysis/calls_03_day_night.qmd)
