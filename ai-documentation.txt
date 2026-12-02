@@ -31,6 +31,8 @@ What I used it for
     per day, for each year and for evening / late night in
     calls_03_day_night.qmd, and rewrote several conclusions that said more
     than the data supports.
+  - Explaining the methods and the results to me in Chinese, step by step
+    (a study page for myself; it is not part of this repository).
 
   The research questions and the choice of dataset are my own.
 
