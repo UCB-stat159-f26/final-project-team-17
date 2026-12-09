@@ -31,6 +31,9 @@ What I used it for
     per day, for each year and for evening / late night in
     calls_03_day_night.qmd, and rewrote several conclusions that said more
     than the data supports.
+  - Simplifying the functions in R/ after comparing them with the tidyverse
+    style guide (December 9). All result tables and figures were checked to
+    be identical before and after the change.
   - Explaining the methods and the results to me in Chinese, step by step
     (a study page for myself; it is not part of this repository).
 
@@ -46,6 +49,13 @@ Primary prompts (translated from Chinese)
   3. I gave it the link to our team repository.
   4. I pasted the full Project 3 instructions.
   5. "I want to use R. Does it affect me what the others use?"
+  6. (December 9) "I don't want the code to be bad. Look at how other people
+     write code that is concise but easy to read. Accuracy must not be
+     sacrificed."
+  7. "Check the instructor's requirements for this project and what the
+     course wants us to learn, and make sure the project meets them."
+  8. "The assignment should be entirely in English."
+  9. "Commit when needed, and keep commit messages short and clear."
 
 Where it was applied
   All files listed above. The AI chose the specific methods (bootstrap by
