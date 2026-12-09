@@ -10,7 +10,7 @@ Research questions:
 
 | Folder | Contents |
 |---|---|
-| `analysis/` | Three Quarto notebooks, run in this order: `calls_01_clean.qmd` (cleaning), `calls_02_hourly.qmd` (RQ1), `calls_03_day_night.qmd` (RQ2) |
+| `analysis/` | Four Quarto notebooks, run in this order: `calls_01_clean.qmd` (cleaning), `calls_02_hourly.qmd` (RQ1), `calls_03_day_night.qmd` (RQ2), `calls_04_robustness.qmd` (RQ2 checks). `_metadata.yml` folds the code on these pages |
 | `R/` | Functions used by the notebooks: `calls.R` (analysis), `plotting.R` (figure style), `download.R` (data download) |
 | `tests/` | `testthat` tests for the functions in `R/` |
 | `data/raw/` | Snapshot of the BPD table, downloaded on December 1, 2026 |

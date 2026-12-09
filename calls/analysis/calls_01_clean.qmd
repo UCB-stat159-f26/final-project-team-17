@@ -5,10 +5,11 @@ author: "Xiaoyang Yan"
 
 This notebook takes the raw *Calls for Service* table from the
 [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search)
-and turns it into the clean table used by the next two notebooks:
+and turns it into the clean table used by the next three notebooks:
 
 * `calls_02_hourly.qmd`: how the number of calls changes by hour of day (RQ1)
 * `calls_03_day_night.qmd`: how the most common call types differ between day and night (RQ2)
+* `calls_04_robustness.qmd`: checks of the RQ2 answer
 
 Each row of the table is one **call for service**: a request for police
 service. It can come from the public (phone, 911, online report) or be
@@ -33,7 +34,7 @@ dir.create(here("results"), showWarnings = FALSE)
 ## 1. Load the raw snapshot
 
 The file in `data/raw` is a snapshot downloaded on **December 1, 2026**
-with `scripts/download_calls.R`. BPD adds new calls every day, so we keep a
+with `scripts/download_calls.R`. BPD adds new calls every day, so I keep a
 fixed snapshot in the repository. That way everyone who runs the notebooks
 gets the same numbers.
 
@@ -44,7 +45,7 @@ cat(format(nrow(raw), big.mark = ","), "rows,", ncol(raw), "columns\n")
 kable(head(raw, 5))
 ```
 
-The columns we use:
+The columns I use:
 
 | Column | Meaning |
 |---|---|
@@ -53,8 +54,8 @@ The columns we use:
 | `Call_Type` | What the call was about, for example `CFS 415E - Noise Disturbance` |
 | `Source` | How the call started: telephone, 911, online, or by an officer |
 
-We also keep `Priority` in the clean table but do not use it. The other
-columns (address, ZIP code, disposition) are not needed for our two
+I also keep `Priority` in the clean table but do not use it. The other
+columns (address, ZIP code, disposition) are not needed for my two
 questions.
 
 ```{r}
@@ -68,15 +69,15 @@ raw |>
 
 ## 2. Time zone
 
-This step matters most for our questions, because both are about the hour
+This step matters most for my questions, because both are about the hour
 of day. `CreateDatetime` is stored in UTC. Berkeley is 8 hours behind UTC in
-winter and 7 hours behind in summer. If we skipped the conversion, every
+winter and 7 hours behind in summer. If I skipped the conversion, every
 call would be shifted by 7 to 8 hours.
 
 Two checks that the conversion is right:
 
 1. The first call in the table should fall at a sensible local time. If the
-   table starts at the beginning of a year, we expect it just after
+   table starts at the beginning of a year, I expect it just after
    midnight on January 1 in Berkeley time.
 2. The quietest hour should be in the middle of the night, not at lunch time.
 
@@ -102,7 +103,7 @@ UTC, the quietest hour would be around noon, which is not believable.
 
 ## 3. Which days to keep
 
-We only want **complete days**. If the last day of the snapshot stops in the
+I only want **complete days**. If the last day of the snapshot stops in the
 morning, its night hours would look too quiet.
 
 ```{r}
@@ -129,11 +130,11 @@ cat("Calls per month: lowest", min(monthly$calls), "and highest", max(monthly$ca
 ```
 
 The snapshot ends part-way through November 30, so the last complete day is
-November 29. We do not know how quickly BPD finishes entering the calls of
-the most recent days, so to stay on the safe side we keep whole months only:
+November 29. I do not know how quickly BPD finishes entering the calls of
+the most recent days, so to stay on the safe side I keep whole months only:
 **January 1, 2021 to October 31, 2026** (70 months). This is a cautious
 choice, not a necessary one. Monthly totals in that range are steady
-(between about 4,300 and 5,800 calls), so we see no sign of missing months.
+(between about 4,300 and 5,800 calls), so I see no sign of missing months.
 
 ```{r}
 #| label: clean
@@ -151,8 +152,8 @@ kable(head(calls, 5))
 ## 4. Who started the call
 
 About one call in four is started by an officer, not by a member of the
-public. These calls tell us when police are active, which is a different
-thing from when the public asks for help. We keep a `source_group` column so
+public. These calls show when police are active, which is a different
+thing from when the public asks for help. I keep a `source_group` column so
 that later notebooks can look at the two groups separately.
 
 ```{r}
@@ -175,7 +176,7 @@ kable(group_share, format.args = list(big.mark = ","))
 
 ## 5. Call types
 
-The raw call type looks like `CFS 415E - Noise Disturbance`. We split it
+The raw call type looks like `CFS 415E - Noise Disturbance`. I split it
 into a code (`415E`) and a readable label (`Noise Disturbance`). A few rare
 values have no ` - ` separator; for those the whole text is used as the
 label. Two labels appear under two different codes each. Because the
@@ -231,5 +232,5 @@ kable(summary_table)
 * Rows with no timestamp are dropped (a tiny share of the table).
 * Only complete months are kept: January 2021 to October 2026.
 * Calls are grouped by who started them: `Public`, `Officer` or `Unknown`.
-* Call types are split into a code and a readable label. We do not merge
+* Call types are split into a code and a readable label. I do not merge
   types by hand, so "Disturbance" and "Noise Disturbance" stay separate.

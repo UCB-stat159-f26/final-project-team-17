@@ -9,9 +9,9 @@ This notebook uses the clean table made in `calls_01_clean.qmd`
 **Definitions**
 
 * **Day** is 6:00 am to 5:59 pm. **Night** is 6:00 pm to 5:59 am. Both are
-  12 hours long. Section 5 checks other definitions.
+  12 hours long. `calls_04_robustness.qmd` checks other definitions.
 * The **share** of a call type is its percent of all calls in that period.
-  We compare shares, not raw counts, because the day has many more calls
+  I compare shares, not raw counts, because the day has many more calls
   than the night (see RQ1). With raw counts almost every type would look
   "more common in the day".
 
@@ -20,9 +20,9 @@ Plan:
 1. Find the 10 most common call types overall.
 2. Compare their day share and night share.
 3. Look at which types lean most towards the night or the day.
-4. Repeat for calls from the public only.
-5. Check that the answer does not depend on how "night" is defined, and
-   look at the evening and the late night separately.
+
+The checks for public calls only, for other definitions of night and for
+the evening and late night are in `calls_04_robustness.qmd`.
 
 ```{r}
 #| label: setup
@@ -72,9 +72,9 @@ Two things to keep in mind when reading this list:
   shows when officers do these tasks.
 * **Wireless 911** seems to describe how the call arrived (a 911 call from a
   mobile phone), not what the problem was. BPD does not publish a definition
-  of each call type, so this reading is our own.
-* We write call types exactly as they appear in the data. Some are
-  abbreviations, such as `Susp. Circ.` and `Susp. Person` (we read these as
+  of each call type, so this reading is my own.
+* I write call types exactly as they appear in the data. Some are
+  abbreviations, such as `Susp. Circ.` and `Susp. Person` (I read these as
   suspicious circumstances and suspicious person) and `PC Violation`.
 
 ## 2. Day share and night share
@@ -84,7 +84,7 @@ night. `diff_pp` is the night share minus the day share, in percentage
 points. `ratio` is the night share divided by the day share.
 
 `share_diff_ci()` gives a 95% bootstrap confidence interval for each
-difference. As in RQ1 we resample whole days (2,000 times, seed 159).
+difference. As in RQ1 I resample whole days (2,000 times, seed 159).
 
 ```{r}
 #| label: day-night-shares
@@ -174,7 +174,7 @@ fig_diff
 
 None of the ten intervals includes zero. The intervals only describe random
 variation from one day to the next. They do not cover slower changes from
-year to year, which we check next. Some differences are also small in
+year to year, which I check next. Some differences are also small in
 practical terms, such as +0.5 points for Disturbance.
 
 ### Shares and actual numbers
@@ -237,51 +237,12 @@ to October).
   Security Check, Parking Violation, Theft, Advice and Welfare Check are
   always higher in the day.
 * **Disturbance** and **Wireless 911** change sign in one year each. Their
-  differences are small and not stable, so we treat them as "about the same
+  differences are small and not stable, so I treat them as "about the same
   in both periods".
 * The sizes move from year to year. Security Check goes from -5.4 points in
   2021 to -0.9 in 2024, and Traffic Stop from +3.9 in 2022 to +1.1 in 2026.
   Both are officer-initiated, so this probably reflects changes in police
   activity. Noise Disturbance stays between +6.4 and +8.8.
-
-### The top-10 list itself changes
-
-```{r}
-#| label: ranks
-rank_in_period <- function(which_period) {
-  calls |>
-    filter(period == which_period) |>
-    count(call_label, name = "calls") |>
-    mutate(percent = round(100 * calls / sum(calls), 1)) |>
-    slice_max(calls, n = top_n_types) |>
-    mutate(rank = row_number()) |>
-    select(rank, call_label, percent)
-}
-
-ranks <- rank_in_period("Day") |>
-  rename(day_type = call_label, day_percent = percent) |>
-  left_join(
-    rank_in_period("Night") |> rename(night_type = call_label, night_percent = percent),
-    by = "rank"
-  )
-
-write_csv(ranks, here("results", "calls_types_rank_day_night.csv"))
-
-cat("Only in the day top 10:  ", paste(sort(setdiff(ranks$day_type, ranks$night_type)), collapse = ", "), "\n")
-cat("Only in the night top 10:", paste(sort(setdiff(ranks$night_type, ranks$day_type)), collapse = ", "), "\n")
-kable(ranks)
-```
-
-In the day the list is led by Security Check. At night Disturbance is first
-and Noise Disturbance is second, although Noise Disturbance is not even in
-the daytime top 10. Parking Violation and Advice are clearly lower at night
-(Parking Violation falls from 4.3% to 1.6%), and `Susp. Circ.` is clearly
-higher (2.3% of day calls, 4.2% of night calls).
-
-The last places should not be read closely. In both lists the types around
-rank 10 are almost tied, within 0.05 percentage points of each other (Theft,
-`Susp. Person` and Aid to Citizen at night; Aid to Citizen and Trespassing
-in the day). Which of them is "in the top 10" is a matter of chance.
 
 ### A test of independence
 
@@ -321,7 +282,7 @@ the types are grouped (here: ten types plus "all other types").
 
 ## 3. Which types lean most towards night or day?
 
-The top 10 is a short list. Here we look at every call type with at least
+The top 10 is a short list. Here I look at every call type with at least
 1,000 calls and ask: what percent of this type's calls happen at night? Over
 all calls the answer is about 38%. A type far above that leans towards the
 night, and a type far below it leans towards the day.
@@ -389,7 +350,7 @@ The number in brackets is the number of calls of that type.
   close to half (48-50%). Traffic Stop is officer-initiated.
 * The data has two suspicious-vehicle types with different codes:
   "Suspicoius Vehicle" (code 1196, 72% at night) and `Susp. Vehicle` (code
-  SUSVEH, 45% at night). We do not know how BPD decides between them, so we
+  SUSVEH, 45% at night). I do not know how BPD decides between them, so I
   keep them apart and do not read much into the 72%.
 * **Day-leaning types** are mostly routine tasks and reports:
   Transportation, Abandoned Vehicle, PC Violation, Parking Violation,
@@ -398,148 +359,8 @@ The number in brackets is the number of calls of that type.
 
 Several day-leaning types are reports of something found out later (a stolen
 car, identity theft, lost property). The time of the call is when the person
-reported it, which is usually in the daytime. It does not tell us when the
+reported it, which is usually in the daytime. It does not show when the
 event happened.
-
-## 4. Calls from the public only
-
-Security Check and Traffic Stop are officer-initiated, so their day and
-night shares reflect police activity. Here we repeat the comparison using
-only calls that came from the public, with the top 10 public call types.
-
-```{r}
-#| label: public-only
-public_calls <- filter(calls, source_group == "Public")
-public_top <- public_calls |>
-  count(call_label, name = "calls") |>
-  slice_max(calls, n = top_n_types) |>
-  pull(call_label)
-
-public_shares <- type_shares(public_calls, public_top)
-public_comparison <- public_shares |>
-  left_join(
-    select(share_diff_ci(public_calls, public_top, n_boot = 2000, seed = 159), call_label, low, high),
-    by = "call_label"
-  ) |>
-  mutate(ratio = night_pct / day_pct)
-
-write_csv(public_comparison, here("results", "calls_types_day_night_public.csv"))
-
-cat(format(nrow(public_calls), big.mark = ","), "public calls,",
-    round(100 * mean(public_calls$period == "Night"), 1), "% at night\n")
-cat("Cramér's V =", round(cramers_v(public_shares[, c("day_n", "night_n")]), 2), "\n")
-kable(public_comparison, digits = 2, format.args = list(big.mark = ","))
-```
-
-The picture for public calls is the same where the types overlap:
-
-* Noise Disturbance and Audible Alarm take a much larger share at night
-  (about +9.8 and +4.5 points). Suspicious Circumstances also rises (+2.7).
-* Theft, Advice, Welfare Check and Trespassing take a larger share in the
-  day.
-* Disturbance and Wireless 911 are the same in both periods. Their intervals
-  include zero.
-
-So for Noise Disturbance, Audible Alarm, Theft and Advice the result does
-not come from officer-initiated calls. Welfare Check is more clearly a
-daytime type here (-1.1 points) than in the table for all calls. This check
-says nothing about Security Check, Traffic Stop and Parking Violation,
-because those are mostly officer-initiated and are not in the public top 10.
-
-Cramér's V is about 0.26 here. It should not be compared directly with the
-0.24 above, because the ten types are not the same.
-
-## 5. Does the definition of "night" matter?
-
-The 6 am / 6 pm split is simple but arbitrary. We try two other definitions:
-
-* **7 am to 7 pm** as day.
-* **Sunrise to sunset** in Berkeley on each date (computed with the
-  `suncalc` package). In June the day is then almost 15 hours long, in
-  December about 9.5 hours.
-
-```{r}
-#| label: robustness
-definitions <- list(
-  "6 am - 6 pm (main)" = calls$period,
-  "7 am - 7 pm" = label_period(calls$hour, 7, 19),
-  "sunrise - sunset" = label_sun_period(calls$created_utc)
-)
-
-robust <- map(definitions, \(labels) type_shares(mutate(calls, period = labels), top_types)$diff_pp) |>
-  as_tibble() |>
-  mutate(call_label = shares$call_label, .before = 1)
-
-write_csv(robust, here("results", "calls_types_robustness.csv"))
-
-tibble(
-  definition = names(definitions),
-  percent_of_calls_at_night = map_dbl(definitions, \(labels) 100 * mean(labels == "Night"))
-) |>
-  kable(digits = 1)
-
-agreement <- 100 * mean(definitions[["sunrise - sunset"]] == calls$period)
-cat("Sunrise/sunset and 6 am/6 pm agree for", round(agreement, 1), "% of calls\n")
-
-same_direction <- apply(sign(as.matrix(robust[, -1])), 1, \(signs) n_distinct(signs) == 1)
-cat("Types whose difference has the same sign under all three definitions:",
-    sum(same_direction), "of", nrow(robust), "\n")
-
-kable(robust, digits = 2)
-```
-
-The table shows night share minus day share (percentage points) under each
-definition. All ten types keep the same direction, and Noise Disturbance is
-the largest change under all three. (The "all other types" row is fixed by
-the other rows, because the differences add up to zero.) The sizes do move:
-Audible Alarm rises from +3.8 to between +4.6 and +5.1, Theft goes from -1.9
-to about -2.4, and the small Disturbance difference shrinks from +0.5 to
-about +0.2. We only computed intervals for the main definition. The
-direction of the answer does not depend on where exactly we draw the line.
-
-### Evening and late night
-
-"Night" joins two different parts of the day: the evening (6 pm to
-midnight), when most people are awake, and the late night (midnight to
-6 am). The table shows the share of each type in the three parts.
-
-```{r}
-#| label: three-parts
-calls_by_part <- calls |>
-  mutate(part = case_when(
-    hour >= 6 & hour < 18 ~ "day",
-    hour >= 18 ~ "evening",
-    .default = "late_night"
-  ))
-
-calls_by_part |>
-  count(part, name = "calls") |>
-  mutate(percent_of_all_calls = 100 * calls / sum(calls)) |>
-  kable(digits = 1, format.args = list(big.mark = ","))
-
-three_parts <- calls_by_part |>
-  count(part, call_label = lump_types(call_label, top_types)) |>
-  mutate(percent = 100 * n / sum(n), .by = part) |>
-  select(-n) |>
-  pivot_wider(names_from = part, values_from = percent, names_glue = "{part}_pct")
-
-write_csv(three_parts, here("results", "calls_types_three_parts.csv"))
-kable(three_parts, digits = 1)
-```
-
-The two halves of the night are not alike:
-
-* **Audible Alarm** is mainly a late-night type: 4.7% of day calls, 6.4% of
-  evening calls and 13.2% of late-night calls.
-* **Noise Disturbance** is high in both halves (7.5% in the evening, 10.9%
-  late at night) and under 1% in the day.
-* **Theft**, **Parking Violation** and **Advice** fall step by step. Theft
-  goes from 4.6% in the day to 3.5% in the evening and 0.9% late at night.
-* **Disturbance**, **Wireless 911**, **Security Check** and **Traffic Stop**
-  have about the same share in the evening and late at night.
-
-So a single "night" number hides part of the story, most of all for Audible
-Alarm and Theft.
 
 ## Answer to RQ2
 
@@ -547,20 +368,21 @@ The most common call types are not the same in the day and at night.
 
 1. **Night has far more noise and alarm calls.** Noise Disturbance goes from
    under 1% of daytime calls to about 8.6% of night calls, and Audible Alarm
-   from 4.7% to 8.5% (13% after midnight). These are the only two of the ten
+   from 4.7% to 8.5% (13% between midnight and 6 am). These are the only two of the ten
    types with more calls at night in actual numbers. Both results hold in
-   every year and for public calls alone.
+   every year and for public calls alone (see `calls_04_robustness.qmd`).
 2. **Theft and Advice are daytime types.** Their share and their actual
    number both fall at night, in every year and for public calls alone.
 3. **Officer-initiated types follow police activity.** Traffic Stop takes a
    larger share at night (5.4% to 8.2%), Security Check and Parking
-   Violation a larger share in the day. These tell us when officers do
+   Violation a larger share in the day. These show when officers do
    these tasks, and their size changes a lot from year to year.
 4. **Disturbance and Wireless 911 do not depend on the clock.** Their
    differences are under half a point and change sign between years.
 5. Overall the link between call type and period is small to medium
    (Cramér's V about 0.24). The direction of each difference stays the same
-   under three definitions of night.
+   under three definitions of night (checked in
+   `calls_04_robustness.qmd`).
 
 ## Limits
 
@@ -570,8 +392,8 @@ The most common call types are not the same in the day and at night.
   (theft, stolen vehicle, identity theft), people tend to report in the
   daytime even if the event happened at night.
 * Officer-initiated types (Security Check, Traffic Stop) reflect when
-  officers do those tasks. Section 4 removes them.
-* We mostly compare shares. A type with a higher share at night can still
+  officers do those tasks. `calls_04_robustness.qmd` removes them.
+* I mostly compare shares. A type with a higher share at night can still
   have fewer calls at night in actual numbers, because the night has fewer
   calls overall. Section 2 gives the actual numbers for the top 10.
 * The bootstrap intervals describe day-to-day variation only. The yearly

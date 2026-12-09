@@ -42,9 +42,9 @@ cat(format(nrow(calls), big.mark = ","), "calls from", format(first_date), "to",
 calls are kept as zeros. This is important: at 4 am there are many days with
 zero calls, and leaving them out would make the 4 am average too high.
 
-Eleven days in our period are not 24 hours long because the clocks change
+Eleven days in the study period are not 24 hours long because the clocks change
 (daylight saving time). On those days one hour is missing or happens twice,
-so we leave them out of this notebook.
+so I leave them out of this notebook.
 
 ```{r}
 #| label: hourly-counts
@@ -61,10 +61,10 @@ kable(head(counts, 5))
 
 ## 2. The typical day
 
-For each hour we take the average over all days. To show how sure we are
-about each average we use a **bootstrap**: we draw days at random (with
+For each hour I take the average over all days. To show how sure I am
+about each average I use a **bootstrap**: I draw days at random (with
 replacement) 2,000 times and recompute the average each time. The middle 95%
-of those averages is the confidence interval. We resample whole days because
+of those averages is the confidence interval. I resample whole days because
 calls on the same day are related to each other.
 
 The `p10` and `p90` columns show how much single days differ: on 10% of days
@@ -218,7 +218,7 @@ between the busiest and quietest hour, and 1 pm busier than 4 am on about
 
 About a quarter of calls are started by officers (security checks, traffic
 stops and so on). Their timing depends on when officers are on patrol, not
-on when people need help. We look at the two groups separately.
+on when people need help. I look at the two groups separately.
 
 ```{r}
 #| label: by-source
@@ -282,7 +282,7 @@ fig_source
   show bumps at 4 pm and 9 pm and dips at 3 pm and 8 pm.
 
 This means the two high points at 1 pm and 4 pm in the overall curve come
-mostly from officer activity. We do not know the reason from this data
+mostly from officer activity. I do not know the reason from this data
 alone. One possible explanation is patrol shift schedules, but the table has
 no shift information, so this is only a guess.
 
@@ -467,10 +467,10 @@ the morning and more in the evening and after midnight.
   reports made later (for example an online theft report) this is not the
   time of the event.
 * About a quarter of calls are started by officers. Their timing reflects
-  patrol activity. We show public calls separately for that reason.
-* The data starts in January 2021. We cannot say whether the pattern was
+  patrol activity. I show public calls separately for that reason.
+* The data starts in January 2021. I cannot say whether the pattern was
   the same before that.
-* We average over the whole year. We did not look at seasons, although
+* I average over the whole year. I did not look at seasons, although
   later sunsets in summer could move the evening part of the curve.
-* We compared 1 pm with 4 am only as one clear example of a busy hour and a
+* I compared 1 pm with 4 am only as one clear example of a busy hour and a
   quiet hour.

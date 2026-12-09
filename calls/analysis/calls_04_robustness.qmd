@@ -1,0 +1,188 @@
+---
+title: "RQ2 robustness checks: public calls and the definition of night"
+author: "Xiaoyang Yan"
+---
+
+This notebook checks whether the answer to RQ2 in `calls_03_day_night.qmd`
+holds up. It uses the same clean table, the same 10 most common call types
+and the same definition of day (6:00 am to 5:59 pm) and night (6:00 pm to
+5:59 am). The ten types are listed in section 1 of `calls_03_day_night.qmd`
+and again in the table of section 2 below.
+
+1. Repeat the comparison for calls from the public only.
+2. Try two other definitions of night.
+3. Split the night into the evening and the late night.
+
+```{r}
+#| label: setup
+#| message: false
+library(tidyverse)
+library(here)
+library(knitr)
+
+source(here("R", "calls.R"))
+
+dir.create(here("results"), showWarnings = FALSE)
+
+calls <- load_clean_calls(here("data", "processed", "calls_clean.csv.gz")) |>
+  mutate(period = label_period(hour, day_start = 6, day_end = 18))
+
+top_n_types <- 10
+top_types <- calls |>
+  count(call_label, name = "calls") |>
+  slice_max(calls, n = top_n_types) |>
+  pull(call_label)
+
+shares <- type_shares(calls, top_types)
+```
+
+## 1. Calls from the public only
+
+Security Check and Traffic Stop are officer-initiated, so their day and
+night shares reflect police activity. Here I repeat the comparison using
+only calls that came from the public, with the top 10 public call types.
+
+```{r}
+#| label: public-only
+public_calls <- filter(calls, source_group == "Public")
+public_top <- public_calls |>
+  count(call_label, name = "calls") |>
+  slice_max(calls, n = top_n_types) |>
+  pull(call_label)
+
+public_shares <- type_shares(public_calls, public_top)
+public_comparison <- public_shares |>
+  left_join(
+    select(share_diff_ci(public_calls, public_top, n_boot = 2000, seed = 159), call_label, low, high),
+    by = "call_label"
+  ) |>
+  mutate(ratio = night_pct / day_pct)
+
+write_csv(public_comparison, here("results", "calls_types_day_night_public.csv"))
+
+cat(format(nrow(public_calls), big.mark = ","), "public calls,",
+    round(100 * mean(public_calls$period == "Night"), 1), "% at night\n")
+cat("Cramér's V =", round(cramers_v(public_shares[, c("day_n", "night_n")]), 2), "\n")
+kable(public_comparison, digits = 2, format.args = list(big.mark = ","))
+```
+
+The picture for public calls is the same where the types overlap:
+
+* Noise Disturbance and Audible Alarm take a much larger share at night
+  (about +9.8 and +4.5 points). `Susp. Circ.` (suspicious circumstances)
+  also rises (+2.7).
+* Theft, Advice, Welfare Check and Trespassing take a larger share in the
+  day.
+* Disturbance and Wireless 911 are the same in both periods. Their intervals
+  include zero.
+
+So for Noise Disturbance, Audible Alarm, Theft and Advice the result does
+not come from officer-initiated calls. Welfare Check is more clearly a
+daytime type here (-1.1 points) than in the table for all calls in
+`calls_03_day_night.qmd`. This check
+says nothing about Security Check, Traffic Stop and Parking Violation,
+because those are mostly officer-initiated and are not in the public top 10.
+
+Cramér's V is about 0.26 here. It should not be compared directly with the
+0.24 for all calls (see `calls_03_day_night.qmd`), because the ten types are not the same.
+
+## 2. Does the definition of "night" matter?
+
+The 6 am / 6 pm split is simple but arbitrary. I try two other definitions:
+
+* **7 am to 7 pm** as day.
+* **Sunrise to sunset** in Berkeley on each date (computed with the
+  `suncalc` package). In June the day is then almost 15 hours long, in
+  December about 9.5 hours.
+
+```{r}
+#| label: robustness
+definitions <- list(
+  "6 am - 6 pm (main)" = calls$period,
+  "7 am - 7 pm" = label_period(calls$hour, 7, 19),
+  "sunrise - sunset" = label_sun_period(calls$created_utc)
+)
+
+robust <- map(definitions, \(labels) type_shares(mutate(calls, period = labels), top_types)$diff_pp) |>
+  as_tibble() |>
+  mutate(call_label = shares$call_label, .before = 1)
+
+write_csv(robust, here("results", "calls_types_robustness.csv"))
+
+tibble(
+  definition = names(definitions),
+  percent_of_calls_at_night = map_dbl(definitions, \(labels) 100 * mean(labels == "Night"))
+) |>
+  kable(digits = 1)
+
+agreement <- 100 * mean(definitions[["sunrise - sunset"]] == calls$period)
+cat("Sunrise/sunset and 6 am/6 pm agree for", round(agreement, 1), "% of calls\n")
+
+same_direction <- apply(sign(as.matrix(robust[, -1])), 1, \(signs) n_distinct(signs) == 1)
+cat("Types whose difference has the same sign under all three definitions:",
+    sum(same_direction), "of", nrow(robust), "\n")
+
+kable(robust, digits = 2)
+```
+
+The table shows night share minus day share (percentage points) under each
+definition. All ten types keep the same direction, and Noise Disturbance is
+the largest change under all three. (The "all other types" row is fixed by
+the other rows, because the differences add up to zero.) The sizes do move:
+Audible Alarm rises from +3.8 to between +4.6 and +5.1, Theft goes from -1.9
+to about -2.4, and the small Disturbance difference shrinks from +0.5 to
+about +0.2. I only computed intervals for the main definition. The
+direction of the answer does not depend on where exactly I draw the line.
+
+## 3. Evening and late night
+
+"Night" joins two different parts of the day: the evening (6 pm to
+midnight), when most people are awake, and the late night (midnight to
+6 am). The table shows the share of each type in the three parts.
+
+```{r}
+#| label: three-parts
+calls_by_part <- calls |>
+  mutate(part = case_when(
+    hour >= 6 & hour < 18 ~ "day",
+    hour >= 18 ~ "evening",
+    .default = "late_night"
+  ))
+
+calls_by_part |>
+  count(part, name = "calls") |>
+  mutate(percent_of_all_calls = 100 * calls / sum(calls)) |>
+  kable(digits = 1, format.args = list(big.mark = ","))
+
+three_parts <- calls_by_part |>
+  count(part, call_label = lump_types(call_label, top_types)) |>
+  mutate(percent = 100 * n / sum(n), .by = part) |>
+  select(-n) |>
+  pivot_wider(names_from = part, values_from = percent, names_glue = "{part}_pct")
+
+write_csv(three_parts, here("results", "calls_types_three_parts.csv"))
+kable(three_parts, digits = 1)
+```
+
+The two halves of the night are not alike:
+
+* **Audible Alarm** is mainly a late-night type: 4.7% of day calls, 6.4% of
+  evening calls and 13.2% of late-night calls.
+* **Noise Disturbance** is high in both halves (7.5% in the evening, 10.9%
+  late at night) and under 1% in the day.
+* **Theft**, **Parking Violation** and **Advice** fall step by step. Theft
+  goes from 4.6% in the day to 3.5% in the evening and 0.9% late at night.
+* **Disturbance**, **Wireless 911**, **Security Check** and **Traffic Stop**
+  have about the same share in the evening and late at night.
+
+So a single "night" number hides part of the story, most of all for Audible
+Alarm and Theft.
+
+## Summary
+
+* For public calls alone, Noise Disturbance and Audible Alarm still lean
+  towards the night, and Theft and Advice towards the day.
+* Under all three definitions of night, every one of the ten types keeps the
+  direction of its difference.
+* Splitting the night shows that Audible Alarm is mostly a late-night type
+  and that Theft falls step by step from day to evening to late night.

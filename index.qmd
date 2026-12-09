@@ -15,3 +15,4 @@ This site presents our analysis of data from the
 1. [Getting the data ready](calls/analysis/calls_01_clean.qmd)
 2. [RQ1: How does the number of calls for service vary by hour of day?](calls/analysis/calls_02_hourly.qmd)
 3. [RQ2: How do the most common call types differ between day and night?](calls/analysis/calls_03_day_night.qmd)
+4. [RQ2 robustness checks: public calls and the definition of night](calls/analysis/calls_04_robustness.qmd)
