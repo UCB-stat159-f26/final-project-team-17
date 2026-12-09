@@ -152,7 +152,7 @@ No p-values or sampling confidence intervals are attached to these descriptive s
 
 The executable audit, temporal and spatial notebooks call documented functions in separate R scripts. The source snapshot is losslessly compressed and checksum-verified; intermediate cases, summary CSVs and figures are regenerated in dependency order. This narrative only reads saved summaries and figures. From the repository root, `make -C crime all` runs the module tests and renders the three analysis notebooks followed by this report and the contribution/reflection page. The module README documents the environment, alternative analysis-only command and output locations.
 
-The member contribution and personal reflection are available in [Yanghong Liu: Contribution and reflection](author_contribution_and_reflection.qmd).
+The member contribution and personal reflection are available in [Yanghong Liu: Contribution and reflection](author_contribution_and_reflection.html).
 
 I used Codex to discuss our project plan and improve our approach based on those discussions. Codex also helped write and debug the data-cleaning and analysis code. I used it to write tests and interpret the results of the checks.
 
