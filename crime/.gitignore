@@ -1,0 +1,12 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+.quarto/
+*_files/
+data/processed/
+reports/
+work/
+
+/.quarto/
+**/*.quarto_ipynb
