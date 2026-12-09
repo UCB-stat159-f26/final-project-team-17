@@ -7,7 +7,7 @@
 .quarto/
 _site/
 *_files/
-analysis/*.html
+**/analysis/*.html
 
 # Python and Jupyter (for team members who use them)
 __pycache__/

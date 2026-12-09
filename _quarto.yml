@@ -5,9 +5,9 @@ project:
     # Listed one by one because the order matters: 02 and 03 read the file
     # that 01 writes.
     - index.qmd
-    - analysis/calls_01_clean.qmd
-    - analysis/calls_02_hourly.qmd
-    - analysis/calls_03_day_night.qmd
+    - calls/analysis/calls_01_clean.qmd
+    - calls/analysis/calls_02_hourly.qmd
+    - calls/analysis/calls_03_day_night.qmd
 
 website:
   title: "Berkeley Police Data - STAT 159 Team 17"
@@ -17,11 +17,11 @@ website:
         text: Home
       - text: "Calls for Service"
         menu:
-          - href: analysis/calls_01_clean.qmd
+          - href: calls/analysis/calls_01_clean.qmd
             text: "1. Getting the data ready"
-          - href: analysis/calls_02_hourly.qmd
+          - href: calls/analysis/calls_02_hourly.qmd
             text: "2. RQ1: calls by hour of day"
-          - href: analysis/calls_03_day_night.qmd
+          - href: calls/analysis/calls_03_day_night.qmd
             text: "3. RQ2: call types, day and night"
 
 format:

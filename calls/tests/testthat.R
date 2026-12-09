@@ -1,4 +1,4 @@
-# Run all tests from the repository root:  Rscript tests/testthat.R
+# Run all tests from the calls/ folder:  Rscript tests/testthat.R
 library(testthat)
 
 source("R/calls.R")

@@ -1,6 +1,6 @@
 # Download a fresh snapshot of the BPD Calls for Service table.
 #
-# Run from the repository root:
+# Run from the calls/ folder:
 #
 #     Rscript scripts/download_calls.R
 #

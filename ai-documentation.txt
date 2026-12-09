@@ -8,17 +8,18 @@ Xiaoyang Yan - Calls for Service (RQ1 and RQ2)
 ----------------------------------------------
 
 Tool and version
-  Claude Code (desktop app), model Claude Fable 5.2, on December 1, 2026.
+  Claude Code (desktop app): model Claude Fable 5.2 on December 1 and
+  December 9, 2026, and Claude Opus 5.5 later on December 9, 2026.
   An earlier Claude Code session on November 17, 2026 was used for a first
   look at the data and a draft of my proposal answers.
 
 What I used it for
   - Reading the Project 3 instructions and listing the deliverables.
   - Downloading the Calls for Service table from the Transparency Hub.
-  - Writing the helper functions in R/ (calls.R, download.R, plotting.R)
-    and their tests in tests/testthat/test-calls.R.
+  - Writing the helper functions in calls/R/ (calls.R, download.R,
+    plotting.R) and their tests in calls/tests/testthat/test-calls.R.
   - Writing the code and a first draft of the text for the three notebooks:
-    analysis/calls_01_clean.qmd, calls_02_hourly.qmd and
+    calls/analysis/calls_01_clean.qmd, calls_02_hourly.qmd and
     calls_03_day_night.qmd.
   - Writing the first version of environment.yml, Makefile, _quarto.yml,
     index.qmd and .gitignore.
@@ -31,8 +32,8 @@ What I used it for
     per day, for each year and for evening / late night in
     calls_03_day_night.qmd, and rewrote several conclusions that said more
     than the data supports.
-  - Simplifying the functions in R/ after comparing them with the tidyverse
-    style guide (December 9). All result tables and figures were checked to
+  - Simplifying the functions in calls/R/ after comparing them with the
+    tidyverse style guide, and moving my files into calls/ (December 9). All result tables and figures were checked to
     be identical before and after the change.
   - Explaining the methods and the results to me in Chinese, step by step
     (a study page for myself; it is not part of this repository).
@@ -56,6 +57,7 @@ Primary prompts (translated from Chinese)
      course wants us to learn, and make sure the project meets them."
   8. "The assignment should be entirely in English."
   9. "Commit when needed, and keep commit messages short and clear."
+  10. "Move my files into one folder and make them more organized."
 
 Where it was applied
   All files listed above. The AI chose the specific methods (bootstrap by

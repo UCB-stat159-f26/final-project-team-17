@@ -11,6 +11,6 @@ env:
 all:
 	quarto render
 
-## test: run the tests for the functions in R/
+## test: run the tests for the functions in calls/R/
 test:
-	Rscript tests/testthat.R
+	cd calls && Rscript tests/testthat.R

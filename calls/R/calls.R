@@ -1,5 +1,6 @@
 # Functions for cleaning and summarising the BPD Calls for Service data.
-# The notebooks in analysis/ load them with source(here::here("R", "calls.R")).
+# The notebooks in calls/analysis/ load them with source(here::here("R", "calls.R")).
+# here() finds calls/.here, so all paths are relative to calls/.
 
 library(dplyr)
 library(tidyr)
