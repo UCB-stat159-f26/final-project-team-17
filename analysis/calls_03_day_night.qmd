@@ -505,35 +505,25 @@ midnight), when most people are awake, and the late night (midnight to
 
 ```{r}
 #| label: three-parts
-three_parts <- calls |>
-  mutate(
-    part = case_when(
-      hour >= 6 & hour < 18 ~ "day_pct",
-      hour >= 18 ~ "evening_pct",
-      .default = "late_night_pct"
-    ),
-    call_label = if_else(call_label %in% top_types, call_label, OTHER_TYPES),
-    call_label = factor(call_label, levels = c(top_types, OTHER_TYPES))
-  ) |>
-  count(part, call_label) |>
-  group_by(part) |>
-  mutate(percent = 100 * n / sum(n)) |>
-  ungroup() |>
-  select(-n) |>
-  pivot_wider(names_from = part, values_from = percent)
-
-write_csv(three_parts, here("results", "calls_types_three_parts.csv"))
-
-calls |>
+calls_by_part <- calls |>
   mutate(part = case_when(
-    hour >= 6 & hour < 18 ~ "Day (6 am - 6 pm)",
-    hour >= 18 ~ "Evening (6 pm - midnight)",
-    .default = "Late night (midnight - 6 am)"
-  )) |>
+    hour >= 6 & hour < 18 ~ "day",
+    hour >= 18 ~ "evening",
+    .default = "late_night"
+  ))
+
+calls_by_part |>
   count(part, name = "calls") |>
   mutate(percent_of_all_calls = 100 * calls / sum(calls)) |>
   kable(digits = 1, format.args = list(big.mark = ","))
 
+three_parts <- calls_by_part |>
+  count(part, call_label = lump_types(call_label, top_types)) |>
+  mutate(percent = 100 * n / sum(n), .by = part) |>
+  select(-n) |>
+  pivot_wider(names_from = part, values_from = percent, names_glue = "{part}_pct")
+
+write_csv(three_parts, here("results", "calls_types_three_parts.csv"))
 kable(three_parts, digits = 1)
 ```
 

@@ -205,7 +205,7 @@ above.
 
 ```{r}
 #| label: save
-save_clean_calls(calls, clean_path)
+write_csv(calls, clean_path)
 
 percent_of <- function(group) group_share$percent[group_share$source_group == group]
 

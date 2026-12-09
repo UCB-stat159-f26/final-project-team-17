@@ -82,10 +82,10 @@ test_that("clean_calls keeps both end days", {
   expect_equal(clean$incident, c("a", "c", "d"))
 })
 
-test_that("saving and loading the clean table gives the same table back", {
+test_that("load_clean_calls reads back the saved table with the right types", {
   clean <- clean_calls(make_raw(), "2025-01-15", "2025-01-16")
   path <- file.path(withr::local_tempdir(), "clean.csv.gz")
-  save_clean_calls(clean, path)
+  write_csv(clean, path)
   loaded <- load_clean_calls(path)
   expect_equal(loaded$incident, clean$incident)
   expect_equal(loaded$date, clean$date)
@@ -153,6 +153,12 @@ test_that("bootstrap_hourly_ci gives a zero-width interval for constant data", {
   expect_equal(out$high, rep(3, 24))
 })
 
+test_that("bootstrap_hourly_ci works with a single resample", {
+  out <- bootstrap_hourly_ci(make_counts(), n_boot = 1)
+  expect_equal(nrow(out), 24)
+  expect_true(all(out$low == out$high))
+})
+
 test_that("label_period uses 6 am and 6 pm by default", {
   expect_equal(
     label_period(c(0, 5, 6, 12, 17, 18, 23)),
@@ -212,6 +218,12 @@ test_that("type_shares matches a small example worked out by hand", {
   expect_equal(shares$day_pct, c(50, 25, 25))
   expect_equal(shares$night_pct, c(25, 75, 0))
   expect_equal(shares$diff_pp, c(-25, 50, -25))
+})
+
+test_that("lump_types keeps the listed types and groups the rest last", {
+  lumped <- lump_types(c("B", "A", "C", "D"), c("A", "B"))
+  expect_equal(as.character(lumped), c("B", "A", "All other types", "All other types"))
+  expect_equal(levels(lumped), c("A", "B", "All other types"))
 })
 
 make_two_period_calls <- function() {
@@ -282,6 +294,21 @@ test_that("fetch_feature_layer follows pages until the server is done", {
   expect_equal(out$ObjectId, 1:3)
   expect_match(asked[1], "resultOffset=0&")
   expect_match(asked[2], "resultOffset=2&")
+})
+
+test_that("fetch_feature_layer stops at an empty page", {
+  pages <- list(
+    list(features = list(attributes = data.frame(ObjectId = 1:2)), exceededTransferLimit = TRUE),
+    list(features = list())
+  )
+  asked <- 0
+  fake_read <- function(url) {
+    asked <<- asked + 1
+    pages[[asked]]
+  }
+  out <- fetch_feature_layer("http://example.test/query", page_size = 2, read_json = fake_read)
+  expect_equal(out$ObjectId, 1:2)
+  expect_equal(asked, 2)
 })
 
 test_that("fetch_feature_layer stops when the server returns an error", {

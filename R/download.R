@@ -6,21 +6,35 @@ CALLS_URL <- paste0(
 )
 
 
-#' Download every row of an ArcGIS feature layer.
+#' Read one URL, trying again if the server does not answer in time
 #'
-#' The server returns at most a few thousand rows per request, so this
-#' function asks for one page after another until the server says there are
-#' no more rows.
+#' @param url Character: the full request address.
+#' @param read_json Function that reads a URL and returns parsed JSON.
+#' @param tries Integer, at least 1: number of attempts.
+#' @return The parsed response (a list).
+read_with_retry <- function(url, read_json, tries) {
+  stopifnot("tries must be at least 1" = tries >= 1)
+  for (attempt in seq_len(tries)) {
+    page <- tryCatch(read_json(url), error = identity)
+    if (!inherits(page, "error")) {
+      return(page)
+    }
+  }
+  stop("no answer after ", tries, " tries: ", conditionMessage(page))
+}
+
+
+#' Download every row of an ArcGIS feature layer
 #'
-#' @param url The ".../FeatureServer/0/query" address of the layer.
-#' @param page_size Number of rows to ask for in each request.
-#' @param read_json Function that takes a URL and returns the parsed JSON
-#'   response as a list. Tests replace it with a fake so that no internet is
-#'   needed.
-#' @param tries How many times to ask for a page before giving up. The
-#'   server sometimes does not answer in time.
-#' @return Data frame with one row per record and one column per attribute,
-#'   in `ObjectId` order.
+#' The server sends at most a few thousand rows per request, so the pages
+#' are requested one after another until the server has no more rows.
+#'
+#' @param url Character: the ".../FeatureServer/0/query" address.
+#' @param page_size Integer: rows per request.
+#' @param read_json Function that reads a URL and returns parsed JSON. The
+#'   tests pass a fake one, so they need no internet.
+#' @param tries Integer: attempts per page before giving up.
+#' @return Data frame with one row per record, in `ObjectId` order.
 fetch_feature_layer <- function(url, page_size = 2000, read_json = jsonlite::fromJSON, tries = 3) {
   pages <- list()
   offset <- 0
@@ -31,26 +45,18 @@ fetch_feature_layer <- function(url, page_size = 2000, read_json = jsonlite::fro
       "&resultRecordCount=", format(page_size, scientific = FALSE),
       "&f=json"
     )
-    page <- NULL
-    for (attempt in seq_len(tries)) {
-      page <- tryCatch(read_json(paste0(url, query)), error = function(e) e)
-      if (!inherits(page, "error")) {
-        break
-      }
-    }
-    if (inherits(page, "error")) {
-      stop("no answer after ", tries, " tries: ", conditionMessage(page))
-    }
+    page <- read_with_retry(paste0(url, query), read_json, tries)
     if (!is.null(page$error)) {
       stop("ArcGIS returned an error: ", page$error$message)
     }
+
     rows <- page$features$attributes
-    n_rows <- if (is.null(rows)) 0 else nrow(rows)
-    if (n_rows > 0) {
-      pages[[length(pages) + 1]] <- rows
+    if (is.null(rows) || nrow(rows) == 0) {
+      break
     }
-    offset <- offset + n_rows
-    if (n_rows == 0 || !isTRUE(page$exceededTransferLimit)) {
+    pages <- c(pages, list(rows))
+    offset <- offset + nrow(rows)
+    if (!isTRUE(page$exceededTransferLimit)) {
       break
     }
   }

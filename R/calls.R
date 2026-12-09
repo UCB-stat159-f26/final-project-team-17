@@ -1,6 +1,5 @@
-# Functions for cleaning and summarising BPD Calls for Service data.
-#
-# Load them in a notebook with:  source(here::here("R", "calls.R"))
+# Functions for cleaning and summarising the BPD Calls for Service data.
+# The notebooks in analysis/ load them with source(here::here("R", "calls.R")).
 
 library(dplyr)
 library(tidyr)
@@ -9,46 +8,31 @@ library(lubridate)
 library(readr)
 
 PACIFIC <- "America/Los_Angeles"
+BERKELEY <- c(lat = 37.8715, lon = -122.2730)
 
-# Sources that mean a police officer started the call, not a member of the public.
-OFFICER_SOURCES <- c("Officer Initiated", "On View", "Traffic Stop")
-# Sources that mean the call came from outside the department.
 PUBLIC_SOURCES <- c(
   "Telephone", "911 Call", "OnLine", "Cellular",
   "Voice over Internet Protocol", "CHP Transfer", "CHP", "Alarm"
 )
-
+OFFICER_SOURCES <- c("Officer Initiated", "On View", "Traffic Stop")
 OTHER_TYPES <- "All other types"
 
-# Berkeley, used to compute sunrise and sunset.
-BERKELEY_LAT <- 37.8715
-BERKELEY_LON <- -122.2730
 
-
-#' Convert ArcGIS timestamps to Berkeley local time.
-#'
-#' The Transparency Hub stores `CreateDatetime` as milliseconds since
-#' 1970-01-01 in UTC. Berkeley is 7 or 8 hours behind UTC, so the raw numbers
-#' must be converted before looking at the hour of day.
+#' Convert ArcGIS timestamps to Berkeley local time
 #'
 #' @param epoch_ms Numeric or character vector: milliseconds since
-#'   1970-01-01 00:00 UTC. Missing values are allowed.
-#' @return POSIXct vector in the "America/Los_Angeles" time zone. Missing
-#'   inputs stay missing (NA).
+#'   1970-01-01 UTC.
+#' @return POSIXct vector in America/Los_Angeles. Missing values stay missing.
 to_pacific <- function(epoch_ms) {
-  seconds <- as.numeric(epoch_ms) / 1000
-  utc <- as.POSIXct(seconds, origin = "1970-01-01", tz = "UTC")
-  with_tz(utc, PACIFIC)
+  as_datetime(as.numeric(epoch_ms) / 1000, tz = PACIFIC)
 }
 
 
-#' Split a raw call type such as "CFS 415E - Noise Disturbance".
+#' Split a call type such as "CFS 415E - Noise Disturbance" into code and label
 #'
 #' @param call_type Character vector of raw `Call_Type` values.
-#' @return Tibble with one row per input value and two character columns:
-#'   `call_code` ("415E") and `call_label` ("Noise Disturbance"). Values
-#'   without the " - " separator (for example "A4TECH") are used as both
-#'   code and label.
+#' @return Tibble with two character columns, `call_code` ("415E") and
+#'   `call_label` ("Noise Disturbance"). Values without " - " are used as both.
 split_call_type <- function(call_type) {
   text <- str_trim(call_type)
   parts <- str_match(text, "^(?:CFS )?(.+?) - (.+)$")
@@ -59,12 +43,10 @@ split_call_type <- function(call_type) {
 }
 
 
-#' Group the raw `Source` column into who started the call.
+#' Group the raw `Source` column by who started the call
 #'
-#' @param source Character vector of raw `Source` values, for example
-#'   "Telephone" or "911 Call".
-#' @return Character vector: "Public" (phone, 911, online and similar),
-#'   "Officer" (an officer started the call) or "Unknown" (missing or
+#' @param source Character vector, for example "Telephone" or "On View".
+#' @return Character vector: "Public", "Officer" or "Unknown" (missing or
 #'   "Other").
 classify_source <- function(source) {
   case_when(
@@ -75,20 +57,19 @@ classify_source <- function(source) {
 }
 
 
-#' Turn the raw Calls for Service table into the table used in the analysis.
+#' Make the analysis table from the raw download
 #'
-#' Steps: convert the timestamp to Berkeley time, drop rows with no
-#' timestamp, keep only calls between two dates (so that every day in the
-#' data is a complete day), and add readable call type and source columns.
+#' Converts the time to Berkeley time, drops rows with no time, keeps the
+#' local calendar days from `first_date` to `last_date` (both included) and
+#' adds readable call type and source columns.
 #'
-#' @param raw Data frame with at least the columns `Incident_Number`,
+#' @param raw Data frame with the raw columns `Incident_Number`,
 #'   `CreateDatetime`, `Call_Type`, `Source` and `Priority`.
-#' @param first_date,last_date First and last local calendar day to keep
-#'   (both included), as Date or "YYYY-MM-DD" text.
-#' @return Tibble with one row per call and the columns `incident`,
-#'   `created_utc` (POSIXct, UTC), `date` (Date, Berkeley time), `hour`
-#'   (integer 0-23, Berkeley time), `call_code`, `call_label`, `source`,
-#'   `source_group` and `priority`, sorted by time.
+#' @param first_date,last_date Date or "YYYY-MM-DD" character.
+#' @return Tibble with one row per call, sorted by time: `incident`,
+#'   `created_utc` (POSIXct), `date` (Date), `hour` (integer 0-23),
+#'   `call_code`, `call_label`, `source`, `source_group`, `priority`
+#'   (character).
 clean_calls <- function(raw, first_date, last_date) {
   local <- to_pacific(raw$CreateDatetime)
   types <- split_call_type(raw$Call_Type)
@@ -103,28 +84,14 @@ clean_calls <- function(raw, first_date, last_date) {
     source_group = classify_source(raw$Source),
     priority = raw$Priority
   ) |>
-    filter(
-      !is.na(created_utc),
-      date >= as.Date(first_date),
-      date <= as.Date(last_date)
-    ) |>
+    filter(!is.na(created_utc), between(date, as.Date(first_date), as.Date(last_date))) |>
     arrange(created_utc, incident)
 }
 
 
-#' Save the cleaned table as a compressed CSV file.
+#' Read the clean table written by calls_01_clean.qmd
 #'
-#' @param clean Tibble made by `clean_calls()`.
-#' @param path File name ending in ".csv.gz".
-#' @return The input table, invisibly.
-save_clean_calls <- function(clean, path) {
-  write_csv(clean, path)
-}
-
-
-#' Read the table saved by `save_clean_calls()`.
-#'
-#' @param path File written by `save_clean_calls()`.
+#' @param path Character: path to `calls_clean.csv.gz`.
 #' @return Tibble with the same columns and types as `clean_calls()`.
 load_clean_calls <- function(path) {
   read_csv(
@@ -140,12 +107,12 @@ load_clean_calls <- function(path) {
 }
 
 
-#' Find the days that are not 24 hours long because the clocks change.
+#' Find the days that are 23 or 25 hours long because the clocks change
 #'
-#' @param first_date,last_date Range of calendar days to check (both
-#'   included), as Date or "YYYY-MM-DD" text.
-#' @param tz Time zone name.
-#' @return Date vector: the days in the range that have 23 or 25 hours.
+#' @param first_date,last_date Date or "YYYY-MM-DD": range of days to
+#'   check (both included).
+#' @param tz Character: time zone name.
+#' @return Date vector.
 dst_transition_dates <- function(first_date, last_date, tz = PACIFIC) {
   days <- seq(as.Date(first_date), as.Date(last_date) + 1, by = "day")
   midnights <- as.POSIXct(format(days), tz = tz)
@@ -154,16 +121,15 @@ dst_transition_dates <- function(first_date, last_date, tz = PACIFIC) {
 }
 
 
-#' Count calls for every day and every hour of the day.
+#' Count calls for every day and hour, with zeros for hours without calls
 #'
-#' Hours with no calls are kept as zeros. Without them the average for quiet
-#' hours (for example 4 am) would be too high.
+#' The zeros matter: leaving them out would make quiet hours look busier.
 #'
-#' @param calls Cleaned calls with `date` and `hour` columns.
-#' @param first_date,last_date First and last day of the table (both
-#'   included).
-#' @return Tibble with one row per day and hour: `date`, `hour` (0-23) and
-#'   `n` (number of calls, 0 if there were none).
+#' @param calls Data frame with `date` (Date) and `hour` (integer) columns.
+#' @param first_date,last_date Date or "YYYY-MM-DD": first and last day
+#'   (both included).
+#' @return Tibble with `date` (Date), `hour` (integer 0-23) and `n`
+#'   (integer count).
 hourly_counts <- function(calls, first_date, last_date) {
   all_days <- seq(as.Date(first_date), as.Date(last_date), by = "day")
   calls |>
@@ -174,48 +140,57 @@ hourly_counts <- function(calls, first_date, last_date) {
 }
 
 
-#' Average calls per hour of day, with a bootstrap confidence interval.
+#' Percentile interval for each row of a matrix of bootstrap estimates
 #'
-#' Whole days are resampled together (with replacement). This keeps the link
-#' between calls made on the same day.
+#' @param boot Numeric matrix: one row per estimate, one column per resample.
+#' @param level Numeric between 0 and 1: confidence level.
+#' @return Numeric matrix with one row per estimate and two columns: lower
+#'   and upper limit.
+row_intervals <- function(boot, level) {
+  edge <- (1 - level) / 2
+  unname(t(apply(boot, 1, quantile, probs = c(edge, 1 - edge), names = FALSE)))
+}
+
+
+#' Mean calls per hour of day, with a bootstrap confidence interval
 #'
-#' @param counts Tibble made by `hourly_counts()`: `date`, `hour`, `n`.
-#' @param n_boot Number of bootstrap resamples.
-#' @param level Confidence level, between 0 and 1.
-#' @param seed Seed for the random number generator, so the result can be
-#'   reproduced.
-#' @return Tibble with one row per hour: `hour`, `mean`, `low` and `high`.
+#' Whole days are resampled, because calls on the same day are related.
+#'
+#' @param counts Tibble from `hourly_counts()`.
+#' @param n_boot Integer: number of resamples.
+#' @param level Numeric between 0 and 1: confidence level.
+#' @param seed Integer: random seed, so the result can be reproduced.
+#' @return Tibble with `hour` (integer) and numeric `mean`, `low`, `high`.
 bootstrap_hourly_ci <- function(counts, n_boot = 2000, level = 0.95, seed = 159) {
-  wide <- counts |>
+  # One row per day, so that a resample draws whole days.
+  day_by_hour <- counts |>
     arrange(date, hour) |>
-    pivot_wider(names_from = hour, values_from = n)
-  day_by_hour <- as.matrix(wide[, -1])
-  n_days <- nrow(day_by_hour)
+    pivot_wider(names_from = hour, values_from = n) |>
+    select(-date) |>
+    as.matrix()
 
   set.seed(seed)
-  boot_means <- replicate(n_boot, {
-    picked_days <- sample(n_days, replace = TRUE)
-    colMeans(day_by_hour[picked_days, , drop = FALSE])
+  boot <- replicate(n_boot, {
+    days <- sample(nrow(day_by_hour), replace = TRUE)
+    colMeans(day_by_hour[days, , drop = FALSE])
   })
-  boot_means <- matrix(boot_means, nrow = ncol(day_by_hour))
+  ci <- row_intervals(boot, level)
 
-  tail <- (1 - level) / 2
   tibble(
     hour = as.integer(colnames(day_by_hour)),
     mean = unname(colMeans(day_by_hour)),
-    low = apply(boot_means, 1, quantile, probs = tail, names = FALSE),
-    high = apply(boot_means, 1, quantile, probs = 1 - tail, names = FALSE)
+    low = ci[, 1],
+    high = ci[, 2]
   )
 }
 
 
-#' Label each hour of the day as "Day" or "Night".
+#' Label hours of the day as "Day" or "Night"
 #'
-#' @param hour Integer vector, hour of day 0 to 23.
-#' @param day_start First hour that counts as day (included).
-#' @param day_end First hour that counts as night again (not part of the day).
-#' @return Character vector: "Day" when `day_start <= hour < day_end`,
-#'   otherwise "Night".
+#' @param hour Integer vector: hour of day, 0-23.
+#' @param day_start Integer: first hour of the day.
+#' @param day_end Integer: first hour of the night.
+#' @return Character vector: "Day" when `day_start <= hour < day_end`, otherwise "Night".
 label_period <- function(hour, day_start = 6, day_end = 18) {
   if (!(0 <= day_start && day_start < day_end && day_end <= 24)) {
     stop("need 0 <= day_start < day_end <= 24")
@@ -224,46 +199,54 @@ label_period <- function(hour, day_start = 6, day_end = 18) {
 }
 
 
-#' Label each call as "Day" or "Night" using sunrise and sunset.
+#' Label calls as "Day" or "Night" using sunrise and sunset in Berkeley
 #'
 #' @param created_utc POSIXct vector: time of each call.
-#' @param lat,lon Latitude and longitude of the place. Default: Berkeley.
-#' @param tz Local time zone of the place, used to find the calendar day.
-#' @return Character vector: "Day" if the call was made between sunrise and
-#'   sunset on its local calendar day, otherwise "Night". Missing times give
-#'   NA.
-label_sun_period <- function(created_utc, lat = BERKELEY_LAT, lon = BERKELEY_LON, tz = PACIFIC) {
-  local_date <- as_date(with_tz(created_utc, tz))
-  if (all(is.na(local_date))) {
+#' @return Character vector: "Day" between sunrise and sunset on the local calendar day,
+#'   otherwise "Night". Missing times give NA.
+label_sun_period <- function(created_utc) {
+  local_date <- as_date(with_tz(created_utc, PACIFIC))
+  known <- unique(local_date[!is.na(local_date)])
+  if (length(known) == 0) {
     return(rep(NA_character_, length(created_utc)))
   }
-  # Ask for local time: with tz = "UTC" the evening sunset falls on the next
-  # UTC date and suncalc returns the previous evening's sunset instead.
+  # Ask for local times. With tz = "UTC", suncalc gives the previous
+  # evening's sunset and almost every call would be labelled "Night".
   sun <- suncalc::getSunlightTimes(
-    date = unique(local_date[!is.na(local_date)]), lat = lat, lon = lon,
-    keep = c("sunrise", "sunset"), tz = tz
+    date = known, lat = BERKELEY[["lat"]], lon = BERKELEY[["lon"]],
+    keep = c("sunrise", "sunset"), tz = PACIFIC
   )
   row <- match(local_date, sun$date)
-  is_day <- created_utc >= sun$sunrise[row] & created_utc < sun$sunset[row]
-  if_else(is_day, "Day", "Night")
+  if_else(created_utc >= sun$sunrise[row] & created_utc < sun$sunset[row], "Day", "Night")
 }
 
 
-#' Share of each call type within the day and within the night.
+#' Keep the listed call types and put every other type into one group
 #'
-#' @param calls Cleaned calls with a `call_label` column and a `period`
-#'   column ("Day" or "Night").
-#' @param top_types Character vector of call types to report. All other
-#'   types are added together as "All other types".
-#' @return Tibble with one row per type in `top_types` plus "All other
-#'   types": `call_label`, `day_n` and `night_n` (number of calls), `day_pct`
-#'   and `night_pct` (percent of all calls in that period; each column sums
-#'   to 100) and `diff_pp` (night minus day, in percentage points).
+#' @param call_label Character vector of call types.
+#' @param top_types Character vector: types to keep.
+#' @return Factor with levels `top_types` followed by "All other types".
+lump_types <- function(call_label, top_types) {
+  factor(
+    if_else(call_label %in% top_types, call_label, OTHER_TYPES),
+    levels = c(top_types, OTHER_TYPES)
+  )
+}
+
+
+#' Share of each call type in the day and at night
+#'
+#' @param calls Data frame with character columns `call_label` and
+#'   `period` ("Day" or "Night").
+#' @param top_types Character vector: types to report; the rest become
+#'   "All other types".
+#' @return Tibble with `call_label`, counts `day_n` and `night_n`, and
+#'   numeric `day_pct`, `night_pct` (each sums to 100) and `diff_pp` (night
+#'   minus day, in percentage points).
 type_shares <- function(calls, top_types) {
   calls |>
     mutate(
-      call_label = if_else(call_label %in% top_types, call_label, OTHER_TYPES),
-      call_label = factor(call_label, levels = c(top_types, OTHER_TYPES)),
+      call_label = lump_types(call_label, top_types),
       period = factor(period, levels = c("Day", "Night"))
     ) |>
     count(call_label, period, .drop = FALSE) |>
@@ -279,79 +262,62 @@ type_shares <- function(calls, top_types) {
 }
 
 
-#' Bootstrap confidence intervals for the night-minus-day share differences.
+#' Bootstrap confidence intervals for `diff_pp` from `type_shares()`
 #'
-#' Whole calendar days are resampled, because calls on the same day are
-#' related (one event can produce several calls).
+#' Whole days are resampled, because one event can lead to several calls.
 #'
-#' @param calls Cleaned calls with `date`, `call_label` and `period` columns.
-#' @param top_types Call types to report; the rest become "All other types".
-#' @param n_boot Number of bootstrap resamples.
-#' @param level Confidence level, between 0 and 1.
-#' @param seed Seed for the random number generator.
-#' @return Tibble with the same rows as `type_shares()`: `call_label`,
-#'   `diff_pp`, `low` and `high`.
+#' @inheritParams type_shares
+#' @inheritParams bootstrap_hourly_ci
+#' @param calls Data frame with `date` (Date), `call_label` and `period`.
+#' @return Tibble with `call_label` and numeric `diff_pp`, `low`, `high`.
 share_diff_ci <- function(calls, top_types, n_boot = 2000, level = 0.95, seed = 159) {
-  type_levels <- c(top_types, OTHER_TYPES)
-  label <- if_else(calls$call_label %in% top_types, calls$call_label, OTHER_TYPES)
-  label <- factor(label, levels = type_levels)
+  type <- lump_types(calls$call_label, top_types)
   day_id <- factor(as.character(calls$date))
   is_day <- calls$period == "Day"
-
   # One row per calendar day, one column per call type.
-  day_counts <- unclass(table(day_id[is_day], label[is_day]))
-  night_counts <- unclass(table(day_id[!is_day], label[!is_day]))
+  day_counts <- unclass(table(day_id[is_day], type[is_day]))
+  night_counts <- unclass(table(day_id[!is_day], type[!is_day]))
 
-  difference <- function(day_total, night_total) {
-    100 * (night_total / sum(night_total) - day_total / sum(day_total))
+  diff_for_days <- function(days) {
+    day <- colSums(day_counts[days, , drop = FALSE])
+    night <- colSums(night_counts[days, , drop = FALSE])
+    100 * (night / sum(night) - day / sum(day))
   }
 
-  n_days <- nrow(day_counts)
   set.seed(seed)
-  boot <- replicate(n_boot, {
-    picked_days <- sample(n_days, replace = TRUE)
-    difference(
-      colSums(day_counts[picked_days, , drop = FALSE]),
-      colSums(night_counts[picked_days, , drop = FALSE])
-    )
-  })
+  boot <- replicate(n_boot, diff_for_days(sample(nrow(day_counts), replace = TRUE)))
+  ci <- row_intervals(boot, level)
 
-  tail <- (1 - level) / 2
   tibble(
-    call_label = type_levels,
-    diff_pp = unname(difference(colSums(day_counts), colSums(night_counts))),
-    low = apply(boot, 1, quantile, probs = tail, names = FALSE),
-    high = apply(boot, 1, quantile, probs = 1 - tail, names = FALSE)
+    call_label = levels(type),
+    diff_pp = unname(diff_for_days(seq_len(nrow(day_counts)))),
+    low = ci[, 1],
+    high = ci[, 2]
   )
 }
 
 
-#' Cramer's V, a 0-to-1 measure of how strongly two categories are linked.
+#' Cramer's V: strength of the link between two categories, from 0 to 1
 #'
-#' 0 means the row and column categories are unrelated; 1 means one fully
-#' determines the other. Unlike a p-value it does not grow just because the
-#' sample is large.
+#' Unlike a p-value, it does not grow just because the sample is large.
 #'
-#' @param counts Matrix or data frame of counts (rows by columns).
-#' @return A single number, Cramer's V.
+#' @param counts Numeric matrix or data frame of counts.
+#' @return Numeric, a single value between 0 and 1.
 cramers_v <- function(counts) {
   observed <- as.matrix(counts)
   total <- sum(observed)
   expected <- outer(rowSums(observed), colSums(observed)) / total
   chi_square <- sum((observed - expected)^2 / expected)
-  smaller_side <- min(dim(observed)) - 1
-  sqrt(chi_square / (total * smaller_side))
+  sqrt(chi_square / (total * (min(dim(observed)) - 1)))
 }
 
 
-#' Turn hours 0-23 into clock labels such as "12 am" and "3 pm".
+#' Write hours 0-23 as clock labels such as "12 am" and "3 pm"
 #'
-#' @param hour Integer vector, hours of the day 0 to 23.
-#' @return Character vector with one label per hour.
+#' @param hour Integer vector: hour of day, 0-23.
+#' @return Character vector.
 hour_label <- function(hour) {
-  if (any(hour < 0 | hour > 23)) {
-    stop("hours must be between 0 and 23")
-  }
+  stopifnot("hours must be between 0 and 23" = all(hour %in% 0:23))
   clock <- if_else(hour %% 12 == 0, 12, hour %% 12)
   paste(clock, if_else(hour < 12, "am", "pm"))
 }
