@@ -4,7 +4,7 @@
 
 - `make check-data`: fixed compressed snapshot and decompressed CSV hashes match the manifest.
 - `make test`: **15 test groups, 77 assertions, all passed**, with no code warnings.
-- `make all`: all three executable Quarto analysis notebooks and the final report rendered successfully in dependency order.
+- `make all`: all three executable Quarto analysis notebooks, the final report, and the contribution/reflection page rendered successfully in dependency order in the final committed-source check.
 - `make verify-results`: independent Python standard-library recomputation agrees with **1,665 numeric cells in 10 R output tables**, with tolerance `1e-10`.
 - Fresh-directory rebuild: copied the source and raw snapshot into a directory with **no processed cases, tables, figures or HTML**, then ran `make all`. **All 25 generated CSV files were byte-identical** to the original run. No processing/build warnings were found in the logs.
 - The earlier dry-run check has now been supplemented by an actual, separate conda installation from `environment.yml` on macOS arm64. A source copy started without processed cases, tables, figures or HTML. Its R 4.5.3, Quarto 1.11.9 and Python 3.15.2 completed `make all`, including all 77 assertions, all four HTML documents, all ten figures and the 1,665-cell independent verification. R libraries came only from the new environment and an empty user library; user startup files were disabled.
@@ -30,6 +30,15 @@ These checks establish computational consistency for the frozen snapshot. They d
 
 This additional validation covers macOS arm64. It does not establish that the final group repository runs on Linux or Binder.
 
+## Final committed-source check
+
+- Exported only committed files with `git archive` at `ca38c4b`, then removed all generated tables, figures and intermediates from that validation copy. No untracked source files or local Quarto installation were available to the build.
+- The independent conda environment completed the build: **77 assertions, five HTML pages, ten PNG figures, and all 1,665 independently checked values passed**. All 25 CSV outputs were byte-identical to the previous run in the same fresh environment.
+- A one-line correction at `537a163` changed the report's reflection link to its rendered HTML target. The report was rendered again, and local HTML parsing verified the link target, seven embedded figures, the approved assistance paragraph, and the final reflection wording.
+- The reflection body preserves the student's submitted text except for the three explicitly approved corrections. The approved assistance paragraph is identical in the main report, README and assistance record.
+- The final browser preview was unavailable because the browser policy blocks automatic `file://` navigation. Final checks used local HTML parsing; earlier figure/layout inspections remain recorded above.
+- `tables/final_handoff_verification.json` records the tested source revisions and outcomes. Whole-team integration and Linux/Binder execution remain outside this module check.
+
 ## Local delivery state
 
-The module is on the local `yanghong-crime-analysis` branch based on the team's `main` branch. Existing work is organized into five local commits by function using the actual commit timestamps: data/provenance, processing/tests, temporal analysis, spatial analysis, and reproducibility/build verification. Three documentation files, including the main report, remain uncommitted pending author review; the personal reflection is a separate review draft. No remote push, PR, merge, website publication or changes to teammates' branches have been made. Group integration is deferred as requested.
+The Crime module is fully committed on local branch `yanghong-crime-analysis`. The source includes the README, assistance record, main narrative and author contribution/reflection page. Commits preserve their actual timestamps and separate data, processing/tests, temporal analysis, spatial analysis, reproducibility, narrative, reflection, and the rendered-link correction. No remote push, PR, merge, website publication or changes to teammates' branches have been made. Group integration remains deferred as requested.
