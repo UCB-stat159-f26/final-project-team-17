@@ -7,6 +7,7 @@ project:
     - analysis/02_time_patterns.qmd
     - analysis/03_spatial_patterns.qmd
     - final_report_crime_analysis.qmd
+    - author_contribution_and_reflection.qmd
 format:
   html:
     theme: cosmo

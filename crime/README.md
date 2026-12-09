@@ -6,6 +6,8 @@ A standalone R/Quarto analysis of selected Berkeley PD case records, prepared fo
 
 After rendering, open `reports/final_report_crime_analysis.html`. The source is `final_report_crime_analysis.qmd`. Three executable analysis documents under `analysis/` cover data audit, time patterns, and ZIP concentration. All report HTML files embed their figures and can be read offline.
 
+The member contribution and personal reflection are in [author_contribution_and_reflection.qmd](author_contribution_and_reflection.qmd), rendered to `reports/author_contribution_and_reflection.html`.
+
 The principal findings are window-sensitive temporal comparisons and persistent baseline ZIP membership with changing shares. Exact numeric values are generated from the fixed snapshot, never manually inserted into saved result tables.
 
 RStudio users can open `Crime.Rproj` to use the module as the working directory.
@@ -66,11 +68,12 @@ crime/
   tables/                        regenerated machine-readable results
   figures/                       regenerated PNG figures
   final_report_crime_analysis.qmd main narrative (reads saved outputs)
+  author_contribution_and_reflection.qmd member contribution and reflection
   reports/                       self-contained rendered HTML (ignored)
   Makefile, environment.yml       module-level reproduction support
 ```
 
-`make all` validates data and runs tests, executes the three notebooks in order, and renders the narrative last. It then independently recomputes and compares 1,665 numeric cells using Python standard-library code. `make analysis` runs the same analysis scripts directly. Source documentation records inputs, types and outputs. Tests cover duplicate statutes, conflicting case attributes, unknown mappings, valid dates, period endpoints, zero cells, unknown monthly coverage, denominators, empty results, deterministic ties and baseline selection.
+`make all` validates data and runs tests, executes the three notebooks in order, and renders the narrative and reflection. It then independently recomputes and compares 1,665 numeric cells using Python standard-library code. `make analysis` runs the same analysis scripts directly. Source documentation records inputs, types and outputs. Tests cover duplicate statutes, conflicting case attributes, unknown mappings, valid dates, period endpoints, zero cells, unknown monthly coverage, denominators, empty results, deterministic ties and baseline selection.
 
 ## Tomorrow's integration
 

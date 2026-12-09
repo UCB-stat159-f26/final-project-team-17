@@ -32,7 +32,7 @@ test:
 analysis: check-data
 	$(RSCRIPT) --vanilla scripts/run_analysis.R
 
-# Each analysis notebook calls its corresponding script; the report renders last.
+# Analysis notebooks run first, followed by the narrative and reflection.
 all: check-data test
 	"$(QUARTO)" render
 	$(MAKE) verify-results
