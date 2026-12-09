@@ -5,10 +5,10 @@
 library(ggplot2)
 
 # 1. Load data processing functions
-source("collision_data_processing.R")
+source("shared/collision_data_processing.R")
 
 # 2. Read the dataset
-collision <- read.csv("collision_data.csv")
+collision <- read.csv("data/collision_data.csv")
 
 # 3. Clean collision data
 collision_clean <- clean_collision_data(collision)
@@ -46,9 +46,12 @@ p2 <- ggplot(yearly_counts, aes(x = Year, y = Collisions)) +
   ) +
   theme_minimal()
 
-ggsave("yearly_collisions.png", plot = p2,
-       width = 10, height = 5)
-
+ggsave(
+  "RQ2_month_year/yearly_collisions.png",
+  plot = p2,
+  width = 10,
+  height = 5
+)
 # 7. Count collisions by month
 monthly_counts <- as.data.frame(
   table(collision_clean$Month)
@@ -73,9 +76,12 @@ p3 <- ggplot(monthly_counts, aes(x = Month, y = Collisions)) +
   ) +
   theme_minimal()
 
-ggsave("monthly_collisions.png", plot = p3,
-       width = 9, height = 5)
-
+ggsave(
+  "RQ2_month_year/monthly_collisions.png",
+  plot = p3,
+  width = 9,
+  height = 5
+)
 # 9. Calculate average daily collisions by month
 days_per_month <- c(
   465, 424, 465, 450, 465, 450,
@@ -98,8 +104,12 @@ p4 <- ggplot(monthly_counts, aes(x = Month, y = Daily_Average)) +
   ) +
   theme_minimal()
 
-ggsave("monthly_daily_average.png", plot = p4,
-       width = 9, height = 5)
+ggsave(
+  "RQ2_month_year/monthly_daily_average.png",
+  plot = p4,
+  width = 9,
+  height = 5
+)
 
 # 11. Count collisions by year and month
 year_month_df <- as.data.frame(
@@ -130,5 +140,9 @@ p5 <- ggplot(year_month_df,
   ) +
   theme_minimal()
 
-ggsave("year_month_heatmap.png", plot = p5,
-       width = 9, height = 6)
+ggsave(
+  "RQ2_month_year/year_month_heatmap.png",
+  plot = p5,
+  width = 9,
+  height = 6
+)

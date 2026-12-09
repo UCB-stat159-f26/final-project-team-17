@@ -3,11 +3,11 @@
 
 library(ggplot2)
 
-# 1. Load helper functions
-source("collision_data_processing.R")
+# 1. Load data processing functions
+source("shared/collision_data_processing.R")
 
 # 2. Read the dataset
-collision <- read.csv("collision_data.csv")
+collision <- read.csv("data/collision_data.csv")
 
 # 3. Clean collision data
 collision_clean <- clean_collision_data(collision)
@@ -30,7 +30,7 @@ p1 <- ggplot(weekday_counts,
 
 # 6. Save figure
 ggsave(
-  "weekday_collisions.png",
+  "RQ1_weekday/weekday_collisions.png",
   plot = p1,
   width = 9,
   height = 5

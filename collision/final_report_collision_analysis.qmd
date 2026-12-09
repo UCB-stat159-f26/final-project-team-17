@@ -55,7 +55,7 @@ I think these steps are important because even a small issue with date formattin
 
 To answer my first research question, I grouped the collision records by day of the week and calculated the total number of reported collisions for each day from 2011 to 2025.
 
-![Traffic collisions by day of the week in Berkeley](weekday_collisions.png)
+![Traffic collisions by day of the week in Berkeley](RQ1_weekday/weekday_collisions.png)
 
 The results show that Friday had the highest number of reported collisions, with 2,620 incidents, while Sunday had the lowest, with 1,660 incidents. Tuesday and Wednesday also had relatively high collision counts, with 2,474 and 2,465 incidents. Overall, weekdays had more reported collisions than weekends.
 
@@ -74,7 +74,7 @@ This makes me realize that simply comparing the number of collisions can be usef
 
 To examine how traffic collisions changed over time, I first calculated the total number of reported collisions for each year from 2011 to 2025.
 
-![Annual traffic collisions in Berkeley](yearly_collisions.png)
+![Annual traffic collisions in Berkeley](RQ2_month_year/yearly_collisions.png)
 
 The results show that the number of reported collisions increased during several years before reaching its highest point in 2017, with 1,423 collisions. After 2017, the number generally declined, with a particularly large decrease in 2020, when only 587 collisions were recorded. The number increased again in 2021 and 2022, but remained below the levels observed in earlier years.
 
@@ -84,7 +84,7 @@ One possible explanation for the decrease in 2020 is the COVID-19 pandemic, sinc
 
 Next, I compared the total number of collisions across different months to see whether there were any seasonal patterns.
 
-![Monthly traffic collisions in Berkeley](monthly_collisions.png)
+![Monthly traffic collisions in Berkeley](RQ2_month_year/monthly_collisions.png)
 
 October had the highest total number of reported collisions, with 1,500 incidents, while February had the lowest total, with 1,218 incidents. September and November also had relatively high collision counts.
 
@@ -92,7 +92,7 @@ However, I realized that comparing monthly totals may not be completely fair bec
 
 To address this issue, I calculated the average number of reported collisions per calendar day for each month across 2011 to 2025.
 
-![Average daily traffic collisions by month](monthly_daily_average.png)
+![Average daily traffic collisions by month](RQ2_month_year/monthly_daily_average.png)
 
 After adjusting for the number of days, September had the highest average, with approximately 3.29 collisions per day, followed by October with approximately 3.23. January had the lowest average, with approximately 2.64 collisions per day.
 
@@ -102,7 +102,7 @@ I found this comparison interesting because October had the highest total number
 
 Finally, I created a heatmap to compare collision counts across both years and months.
 
-![Traffic collisions by month and year](year_month_heatmap.png)
+![Traffic collisions by month and year](RQ2_month_year/year_month_heatmap.png)
 
 The heatmap shows that collision counts were generally higher in several years before 2019, especially around 2015 to 2018. In contrast, 2020 and 2021 had lower collision counts across many months.
 

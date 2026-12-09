@@ -1,7 +1,7 @@
 # Tests for collision data processing functions
 
 # Load functions
-source("collision_data_processing.R")
+source("shared/collision_data_processing.R")
 
 # Create a small test dataset
 test_data <- data.frame(
