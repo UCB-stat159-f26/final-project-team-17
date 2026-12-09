@@ -1,76 +1,36 @@
-AI documentation - STAT 159 Project 3, Team 17
-================================================
+AI Documentation — STAT 159 Project 3, Team 17
 
-Each team member describes their own AI use below.
+Xiaoyang Yan — Calls for Service (RQ1 and RQ2)
 
+My role
 
-Xiaoyang Yan - Calls for Service (RQ1 and RQ2)
-----------------------------------------------
+I chose Berkeley’s Calls for Service dataset and defined the two research questions for my part of the project:
+
+1. How does the number of calls for service vary by hour of day in Berkeley?
+2. How do the most common types of calls for service differ between daytime and nighttime in Berkeley?
+
+I chose R for my analysis and used the Project 3 instructions and the team repository to give Claude context for the work. I asked Claude to check my section against the assignment requirements and revise the code for readability while preserving the results. I also used its step-by-step explanations in Chinese to study the statistical methods and understand how the results addressed my research questions.
 
 Tool and version
-  Claude Code (desktop app): model Claude Fable 5.2 on December 1 and
-  December 9, 2026, and Claude Opus 5.5 later on December 9, 2026.
-  An earlier Claude Code session on November 17, 2026 was used for a first
-  look at the data and a draft of my proposal answers.
 
-What I used it for
-  - Reading the Project 3 instructions and listing the deliverables.
-  - Downloading the Calls for Service table from the Transparency Hub.
-  - Writing the helper functions in calls/R/ (calls.R, download.R,
-    plotting.R) and their tests in calls/tests/testthat/test-calls.R.
-  - Writing the code and a first draft of the text for the three notebooks:
-    calls/analysis/calls_01_clean.qmd, calls_02_hourly.qmd and
-    calls_03_day_night.qmd.
-  - Writing the first version of environment.yml, Makefile, _quarto.yml,
-    index.qmd and .gitignore.
-  - Checking the work: running the tests, rendering the notebooks,
-    comparing every number in the text with the output, and writing the
-    same analysis a second time in Python to confirm that both versions
-    give the same numbers (the Python version is not in this repository).
-  - An independent review by a second AI agent, which recomputed the numbers
-    from the raw file. After that review the AI added the tables for calls
-    per day, for each year and for evening / late night in
-    calls_03_day_night.qmd, and rewrote several conclusions that said more
-    than the data supports.
-  - Simplifying the functions in calls/R/ after comparing them with the
-    tidyverse style guide, and moving my files into calls/ (December 9). All result tables and figures were checked to
-    be identical before and after the change.
-  - Explaining the methods and the results to me in Chinese, step by step
-    (a study page for myself; it is not part of this repository).
+I used Claude Code in the desktop app for an initial look at the data and a draft of my proposal responses on November 17, 2026. I used Claude Fable 5.2 on December 1 and December 9, and Claude Opus 5.5 later on December 9.
 
-  The research questions and the choice of dataset are my own.
+How I used AI
 
-Primary prompts (translated from Chinese)
-  1. "Visit https://stat159.berkeley.edu/fall-2026/. I am about to do
-     Project 3, a group project. I will send you our group's topics."
-  2. "Dataset: Calls for Service Data. RQ1: How does the number of calls for
-     service vary by hour of day in Berkeley? RQ2: How do the most common
-     types of calls for service differ between daytime and nighttime in
-     Berkeley? This is my topic."
-  3. I gave it the link to our team repository.
-  4. I pasted the full Project 3 instructions.
-  5. "I want to use R. Does it affect me what the others use?"
-  6. (December 9) "I don't want the code to be bad. Look at how other people
-     write code that is concise but easy to read. Accuracy must not be
-     sacrificed."
-  7. "Check the instructor's requirements for this project and what the
-     course wants us to learn, and make sure the project meets them."
-  8. "The assignment should be entirely in English."
-  9. "Commit when needed, and keep commit messages short and clear."
-  10. "Move my files into one folder and make them more organized."
+* Data and implementation. Claude reviewed the Project 3 instructions, summarized the deliverables, and downloaded the Calls for Service data from Berkeley’s Transparency Hub. It drafted the R functions in `calls/R/`, the tests in `calls/tests/testthat/test-calls.R`, and the code and initial explanations in the three notebooks under `calls/analysis/`. It also drafted initial versions of `environment.yml`, `Makefile`, `_quarto.yml`, `index.qmd`, and `.gitignore`.
+* Statistical methods. Claude proposed and implemented the day-level bootstrap, chi-square tests, Cramér’s V, and a sensitivity check using sunrise and sunset times.
+* Verification and revision. Claude ran the tests, rendered the notebooks, and compared the reported numbers with the notebook output. It also reproduced the analysis in Python. A second AI agent independently recalculated the results from the raw data. After that review, Claude added tables showing calls per day, results by year, and a breakdown of evening and late-night calls. It also revised conclusions that went beyond what the data supported.
+* Code organization and study. On December 9, Claude simplified the R functions using the tidyverse style guide as a reference and reorganized my project files under `calls/`. It checked that the result tables and figures matched before and after the changes. The Python cross-check and the Chinese study notes are outside the project repository.
 
-Where it was applied
-  All files listed above. The AI chose the specific methods (bootstrap by
-  day, chi-square tests, Cramer's V, the sunrise/sunset check) and wrote the
-  code and the first draft of the notebook text.
+Primary prompt summaries
 
-What I did myself
-  [Xiaoyang: fill this in before submitting - for example which parts you
-  read and checked, what you changed, and what you rewrote in your own
-  words.]
+The following summarize my original prompts in English.
 
+1. Define the analysis within the assignment. Review the STAT 159 Project 3 instructions and use the team repository, the Calls for Service dataset, and my two research questions as context for my section.
+2. Coordinate my R work with the group. Explain how using R for my analysis would affect how my work fits into the team project if other members use different tools.
+3. Review the work against the course requirements. Check whether my section meets the instructor’s deliverables and supports the course’s learning objectives. Keep the submitted materials in English.
+4. Improve readability and organization. Use examples of concise, readable code to guide revisions while preserving accuracy. Organize my files in one folder and use brief, descriptive commit messages when committing changes.
 
 Other team members
-------------------
 
-[Add your own section here.]
+[Each team member adds their own AI-use documentation here.]
