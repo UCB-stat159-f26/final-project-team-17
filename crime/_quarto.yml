@@ -1,0 +1,25 @@
+project:
+  type: default
+  output-dir: reports
+  execute-dir: project
+  render:
+    - analysis/01_data_audit.qmd
+    - analysis/02_time_patterns.qmd
+    - analysis/03_spatial_patterns.qmd
+    - final_report_crime_analysis.qmd
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    code-fold: true
+    code-tools: true
+    fig-dpi: 160
+execute:
+  cache: false
+  freeze: false
+  warning: true
+  error: false
+lang: en

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "csv_files_identical": [
+    "audit_flow.csv",
+    "audit_year.csv",
+    "baseline_hotspot_combined.csv",
+    "baseline_hotspots.csv",
+    "calendar_coverage.csv",
+    "case_multiplicity.csv",
+    "category_counts.csv",
+    "category_year_counts.csv",
+    "geographic_audit.csv",
+    "monthly_family.csv",
+    "monthly_total.csv",
+    "period_effects.csv",
+    "period_family.csv",
+    "period_incident_type.csv",
+    "period_total.csv",
+    "report_incident_changes.csv",
+    "report_period_summary.csv",
+    "report_type_hotspots.csv",
+    "report_values.csv",
+    "spatial_coverage.csv",
+    "spatial_sensitivity.csv",
+    "temporal_sensitivity.csv",
+    "zip_by_type.csv",
+    "zip_period.csv",
+    "zip_year.csv"
+  ],
+  "count": 25,
+  "build": "Fresh directory with no prior processed data, tables, figures, or rendered HTML; existing installed R dependencies reused."
+}

@@ -2,6 +2,8 @@
 .Rhistory
 .RData
 .Rproj.user/
+__pycache__/
+*.py[cod]
 .quarto/
 *_files/
 data/processed/
