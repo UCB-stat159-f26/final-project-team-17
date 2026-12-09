@@ -1,0 +1,21 @@
+---
+title: "Final Project Reflection"
+author: "Jiayi Wu"
+format: html
+---
+
+# Author Contribution
+
+I was responsible for analyzing the Berkeley Police Department Collision Data. I focused on two research questions: how traffic collision counts vary by day of the week and how collision patterns change across months and years.
+
+I used R to clean the data, calculate collision counts, and create visualizations using ggplot2. I also wrote two reusable functions for data processing and created tests to check their outputs. Finally, I documented my methods and findings in a Quarto research report.
+
+# Personal Reflection - Jiayi Wu
+
+Compared to Project 2, where I mainly tried to reproduce existing results, this project gave me more freedom to explore my own research questions. I learned that choosing how to analyze and present data is just as important as writing the code itself.
+
+One challenge I encountered was understanding the different date variables in the original dataset. I noticed that the weekday values did not directly match the dates, so I recalculated the weekdays in R instead of relying on the existing column. I also learned the importance of testing functions. When I tested my data cleaning function on a dataset with only one column, I found an error and fixed it using `drop = FALSE`.
+
+Another interesting part of this project was comparing monthly collision totals with average daily collisions. October had the highest total number of collisions, but September had the highest daily average. This showed me that different ways of summarizing data can lead to different conclusions.
+
+If I had more time or access to additional data, I would like to investigate whether traffic volume or road conditions help explain these patterns. Overall, this project helped me become more comfortable working with R, organizing my code, testing functions, and thinking critically about the results.

@@ -1,6 +1,17 @@
 ---
-title: "Traffic Collision Patterns in Berkeley"
+title: 'Final Project Report: Collision Analysis'
 format: html
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
 ---
 
 # Introduction
@@ -127,4 +138,3 @@ Overall, this project helped me better understand how to use real-world data to 
 # References
 
 Berkeley Police Department. (n.d.). *Collision Data (2011 to Current).* Berkeley Police Transparency Hub. Retrieved December 9, 2026, from https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/traffic-safety
-
