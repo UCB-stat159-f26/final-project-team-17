@@ -109,7 +109,7 @@ This is a substantive qualification: the claim that later records were below the
 
 The spatial analysis groups eight labels into vehicle break-ins, vehicle theft, building burglary and other theft. It retains the 15 reported ZIP labels observed in the main-window case dataset; 13 contain at least one case in the spatial subset. These categories cover `r v("spatial_cases_with_reported_zip")` cases with usable ZIPs. A ZIP share is the fraction of those selected records, not an area density or a person's probability of victimization.
 
-![Distribution of selected spatial records across reported ZIP labels.](figures/zip_period.png){#fig-zips fig-alt="ZIP shares of selected theft, burglary and vehicle-theft cases in the three study periods."}
+![Mean selected cases per calendar month by reported ZIP label and period.](figures/zip_period.png){#fig-zips fig-alt="Mean selected theft, burglary and vehicle-theft cases per calendar month across reported ZIP labels in the three study periods."}
 
 The three baseline leaders were `r v("hotspot_zips")`. Their membership is preserved in the later-period top three, although 94703 and 94710 exchange second and third place in 2020-2021. Membership persistence does not mean their individual or combined shares were constant.
 
@@ -152,7 +152,7 @@ No p-values or sampling confidence intervals are attached to these descriptive s
 
 The executable audit, temporal and spatial notebooks call documented functions in separate R scripts. The source snapshot is losslessly compressed and checksum-verified; intermediate cases, summary CSVs and figures are regenerated in dependency order. This narrative only reads saved summaries and figures. From the repository root, `make -C crime all` runs the module tests and renders the three analysis notebooks followed by this report and the contribution/reflection page. The module README documents the environment, alternative analysis-only command and output locations.
 
-The member contribution and personal reflection are available in [Yanghong Liu: Contribution and reflection](author_contribution_and_reflection.html).
+The member contribution and personal reflection are available in [Yanghong Liu: Contribution and reflection](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/crime/author_contribution_and_reflection.qmd).
 
 I used Codex to discuss our project plan and improve our approach based on those discussions. Codex also helped write and debug the data-cleaning and analysis code. I used it to write tests and interpret the results of the checks.
 

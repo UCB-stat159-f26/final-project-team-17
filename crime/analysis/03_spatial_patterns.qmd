@@ -26,7 +26,7 @@ show_table <- function(path, digits = 2) {
 
 All nonmissing ZIP labels are retained, including low-frequency or unusual labels. These labels are not validated municipal polygons. Counts are not area densities or per-capita risks. Shares refer only to selected cases with usable ZIP labels.
 
-![Selected case shares by ZIP and period.](../figures/zip_period.png){fig-alt="Shares of selected theft and burglary cases across reported ZIP labels for each study period."}
+![Mean selected cases per calendar month by ZIP and period.](../figures/zip_period.png){fig-alt="Mean selected theft, burglary and vehicle-theft cases per calendar month across reported ZIP labels in each study period."}
 
 ```{r}
 show_table("tables/zip_period.csv", 3)

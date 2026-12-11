@@ -1,0 +1,128 @@
+/* Page-specific report styles. Load from index.qmd, not _quarto.yml. */
+main#quarto-document-content {
+  line-height: 1.6;
+}
+
+/* knitr adds .small and .table-sm; give its tables the same type and spacing
+   as the Markdown tables while retaining the site's Cosmo typeface. */
+main#quarto-document-content table {
+  width: 100%;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-variant-numeric: lining-nums tabular-nums;
+  --bs-table-striped-bg: transparent;
+}
+
+main#quarto-document-content table :is(th, td) {
+  padding: 0.6rem 0.7rem;
+  vertical-align: top;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+main#quarto-document-content table th {
+  font-weight: 600;
+}
+
+/* Data Overview: Dataset / Analysis window / Unit / Records. */
+main#quarto-document-content #data-overview table :is(th, td):nth-child(4) {
+  text-align: right !important;
+}
+
+/* Both Crime tables have a descriptive first column followed by numbers.
+   The explicit alignment also covers a textual "Reference" baseline cell. */
+main#quarto-document-content #crime [id^="tbl-"] table :is(th, td):not(:first-child) {
+  text-align: right !important;
+}
+
+main#quarto-document-content #crime [id^="tbl-"] table td:not(:first-child) {
+  white-space: nowrap;
+}
+
+/* Long questions need more room than their RQ number and dataset label.
+   Pandoc otherwise gives these three columns equal inline widths. */
+main#quarto-document-content #research-questions table col:nth-child(1) {
+  width: 12% !important;
+}
+
+main#quarto-document-content #research-questions table col:nth-child(2) {
+  width: 22% !important;
+}
+
+main#quarto-document-content #research-questions table col:nth-child(3) {
+  width: 66% !important;
+}
+
+/* Quarto uses figcaption for both numbered table titles and figure captions. */
+main#quarto-document-content :is(figcaption, caption, .quarto-float-caption) {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--bs-secondary-color, #555);
+}
+
+main#quarto-document-content .quarto-float-caption-top {
+  margin-bottom: 0.55rem;
+}
+
+main#quarto-document-content .quarto-float-caption-bottom {
+  margin-top: 0.65rem;
+}
+
+main#quarto-document-content .quarto-float {
+  margin-top: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Keep legible text on narrow screens. Tables scroll independently instead
+   of squeezing numbers or widening the whole page; no content is removed. */
+@media screen and (max-width: 767.98px) {
+  main#quarto-document-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  main#quarto-document-content table :is(th, td) {
+    min-width: 6rem;
+  }
+
+  main#quarto-document-content #data-overview table :is(th, td):nth-child(2),
+  main#quarto-document-content #data-overview table :is(th, td):nth-child(3) {
+    min-width: 10rem;
+  }
+
+  main#quarto-document-content #research-questions table :is(th, td):last-child,
+  main#quarto-document-content #analysis-materials-and-reproduction table :is(th, td):last-child {
+    min-width: 20rem;
+  }
+
+  main#quarto-document-content #crime [id^="tbl-"] table :is(th, td):first-child {
+    min-width: 9rem;
+  }
+
+  main#quarto-document-content #tbl-crime-periods table :is(th, td):last-child {
+    min-width: 10rem;
+  }
+}
+
+/* Scrolling is only a screen behavior; printed tables must show every cell. */
+@media print {
+  main#quarto-document-content table {
+    display: table;
+    overflow: visible;
+    font-size: 10pt;
+  }
+
+  main#quarto-document-content table :is(th, td) {
+    min-width: 0;
+    padding: 0.35rem 0.45rem;
+  }
+
+  main#quarto-document-content :is(figcaption, caption, .quarto-float-caption) {
+    font-size: 9pt;
+  }
+}

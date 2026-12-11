@@ -1,7 +1,14 @@
-"""Process the raw stop data for RQ1: stop reason by perceived race/ethnicity.
+"""Prepare local RQ1 (group RQ5): stop reason by perceived race/ethnicity.
 
-Run from the repo root:
+Run from the ``stops/`` directory, not the repository root:
     python scripts/process_rq1_data.py
+
+Reads ``data/raw/2026-12-10_stop_data_2024_current.csv`` relative to that working
+directory. Writes person-stop rows, group counts, and within-group proportions
+to ``data/processed/rq1_*.csv``. Groups with fewer than 200 person-stop rows are
+combined as Other. Run this script before the RQ1 analysis notebook; execute
+that notebook from ``stops/notebooks/``. See ``stops/README.md`` for the full
+sequence and required Python packages.
 """
 import os
 import sys

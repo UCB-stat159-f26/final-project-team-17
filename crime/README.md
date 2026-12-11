@@ -1,6 +1,6 @@
 # Crime module -- Yanghong Liu
 
-A standalone R/Quarto analysis of selected Berkeley PD case records, prepared for STAT 159 Project 3. It is organized into data, separate research-question scripts, shared functions, tests, figures, and a narrative report. All shared group integration is deferred.
+A standalone R/Quarto analysis of selected Berkeley PD case records, prepared for STAT 159 Project 3. It is organized into data, separate research-question scripts, shared functions, tests, figures, and a narrative report. The module can be rebuilt independently and supplies the Crime results in the team's main narrative.
 
 ## Read the results
 
@@ -75,9 +75,11 @@ crime/
 
 `make all` validates data and runs tests, executes the three notebooks in order, and renders the narrative and reflection. It then independently recomputes and compares 1,665 numeric cells using Python standard-library code. `make analysis` runs the same analysis scripts directly. Source documentation records inputs, types and outputs. Tests cover duplicate statutes, conflicting case attributes, unknown mappings, valid dates, period endpoints, zero cells, unknown monthly coverage, denominators, empty results, deterministic ties and baseline selection.
 
-## Tomorrow's integration
+## Group integration notes
 
-The Crime module can be added to the team's Quarto navigation after its analysis notebooks are scheduled before the main group narrative. The group Makefile should invoke this module's test and analysis stages, or include its three notebooks in the combined execution order. Reconcile environment dependencies, contribution/reflection content, AI documentation, licensing and Binder/GitHub Pages at group level. No remote branch was changed by building this module.
+The repository-root [main narrative](../index.qmd) summarizes the Crime questions as RQ3-4 and reads this module's saved tables. Its presentation figures are rebuilt separately by [report/prepare_figures.R](../report/prepare_figures.R); the original analysis figures remain in `crime/figures/`. See [the main narrative's rebuild instructions](../report/README.md) for that presentation step.
+
+The root `make all` now includes the three Crime analysis notebooks and Crime report in the team website build. Crime also retains its own Makefile and environment for an independent module rebuild, including its tests and verification checks. When Crime inputs or analysis code change, run `make -C crime all` before refreshing the main narrative's presentation figures and HTML. Website navigation and publication are coordinated at group level.
 
 ## Attribution and licenses
 
