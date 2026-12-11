@@ -1,1 +1,23 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Quarto build output
+.quarto/
+_site/
+*_files/
+**/analysis/*.html
+/.quarto/
+**/*.quarto_ipynb
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.venv/
 .ipynb_checkpoints/
+.pytest_cache/
+
+# Editor and operating system files
+.vscode/
+.DS_Store

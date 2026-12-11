@@ -1,0 +1,17 @@
+name: stat159-team17
+channels:
+  - conda-forge
+dependencies:
+  # R and the packages used in R/ and analysis/
+  - r-base=4.5
+  - r-tidyverse
+  - r-here
+  - r-knitr
+  - r-rmarkdown
+  - r-jsonlite
+  - r-suncalc
+  - r-testthat
+  - r-withr
+  # Builds the notebooks and the website
+  - quarto
+  - make
