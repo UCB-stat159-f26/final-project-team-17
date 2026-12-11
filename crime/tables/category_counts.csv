@@ -1,0 +1,42 @@
+incident_type,crime_family,include_crime,include_spatial,spatial_group,cases_all_dates,cases_main_window,raw_statute_rows
+Theft Misdemeanor (Under $950),Property-related,TRUE,TRUE,Other theft,18297,16500,22667
+Burglary Auto,Property-related,TRUE,TRUE,Vehicle break-ins,14868,14396,15993
+Vehicle Stolen,Property-related,TRUE,TRUE,Vehicle theft,8571,8029,9981
+Disturbance,Excluded,FALSE,FALSE,,8738,7863,13953
+Theft Felony (over $950),Property-related,TRUE,TRUE,Other theft,7175,6537,8685
+Vandalism,Property-related,TRUE,FALSE,,6858,6373,7861
+Burglary Residential,Property-related,TRUE,TRUE,Building burglary,5721,5360,7672
+Assault/Battery Misdemeanor,Violence-related,TRUE,FALSE,,5242,4729,7076
+Theft from Auto,Property-related,TRUE,TRUE,Vehicle break-ins,4811,4314,5275
+Burglary Commercial,Property-related,TRUE,TRUE,Building burglary,3543,3352,5159
+Narcotics Violation,Other selected offenses,TRUE,FALSE,,3493,3177,7791
+Robbery,Violence-related,TRUE,FALSE,,3161,3028,5249
+Identity Theft,Property-related,TRUE,FALSE,,2997,2826,3953
+Fraud/Forgery,Property-related,TRUE,FALSE,,3120,2795,4775
+Domestic violence,Violence-related,TRUE,FALSE,,2852,2571,5263
+Vehicle Code Violation,Excluded,FALSE,FALSE,,2454,2124,3895
+Assault/Battery Felony,Violence-related,TRUE,FALSE,,1879,1685,3771
+Alcohol Related Offense,Other selected offenses,TRUE,FALSE,,1479,1416,2592
+Gun/Weapon,Other selected offenses,TRUE,FALSE,,748,722,2317
+Brandishing a weapon,Violence-related,TRUE,FALSE,,800,717,1456
+Sexual Assault Felony,Violence-related,TRUE,FALSE,,779,716,1404
+Arson,Property-related,TRUE,FALSE,,533,485,708
+Sexual Assault Misdemeanor,Violence-related,TRUE,FALSE,,476,436,663
+Theft from Person,Property-related,TRUE,TRUE,Other theft,437,421,564
+Child Abuse,Violence-related,TRUE,FALSE,,459,396,675
+Vehicle Recovered,Excluded,FALSE,FALSE,,394,372,1026
+2nd Response,Excluded,FALSE,FALSE,,292,271,293
+Sexual Assault Juvenile,Violence-related,TRUE,FALSE,,269,269,452
+Outside Agency Report,Excluded,FALSE,FALSE,,159,149,224
+Runaway Juvenile (601 W&I),Excluded,FALSE,FALSE,,74,73,79
+Municipal Code Offense,Excluded,FALSE,FALSE,,56,55,98
+Missing Junvenile,Excluded,FALSE,FALSE,,54,51,64
+Kidnapping,Violence-related,TRUE,FALSE,,37,37,88
+"Prostitution, gambling, etc.",Other selected offenses,TRUE,FALSE,,35,35,48
+Disturbance - Noise,Excluded,FALSE,FALSE,,43,34,59
+Homicide,Violence-related,TRUE,FALSE,,24,23,58
+City Incident Documentation,Excluded,FALSE,FALSE,,20,18,23
+Death Investigation,Excluded,FALSE,FALSE,,7,5,12
+Missing Adult,Excluded,FALSE,FALSE,,3,3,5
+Driving under the influence,Excluded,FALSE,FALSE,,39,1,73
+Property Control,Excluded,FALSE,FALSE,,1,0,1

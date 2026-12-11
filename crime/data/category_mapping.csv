@@ -1,0 +1,42 @@
+incident_type,include_crime,crime_family,include_spatial,spatial_group,rationale
+2nd Response,FALSE,Excluded,FALSE,,Ambiguous response label; no specific crime identified.
+Alcohol Related Offense,TRUE,Other selected offenses,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Arson,TRUE,Property-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Assault/Battery Felony,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Assault/Battery Misdemeanor,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Brandishing a weapon,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Burglary Auto,TRUE,Property-related,TRUE,Vehicle break-ins,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Burglary Commercial,TRUE,Property-related,TRUE,Building burglary,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Burglary Residential,TRUE,Property-related,TRUE,Building burglary,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Child Abuse,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+City Incident Documentation,FALSE,Excluded,FALSE,,Administrative documentation label.
+Death Investigation,FALSE,Excluded,FALSE,,Investigation does not by itself identify a crime.
+Disturbance,FALSE,Excluded,FALSE,,Broad call/event label without a specific criminal offense.
+Disturbance - Noise,FALSE,Excluded,FALSE,,Broad disturbance label; offense status is not established.
+Domestic violence,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Driving under the influence,FALSE,Excluded,FALSE,,Traffic enforcement category outside this selected-crime scope.
+Fraud/Forgery,TRUE,Property-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Gun/Weapon,TRUE,Other selected offenses,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Homicide,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Identity Theft,TRUE,Property-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Kidnapping,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Missing Adult,FALSE,Excluded,FALSE,,"Missing-person record, not a specified crime."
+Missing Junvenile,FALSE,Excluded,FALSE,,"Missing-person record, not a specified crime; source spelling retained."
+Municipal Code Offense,FALSE,Excluded,FALSE,,Unspecified municipal-code violation; excluded from selected-crime definition.
+Narcotics Violation,TRUE,Other selected offenses,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Outside Agency Report,FALSE,Excluded,FALSE,,Outside-agency documentation; unclear occurrence jurisdiction.
+Property Control,FALSE,Excluded,FALSE,,Administrative property record.
+"Prostitution, gambling, etc.",TRUE,Other selected offenses,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Robbery,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Runaway Juvenile (601 W&I),FALSE,Excluded,FALSE,,"Status/event record, not a selected crime category."
+Sexual Assault Felony,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Sexual Assault Juvenile,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Sexual Assault Misdemeanor,TRUE,Violence-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Theft Felony (over $950),TRUE,Property-related,TRUE,Other theft,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Theft Misdemeanor (Under $950),TRUE,Property-related,TRUE,Other theft,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Theft from Auto,TRUE,Property-related,TRUE,Vehicle break-ins,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Theft from Person,TRUE,Property-related,TRUE,Other theft,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Vandalism,TRUE,Property-related,FALSE,,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.
+Vehicle Code Violation,FALSE,Excluded,FALSE,,Unspecified traffic/code violation outside selected scope.
+Vehicle Recovered,FALSE,Excluded,FALSE,,"Recovery event, not a new theft incident."
+Vehicle Stolen,TRUE,Property-related,TRUE,Vehicle theft,Analytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.

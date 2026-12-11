@@ -1,0 +1,24 @@
+---
+title: "Yanghong Liu: Contribution and reflection"
+author: "Yanghong Liu"
+---
+
+# Contribution
+
+Yanghong Liu's contribution is the Crime module, covering changes in selected recorded cases over time and the concentration and persistence of theft-related records across reported ZIP labels. The module includes data preparation, analysis, figures, tests, a narrative report, and reproducibility support.
+
+# Personal reflection
+
+Whereas my first set of research questions examined changes in Berkeley crime reports during the coronavirus outbreak and whether the hot spots for property crimes remained the same, the final research will retain these two concepts but focus on a more limited set of crime reports.
+
+An essential aspect to consider is which observations should be included. The data file contains 152,001 observations, but only 110,998 different case numbers since one case could have more than one statute. To determine the number of observations, a row-wise approach would yield a different conclusion than counting cases. The cleaning process will check this.
+
+However, the time ratio is also influenced by the denominator. The three periods have 48, 24, and 48 months, so I analyze the ratios based on monthly averages. It is also important for me to distinguish between volume and composition. The average monthly number of property records decreased during 2020-2021, but their percentage of the chosen records increased. This may be because other categories decreased.
+
+The test for windows has altered my response to my initial query. In the primary comparison test, the monthly average in the later period is approximately 1.4% lower than in the baseline period. In contrast, in the alternate comparison test, the monthly average in the later period is roughly 11.5% higher than in the baseline period. Both the baseline and later periods change.
+
+Regarding the question about space, I understand using the baseline top-three ZIP codes as a way to track the same places throughout the period under consideration. The three ZIP codes continue to feature prominently even if the overall proportion is different. However, this does not mean that the people living there have the most personal risk.
+
+The main problem is isolating the effects of any shift in reported cases from changes in actual crime. The same standard for case-cleaning cannot verify that reporting and classification remain constant over time.
+
+If I continued this project, my next steps would focus on documenting the history of reporting and classification before moving on to a more complicated model. This way, I would have a concise record of the decisions regarding categories and denominators, which will influence what the numbers could actually say.

@@ -1,0 +1,1324 @@
+{
+  "audit": {
+    "raw_rows": 152001,
+    "cases": 110998,
+    "main_all_cases": 102364,
+    "main_selected_crimes": 91345,
+    "main_selected_spatial": 58909,
+    "main_spatial_missing_zip": 0
+  },
+  "schemes": {
+    "main": [
+      {
+        "period": "2016-2019",
+        "months": 48,
+        "n": 37557,
+        "monthly_mean": 782.4375,
+        "families": {
+          "Other selected offenses": {
+            "n": 3041,
+            "monthly_mean": 63.354166666666664,
+            "share": 0.080970258540352,
+            "change_from_baseline_pct": 0.0,
+            "share_change_from_baseline_pp": 0.0
+          },
+          "Property-related": {
+            "n": 28694,
+            "monthly_mean": 597.7916666666666,
+            "share": 0.7640120350400724,
+            "change_from_baseline_pct": 0.0,
+            "share_change_from_baseline_pp": 0.0
+          },
+          "Violence-related": {
+            "n": 5822,
+            "monthly_mean": 121.29166666666667,
+            "share": 0.15501770641957557,
+            "change_from_baseline_pct": 0.0,
+            "share_change_from_baseline_pp": 0.0
+          }
+        },
+        "types": {
+          "Alcohol Related Offense": {
+            "n": 936,
+            "monthly_mean": 19.5,
+            "share": 0.024922118380062305
+          },
+          "Arson": {
+            "n": 112,
+            "monthly_mean": 2.3333333333333335,
+            "share": 0.0029821338232553186
+          },
+          "Assault/Battery Felony": {
+            "n": 601,
+            "monthly_mean": 12.520833333333334,
+            "share": 0.016002343105146845
+          },
+          "Assault/Battery Misdemeanor": {
+            "n": 1755,
+            "monthly_mean": 36.5625,
+            "share": 0.04672897196261682
+          },
+          "Brandishing a weapon": {
+            "n": 214,
+            "monthly_mean": 4.458333333333333,
+            "share": 0.005698005698005698
+          },
+          "Burglary Auto": {
+            "n": 7744,
+            "monthly_mean": 161.33333333333334,
+            "share": 0.20619325292222487
+          },
+          "Burglary Commercial": {
+            "n": 1029,
+            "monthly_mean": 21.4375,
+            "share": 0.02739835450115824
+          },
+          "Burglary Residential": {
+            "n": 2229,
+            "monthly_mean": 46.4375,
+            "share": 0.05934978832175094
+          },
+          "Child Abuse": {
+            "n": 187,
+            "monthly_mean": 3.8958333333333335,
+            "share": 0.004979098437042362
+          },
+          "Domestic violence": {
+            "n": 1016,
+            "monthly_mean": 21.166666666666668,
+            "share": 0.02705221396810182
+          },
+          "Fraud/Forgery": {
+            "n": 1033,
+            "monthly_mean": 21.520833333333332,
+            "share": 0.027504859280560214
+          },
+          "Gun/Weapon": {
+            "n": 282,
+            "monthly_mean": 5.875,
+            "share": 0.007508586947839284
+          },
+          "Homicide": {
+            "n": 6,
+            "monthly_mean": 0.125,
+            "share": 0.0001597571691029635
+          },
+          "Identity Theft": {
+            "n": 1405,
+            "monthly_mean": 29.270833333333332,
+            "share": 0.037409803764943954
+          },
+          "Kidnapping": {
+            "n": 20,
+            "monthly_mean": 0.4166666666666667,
+            "share": 0.0005325238970098783
+          },
+          "Narcotics Violation": {
+            "n": 1808,
+            "monthly_mean": 37.666666666666664,
+            "share": 0.048140160289693
+          },
+          "Prostitution, gambling, etc.": {
+            "n": 15,
+            "monthly_mean": 0.3125,
+            "share": 0.0003993929227574087
+          },
+          "Robbery": {
+            "n": 1454,
+            "monthly_mean": 30.291666666666668,
+            "share": 0.03871448731261815
+          },
+          "Sexual Assault Felony": {
+            "n": 273,
+            "monthly_mean": 5.6875,
+            "share": 0.007268951194184839
+          },
+          "Sexual Assault Juvenile": {
+            "n": 118,
+            "monthly_mean": 2.4583333333333335,
+            "share": 0.003141890992358282
+          },
+          "Sexual Assault Misdemeanor": {
+            "n": 178,
+            "monthly_mean": 3.7083333333333335,
+            "share": 0.004739462683387917
+          },
+          "Theft Felony (over $950)": {
+            "n": 2050,
+            "monthly_mean": 42.708333333333336,
+            "share": 0.054583699443512525
+          },
+          "Theft Misdemeanor (Under $950)": {
+            "n": 6664,
+            "monthly_mean": 138.83333333333334,
+            "share": 0.17743696248369145
+          },
+          "Theft from Auto": {
+            "n": 1013,
+            "monthly_mean": 21.104166666666668,
+            "share": 0.026972335383550337
+          },
+          "Theft from Person": {
+            "n": 215,
+            "monthly_mean": 4.479166666666667,
+            "share": 0.005724631892856192
+          },
+          "Vandalism": {
+            "n": 2895,
+            "monthly_mean": 60.3125,
+            "share": 0.07708283409217989
+          },
+          "Vehicle Stolen": {
+            "n": 2305,
+            "monthly_mean": 48.020833333333336,
+            "share": 0.06137337913038848
+          }
+        },
+        "change_from_baseline_pct": 0.0
+      },
+      {
+        "period": "2020-2021",
+        "months": 24,
+        "n": 16770,
+        "monthly_mean": 698.75,
+        "families": {
+          "Other selected offenses": {
+            "n": 797,
+            "monthly_mean": 33.208333333333336,
+            "share": 0.04752534287418008,
+            "change_from_baseline_pct": -47.583031897402165,
+            "share_change_from_baseline_pp": -3.3444915666171924
+          },
+          "Property-related": {
+            "n": 13460,
+            "monthly_mean": 560.8333333333334,
+            "share": 0.802623732856291,
+            "change_from_baseline_pct": -6.182477172928125,
+            "share_change_from_baseline_pp": 3.8611697816218538
+          },
+          "Violence-related": {
+            "n": 2513,
+            "monthly_mean": 104.70833333333333,
+            "share": 0.14985092426952892,
+            "change_from_baseline_pct": -13.672277567846102,
+            "share_change_from_baseline_pp": -0.516678215004665
+          }
+        },
+        "types": {
+          "Alcohol Related Offense": {
+            "n": 191,
+            "monthly_mean": 7.958333333333333,
+            "share": 0.01138938580799046
+          },
+          "Arson": {
+            "n": 142,
+            "monthly_mean": 5.916666666666667,
+            "share": 0.008467501490757305
+          },
+          "Assault/Battery Felony": {
+            "n": 301,
+            "monthly_mean": 12.541666666666666,
+            "share": 0.017948717948717947
+          },
+          "Assault/Battery Misdemeanor": {
+            "n": 753,
+            "monthly_mean": 31.375,
+            "share": 0.04490161001788909
+          },
+          "Brandishing a weapon": {
+            "n": 154,
+            "monthly_mean": 6.416666666666667,
+            "share": 0.009183064997018485
+          },
+          "Burglary Auto": {
+            "n": 2071,
+            "monthly_mean": 86.29166666666667,
+            "share": 0.1234943351222421
+          },
+          "Burglary Commercial": {
+            "n": 641,
+            "monthly_mean": 26.708333333333332,
+            "share": 0.03822301729278473
+          },
+          "Burglary Residential": {
+            "n": 1085,
+            "monthly_mean": 45.208333333333336,
+            "share": 0.06469886702444842
+          },
+          "Child Abuse": {
+            "n": 59,
+            "monthly_mean": 2.4583333333333335,
+            "share": 0.003518187239117472
+          },
+          "Domestic violence": {
+            "n": 453,
+            "monthly_mean": 18.875,
+            "share": 0.02701252236135957
+          },
+          "Fraud/Forgery": {
+            "n": 371,
+            "monthly_mean": 15.458333333333334,
+            "share": 0.02212283840190817
+          },
+          "Gun/Weapon": {
+            "n": 150,
+            "monthly_mean": 6.25,
+            "share": 0.008944543828264758
+          },
+          "Homicide": {
+            "n": 8,
+            "monthly_mean": 0.3333333333333333,
+            "share": 0.0004770423375074538
+          },
+          "Identity Theft": {
+            "n": 509,
+            "monthly_mean": 21.208333333333332,
+            "share": 0.030351818723911746
+          },
+          "Kidnapping": {
+            "n": 3,
+            "monthly_mean": 0.125,
+            "share": 0.00017889087656529517
+          },
+          "Narcotics Violation": {
+            "n": 456,
+            "monthly_mean": 19.0,
+            "share": 0.027191413237924865
+          },
+          "Prostitution, gambling, etc.": {
+            "n": 0,
+            "monthly_mean": 0.0,
+            "share": 0.0
+          },
+          "Robbery": {
+            "n": 553,
+            "monthly_mean": 23.041666666666668,
+            "share": 0.032975551580202746
+          },
+          "Sexual Assault Felony": {
+            "n": 103,
+            "monthly_mean": 4.291666666666667,
+            "share": 0.006141920095408467
+          },
+          "Sexual Assault Juvenile": {
+            "n": 63,
+            "monthly_mean": 2.625,
+            "share": 0.0037567084078711987
+          },
+          "Sexual Assault Misdemeanor": {
+            "n": 63,
+            "monthly_mean": 2.625,
+            "share": 0.0037567084078711987
+          },
+          "Theft Felony (over $950)": {
+            "n": 1500,
+            "monthly_mean": 62.5,
+            "share": 0.08944543828264759
+          },
+          "Theft Misdemeanor (Under $950)": {
+            "n": 3001,
+            "monthly_mean": 125.04166666666667,
+            "share": 0.1789505068574836
+          },
+          "Theft from Auto": {
+            "n": 1056,
+            "monthly_mean": 44.0,
+            "share": 0.0629695885509839
+          },
+          "Theft from Person": {
+            "n": 44,
+            "monthly_mean": 1.8333333333333333,
+            "share": 0.0026237328562909957
+          },
+          "Vandalism": {
+            "n": 1140,
+            "monthly_mean": 47.5,
+            "share": 0.06797853309481217
+          },
+          "Vehicle Stolen": {
+            "n": 1900,
+            "monthly_mean": 79.16666666666667,
+            "share": 0.11329755515802027
+          }
+        },
+        "change_from_baseline_pct": -10.695742471443403
+      },
+      {
+        "period": "2022-2025",
+        "months": 48,
+        "n": 37018,
+        "monthly_mean": 771.2083333333334,
+        "families": {
+          "Other selected offenses": {
+            "n": 1512,
+            "monthly_mean": 31.5,
+            "share": 0.04084499432708412,
+            "change_from_baseline_pct": -50.2795133179875,
+            "share_change_from_baseline_pp": -4.012526421326788
+          },
+          "Property-related": {
+            "n": 29234,
+            "monthly_mean": 609.0416666666666,
+            "share": 0.7897239180939003,
+            "change_from_baseline_pct": 1.8819265351641468,
+            "share_change_from_baseline_pp": 2.5711883053827878
+          },
+          "Violence-related": {
+            "n": 6272,
+            "monthly_mean": 130.66666666666666,
+            "share": 0.16943108757901562,
+            "change_from_baseline_pct": 7.729302645139113,
+            "share_change_from_baseline_pp": 1.4413381159440046
+          }
+        },
+        "types": {
+          "Alcohol Related Offense": {
+            "n": 289,
+            "monthly_mean": 6.020833333333333,
+            "share": 0.007807012804581555
+          },
+          "Arson": {
+            "n": 231,
+            "monthly_mean": 4.8125,
+            "share": 0.006240207466637852
+          },
+          "Assault/Battery Felony": {
+            "n": 783,
+            "monthly_mean": 16.3125,
+            "share": 0.021151872062239993
+          },
+          "Assault/Battery Misdemeanor": {
+            "n": 2221,
+            "monthly_mean": 46.270833333333336,
+            "share": 0.05999783888918905
+          },
+          "Brandishing a weapon": {
+            "n": 349,
+            "monthly_mean": 7.270833333333333,
+            "share": 0.009427845912799179
+          },
+          "Burglary Auto": {
+            "n": 4581,
+            "monthly_mean": 95.4375,
+            "share": 0.12375060781241558
+          },
+          "Burglary Commercial": {
+            "n": 1682,
+            "monthly_mean": 35.041666666666664,
+            "share": 0.04543735480036739
+          },
+          "Burglary Residential": {
+            "n": 2046,
+            "monthly_mean": 42.625,
+            "share": 0.055270408990220975
+          },
+          "Child Abuse": {
+            "n": 150,
+            "monthly_mean": 3.125,
+            "share": 0.004052082770544059
+          },
+          "Domestic violence": {
+            "n": 1102,
+            "monthly_mean": 22.958333333333332,
+            "share": 0.029769301420930358
+          },
+          "Fraud/Forgery": {
+            "n": 1391,
+            "monthly_mean": 28.979166666666668,
+            "share": 0.037576314225511914
+          },
+          "Gun/Weapon": {
+            "n": 290,
+            "monthly_mean": 6.041666666666667,
+            "share": 0.007834026689718516
+          },
+          "Homicide": {
+            "n": 9,
+            "monthly_mean": 0.1875,
+            "share": 0.0002431249662326436
+          },
+          "Identity Theft": {
+            "n": 912,
+            "monthly_mean": 19.0,
+            "share": 0.024636663244907882
+          },
+          "Kidnapping": {
+            "n": 14,
+            "monthly_mean": 0.2916666666666667,
+            "share": 0.0003781943919174456
+          },
+          "Narcotics Violation": {
+            "n": 913,
+            "monthly_mean": 19.020833333333332,
+            "share": 0.02466367713004484
+          },
+          "Prostitution, gambling, etc.": {
+            "n": 20,
+            "monthly_mean": 0.4166666666666667,
+            "share": 0.000540277702739208
+          },
+          "Robbery": {
+            "n": 1021,
+            "monthly_mean": 21.270833333333332,
+            "share": 0.027581176724836565
+          },
+          "Sexual Assault Felony": {
+            "n": 340,
+            "monthly_mean": 7.083333333333333,
+            "share": 0.009184720946566536
+          },
+          "Sexual Assault Juvenile": {
+            "n": 88,
+            "monthly_mean": 1.8333333333333333,
+            "share": 0.002377221892052515
+          },
+          "Sexual Assault Misdemeanor": {
+            "n": 195,
+            "monthly_mean": 4.0625,
+            "share": 0.005267707601707278
+          },
+          "Theft Felony (over $950)": {
+            "n": 2987,
+            "monthly_mean": 62.229166666666664,
+            "share": 0.08069047490410071
+          },
+          "Theft Misdemeanor (Under $950)": {
+            "n": 6835,
+            "monthly_mean": 142.39583333333334,
+            "share": 0.1846399049111243
+          },
+          "Theft from Auto": {
+            "n": 2245,
+            "monthly_mean": 46.770833333333336,
+            "share": 0.06064617213247609
+          },
+          "Theft from Person": {
+            "n": 162,
+            "monthly_mean": 3.375,
+            "share": 0.004376249392187584
+          },
+          "Vandalism": {
+            "n": 2338,
+            "monthly_mean": 48.708333333333336,
+            "share": 0.0631584634502134
+          },
+          "Vehicle Stolen": {
+            "n": 3824,
+            "monthly_mean": 79.66666666666667,
+            "share": 0.10330109676373656
+          }
+        },
+        "change_from_baseline_pct": -1.4351519024416226
+      }
+    ],
+    "equal": [
+      {
+        "period": "2018-2019",
+        "months": 24,
+        "n": 17988,
+        "monthly_mean": 749.5,
+        "families": {
+          "Other selected offenses": {
+            "n": 1086,
+            "monthly_mean": 45.25,
+            "share": 0.06037358238825884,
+            "change_from_baseline_pct": 0.0,
+            "share_change_from_baseline_pp": 0.0
+          },
+          "Property-related": {
+            "n": 14120,
+            "monthly_mean": 588.3333333333334,
+            "share": 0.7849677562819658,
+            "change_from_baseline_pct": 0.0,
+            "share_change_from_baseline_pp": 0.0
+          },
+          "Violence-related": {
+            "n": 2782,
+            "monthly_mean": 115.91666666666667,
+            "share": 0.1546586613297754,
+            "change_from_baseline_pct": 0.0,
+            "share_change_from_baseline_pp": 0.0
+          }
+        },
+        "types": {
+          "Alcohol Related Offense": {
+            "n": 317,
+            "monthly_mean": 13.208333333333334,
+            "share": 0.017622859684233935
+          },
+          "Arson": {
+            "n": 59,
+            "monthly_mean": 2.4583333333333335,
+            "share": 0.0032799644207249278
+          },
+          "Assault/Battery Felony": {
+            "n": 292,
+            "monthly_mean": 12.166666666666666,
+            "share": 0.01623304425172337
+          },
+          "Assault/Battery Misdemeanor": {
+            "n": 769,
+            "monthly_mean": 32.041666666666664,
+            "share": 0.042750722704024906
+          },
+          "Brandishing a weapon": {
+            "n": 116,
+            "monthly_mean": 4.833333333333333,
+            "share": 0.00644874360684901
+          },
+          "Burglary Auto": {
+            "n": 4099,
+            "monthly_mean": 170.79166666666666,
+            "share": 0.22787413831443185
+          },
+          "Burglary Commercial": {
+            "n": 583,
+            "monthly_mean": 24.291666666666668,
+            "share": 0.03241049588614632
+          },
+          "Burglary Residential": {
+            "n": 1074,
+            "monthly_mean": 44.75,
+            "share": 0.05970647098065377
+          },
+          "Child Abuse": {
+            "n": 70,
+            "monthly_mean": 2.9166666666666665,
+            "share": 0.003891483211029575
+          },
+          "Domestic violence": {
+            "n": 512,
+            "monthly_mean": 21.333333333333332,
+            "share": 0.02846342005781632
+          },
+          "Fraud/Forgery": {
+            "n": 521,
+            "monthly_mean": 21.708333333333332,
+            "share": 0.028963753613520125
+          },
+          "Gun/Weapon": {
+            "n": 127,
+            "monthly_mean": 5.291666666666667,
+            "share": 0.007060262397153658
+          },
+          "Homicide": {
+            "n": 2,
+            "monthly_mean": 0.08333333333333333,
+            "share": 0.000111185234600845
+          },
+          "Identity Theft": {
+            "n": 594,
+            "monthly_mean": 24.75,
+            "share": 0.03302201467645097
+          },
+          "Kidnapping": {
+            "n": 10,
+            "monthly_mean": 0.4166666666666667,
+            "share": 0.0005559261730042251
+          },
+          "Narcotics Violation": {
+            "n": 632,
+            "monthly_mean": 26.333333333333332,
+            "share": 0.035134534133867024
+          },
+          "Prostitution, gambling, etc.": {
+            "n": 10,
+            "monthly_mean": 0.4166666666666667,
+            "share": 0.0005559261730042251
+          },
+          "Robbery": {
+            "n": 725,
+            "monthly_mean": 30.208333333333332,
+            "share": 0.04030464754280631
+          },
+          "Sexual Assault Felony": {
+            "n": 143,
+            "monthly_mean": 5.958333333333333,
+            "share": 0.007949744273960418
+          },
+          "Sexual Assault Juvenile": {
+            "n": 64,
+            "monthly_mean": 2.6666666666666665,
+            "share": 0.00355792750722704
+          },
+          "Sexual Assault Misdemeanor": {
+            "n": 79,
+            "monthly_mean": 3.2916666666666665,
+            "share": 0.004391816766733378
+          },
+          "Theft Felony (over $950)": {
+            "n": 1131,
+            "monthly_mean": 47.125,
+            "share": 0.06287525016677785
+          },
+          "Theft Misdemeanor (Under $950)": {
+            "n": 3212,
+            "monthly_mean": 133.83333333333334,
+            "share": 0.17856348676895709
+          },
+          "Theft from Auto": {
+            "n": 487,
+            "monthly_mean": 20.291666666666668,
+            "share": 0.02707360462530576
+          },
+          "Theft from Person": {
+            "n": 114,
+            "monthly_mean": 4.75,
+            "share": 0.0063375583722481655
+          },
+          "Vandalism": {
+            "n": 1210,
+            "monthly_mean": 50.416666666666664,
+            "share": 0.06726706693351123
+          },
+          "Vehicle Stolen": {
+            "n": 1036,
+            "monthly_mean": 43.166666666666664,
+            "share": 0.057593951523237714
+          }
+        },
+        "change_from_baseline_pct": 0.0
+      },
+      {
+        "period": "2020-2021",
+        "months": 24,
+        "n": 16770,
+        "monthly_mean": 698.75,
+        "families": {
+          "Other selected offenses": {
+            "n": 797,
+            "monthly_mean": 33.208333333333336,
+            "share": 0.04752534287418008,
+            "change_from_baseline_pct": -26.61141804788213,
+            "share_change_from_baseline_pp": -1.2848239514078756
+          },
+          "Property-related": {
+            "n": 13460,
+            "monthly_mean": 560.8333333333334,
+            "share": 0.802623732856291,
+            "change_from_baseline_pct": -4.674220963172804,
+            "share_change_from_baseline_pp": 1.765597657432516
+          },
+          "Violence-related": {
+            "n": 2513,
+            "monthly_mean": 104.70833333333333,
+            "share": 0.14985092426952892,
+            "change_from_baseline_pct": -9.66930265995687,
+            "share_change_from_baseline_pp": -0.4807737060246481
+          }
+        },
+        "types": {
+          "Alcohol Related Offense": {
+            "n": 191,
+            "monthly_mean": 7.958333333333333,
+            "share": 0.01138938580799046
+          },
+          "Arson": {
+            "n": 142,
+            "monthly_mean": 5.916666666666667,
+            "share": 0.008467501490757305
+          },
+          "Assault/Battery Felony": {
+            "n": 301,
+            "monthly_mean": 12.541666666666666,
+            "share": 0.017948717948717947
+          },
+          "Assault/Battery Misdemeanor": {
+            "n": 753,
+            "monthly_mean": 31.375,
+            "share": 0.04490161001788909
+          },
+          "Brandishing a weapon": {
+            "n": 154,
+            "monthly_mean": 6.416666666666667,
+            "share": 0.009183064997018485
+          },
+          "Burglary Auto": {
+            "n": 2071,
+            "monthly_mean": 86.29166666666667,
+            "share": 0.1234943351222421
+          },
+          "Burglary Commercial": {
+            "n": 641,
+            "monthly_mean": 26.708333333333332,
+            "share": 0.03822301729278473
+          },
+          "Burglary Residential": {
+            "n": 1085,
+            "monthly_mean": 45.208333333333336,
+            "share": 0.06469886702444842
+          },
+          "Child Abuse": {
+            "n": 59,
+            "monthly_mean": 2.4583333333333335,
+            "share": 0.003518187239117472
+          },
+          "Domestic violence": {
+            "n": 453,
+            "monthly_mean": 18.875,
+            "share": 0.02701252236135957
+          },
+          "Fraud/Forgery": {
+            "n": 371,
+            "monthly_mean": 15.458333333333334,
+            "share": 0.02212283840190817
+          },
+          "Gun/Weapon": {
+            "n": 150,
+            "monthly_mean": 6.25,
+            "share": 0.008944543828264758
+          },
+          "Homicide": {
+            "n": 8,
+            "monthly_mean": 0.3333333333333333,
+            "share": 0.0004770423375074538
+          },
+          "Identity Theft": {
+            "n": 509,
+            "monthly_mean": 21.208333333333332,
+            "share": 0.030351818723911746
+          },
+          "Kidnapping": {
+            "n": 3,
+            "monthly_mean": 0.125,
+            "share": 0.00017889087656529517
+          },
+          "Narcotics Violation": {
+            "n": 456,
+            "monthly_mean": 19.0,
+            "share": 0.027191413237924865
+          },
+          "Prostitution, gambling, etc.": {
+            "n": 0,
+            "monthly_mean": 0.0,
+            "share": 0.0
+          },
+          "Robbery": {
+            "n": 553,
+            "monthly_mean": 23.041666666666668,
+            "share": 0.032975551580202746
+          },
+          "Sexual Assault Felony": {
+            "n": 103,
+            "monthly_mean": 4.291666666666667,
+            "share": 0.006141920095408467
+          },
+          "Sexual Assault Juvenile": {
+            "n": 63,
+            "monthly_mean": 2.625,
+            "share": 0.0037567084078711987
+          },
+          "Sexual Assault Misdemeanor": {
+            "n": 63,
+            "monthly_mean": 2.625,
+            "share": 0.0037567084078711987
+          },
+          "Theft Felony (over $950)": {
+            "n": 1500,
+            "monthly_mean": 62.5,
+            "share": 0.08944543828264759
+          },
+          "Theft Misdemeanor (Under $950)": {
+            "n": 3001,
+            "monthly_mean": 125.04166666666667,
+            "share": 0.1789505068574836
+          },
+          "Theft from Auto": {
+            "n": 1056,
+            "monthly_mean": 44.0,
+            "share": 0.0629695885509839
+          },
+          "Theft from Person": {
+            "n": 44,
+            "monthly_mean": 1.8333333333333333,
+            "share": 0.0026237328562909957
+          },
+          "Vandalism": {
+            "n": 1140,
+            "monthly_mean": 47.5,
+            "share": 0.06797853309481217
+          },
+          "Vehicle Stolen": {
+            "n": 1900,
+            "monthly_mean": 79.16666666666667,
+            "share": 0.11329755515802027
+          }
+        },
+        "change_from_baseline_pct": -6.771180787191467
+      },
+      {
+        "period": "2022-2023",
+        "months": 24,
+        "n": 20058,
+        "monthly_mean": 835.75,
+        "families": {
+          "Other selected offenses": {
+            "n": 722,
+            "monthly_mean": 30.083333333333332,
+            "share": 0.035995612723103004,
+            "change_from_baseline_pct": -33.51749539594844,
+            "share_change_from_baseline_pp": -2.437796966515583
+          },
+          "Property-related": {
+            "n": 16070,
+            "monthly_mean": 669.5833333333334,
+            "share": 0.8011765878951042,
+            "change_from_baseline_pct": 13.810198300283293,
+            "share_change_from_baseline_pp": 1.6208831613138353
+          },
+          "Violence-related": {
+            "n": 3266,
+            "monthly_mean": 136.08333333333334,
+            "share": 0.1628277993817928,
+            "change_from_baseline_pct": 17.39755571531272,
+            "share_change_from_baseline_pp": 0.8169138052017383
+          }
+        },
+        "types": {
+          "Alcohol Related Offense": {
+            "n": 174,
+            "monthly_mean": 7.25,
+            "share": 0.008674842955429255
+          },
+          "Arson": {
+            "n": 127,
+            "monthly_mean": 5.291666666666667,
+            "share": 0.006331638249077675
+          },
+          "Assault/Battery Felony": {
+            "n": 423,
+            "monthly_mean": 17.625,
+            "share": 0.021088842357164225
+          },
+          "Assault/Battery Misdemeanor": {
+            "n": 1074,
+            "monthly_mean": 44.75,
+            "share": 0.05354472031109782
+          },
+          "Brandishing a weapon": {
+            "n": 186,
+            "monthly_mean": 7.75,
+            "share": 0.00927310798683817
+          },
+          "Burglary Auto": {
+            "n": 2734,
+            "monthly_mean": 113.91666666666667,
+            "share": 0.13630471632266428
+          },
+          "Burglary Commercial": {
+            "n": 1006,
+            "monthly_mean": 41.916666666666664,
+            "share": 0.050154551799780636
+          },
+          "Burglary Residential": {
+            "n": 1263,
+            "monthly_mean": 52.625,
+            "share": 0.06296739455578822
+          },
+          "Child Abuse": {
+            "n": 65,
+            "monthly_mean": 2.7083333333333335,
+            "share": 0.0032406022534649517
+          },
+          "Domestic violence": {
+            "n": 502,
+            "monthly_mean": 20.916666666666668,
+            "share": 0.02502742048060624
+          },
+          "Fraud/Forgery": {
+            "n": 650,
+            "monthly_mean": 27.083333333333332,
+            "share": 0.03240602253464952
+          },
+          "Gun/Weapon": {
+            "n": 159,
+            "monthly_mean": 6.625,
+            "share": 0.007927011666168113
+          },
+          "Homicide": {
+            "n": 4,
+            "monthly_mean": 0.16666666666666666,
+            "share": 0.0001994216771363047
+          },
+          "Identity Theft": {
+            "n": 547,
+            "monthly_mean": 22.791666666666668,
+            "share": 0.02727091434838967
+          },
+          "Kidnapping": {
+            "n": 9,
+            "monthly_mean": 0.375,
+            "share": 0.0004486987735566856
+          },
+          "Narcotics Violation": {
+            "n": 383,
+            "monthly_mean": 15.958333333333334,
+            "share": 0.019094625585801175
+          },
+          "Prostitution, gambling, etc.": {
+            "n": 6,
+            "monthly_mean": 0.25,
+            "share": 0.0002991325157044571
+          },
+          "Robbery": {
+            "n": 653,
+            "monthly_mean": 27.208333333333332,
+            "share": 0.03255558879250175
+          },
+          "Sexual Assault Felony": {
+            "n": 167,
+            "monthly_mean": 6.958333333333333,
+            "share": 0.008325855020440722
+          },
+          "Sexual Assault Juvenile": {
+            "n": 71,
+            "monthly_mean": 2.9583333333333335,
+            "share": 0.003539734769169409
+          },
+          "Sexual Assault Misdemeanor": {
+            "n": 112,
+            "monthly_mean": 4.666666666666667,
+            "share": 0.005583806959816532
+          },
+          "Theft Felony (over $950)": {
+            "n": 1783,
+            "monthly_mean": 74.29166666666667,
+            "share": 0.08889221258350782
+          },
+          "Theft Misdemeanor (Under $950)": {
+            "n": 3099,
+            "monthly_mean": 129.125,
+            "share": 0.1545019443613521
+          },
+          "Theft from Auto": {
+            "n": 1221,
+            "monthly_mean": 50.875,
+            "share": 0.06087346694585701
+          },
+          "Theft from Person": {
+            "n": 93,
+            "monthly_mean": 3.875,
+            "share": 0.004636553993419085
+          },
+          "Vandalism": {
+            "n": 1318,
+            "monthly_mean": 54.916666666666664,
+            "share": 0.0657094426164124
+          },
+          "Vehicle Stolen": {
+            "n": 2229,
+            "monthly_mean": 92.875,
+            "share": 0.1111277295842058
+          }
+        },
+        "change_from_baseline_pct": 11.507671781187456
+      }
+    ]
+  },
+  "spatial": {
+    "eligible_zips": [
+      "94608",
+      "94609",
+      "94612",
+      "94618",
+      "94701",
+      "94702",
+      "94703",
+      "94704",
+      "94705",
+      "94706",
+      "94707",
+      "94708",
+      "94709",
+      "94710",
+      "94720"
+    ],
+    "zips_with_spatial_cases": [
+      "94609",
+      "94618",
+      "94701",
+      "94702",
+      "94703",
+      "94704",
+      "94705",
+      "94706",
+      "94707",
+      "94708",
+      "94709",
+      "94710",
+      "94720"
+    ],
+    "top3": [
+      "94704",
+      "94710",
+      "94703"
+    ],
+    "top8": [
+      "94704",
+      "94710",
+      "94703",
+      "94702",
+      "94705",
+      "94709",
+      "94707",
+      "94708"
+    ],
+    "periods": [
+      {
+        "period": "2016-2019",
+        "n": 23249,
+        "top3_combined_n": 15113,
+        "top3_combined_share": 0.6500494644930965,
+        "top8_n": 23063,
+        "top3_share_top8_denom": 0.6552920261891341,
+        "zips": {
+          "94608": {
+            "n": 0,
+            "share": 0.0,
+            "rank": 14
+          },
+          "94609": {
+            "n": 6,
+            "share": 0.0002580756161555336,
+            "rank": 12
+          },
+          "94612": {
+            "n": 0,
+            "share": 0.0,
+            "rank": 15
+          },
+          "94618": {
+            "n": 13,
+            "share": 0.0005591638350036561,
+            "rank": 10
+          },
+          "94701": {
+            "n": 1,
+            "share": 4.301260269258893e-05,
+            "rank": 13
+          },
+          "94702": {
+            "n": 2537,
+            "share": 0.10912297303109811,
+            "rank": 4
+          },
+          "94703": {
+            "n": 3294,
+            "share": 0.14168351326938794,
+            "rank": 3
+          },
+          "94704": {
+            "n": 6485,
+            "share": 0.2789367284614392,
+            "rank": 1
+          },
+          "94705": {
+            "n": 2046,
+            "share": 0.08800378510903695,
+            "rank": 5
+          },
+          "94706": {
+            "n": 158,
+            "share": 0.006795991225429051,
+            "rank": 9
+          },
+          "94707": {
+            "n": 861,
+            "share": 0.03703385091831907,
+            "rank": 7
+          },
+          "94708": {
+            "n": 852,
+            "share": 0.036646737494085764,
+            "rank": 8
+          },
+          "94709": {
+            "n": 1654,
+            "share": 0.07114284485354208,
+            "rank": 6
+          },
+          "94710": {
+            "n": 5334,
+            "share": 0.22942922276226935,
+            "rank": 2
+          },
+          "94720": {
+            "n": 8,
+            "share": 0.00034410082154071145,
+            "rank": 11
+          }
+        }
+      },
+      {
+        "period": "2020-2021",
+        "n": 11298,
+        "top3_combined_n": 6919,
+        "top3_combined_share": 0.6124092759780492,
+        "top8_n": 11175,
+        "top3_share_top8_denom": 0.6191498881431767,
+        "zips": {
+          "94608": {
+            "n": 0,
+            "share": 0.0,
+            "rank": 13
+          },
+          "94609": {
+            "n": 3,
+            "share": 0.0002655337227827934,
+            "rank": 11
+          },
+          "94612": {
+            "n": 0,
+            "share": 0.0,
+            "rank": 14
+          },
+          "94618": {
+            "n": 6,
+            "share": 0.0005310674455655868,
+            "rank": 10
+          },
+          "94701": {
+            "n": 0,
+            "share": 0.0,
+            "rank": 15
+          },
+          "94702": {
+            "n": 1492,
+            "share": 0.13205877146397593,
+            "rank": 4
+          },
+          "94703": {
+            "n": 2269,
+            "share": 0.20083200566471943,
+            "rank": 2
+          },
+          "94704": {
+            "n": 2500,
+            "share": 0.2212781023189945,
+            "rank": 1
+          },
+          "94705": {
+            "n": 1018,
+            "share": 0.09010444326429456,
+            "rank": 5
+          },
+          "94706": {
+            "n": 111,
+            "share": 0.009824747742963356,
+            "rank": 9
+          },
+          "94707": {
+            "n": 493,
+            "share": 0.04363604177730572,
+            "rank": 7
+          },
+          "94708": {
+            "n": 458,
+            "share": 0.04053814834483979,
+            "rank": 8
+          },
+          "94709": {
+            "n": 795,
+            "share": 0.07036643653744025,
+            "rank": 6
+          },
+          "94710": {
+            "n": 2150,
+            "share": 0.19029916799433527,
+            "rank": 3
+          },
+          "94720": {
+            "n": 3,
+            "share": 0.0002655337227827934,
+            "rank": 12
+          }
+        }
+      },
+      {
+        "period": "2022-2025",
+        "n": 24362,
+        "top3_combined_n": 15032,
+        "top3_combined_share": 0.6170265167063459,
+        "top8_n": 24188,
+        "top3_share_top8_denom": 0.621465189350091,
+        "zips": {
+          "94608": {
+            "n": 0,
+            "share": 0.0,
+            "rank": 13
+          },
+          "94609": {
+            "n": 3,
+            "share": 0.0001231425991297923,
+            "rank": 12
+          },
+          "94612": {
+            "n": 0,
+            "share": 0.0,
+            "rank": 14
+          },
+          "94618": {
+            "n": 29,
+            "share": 0.0011903784582546588,
+            "rank": 10
+          },
+          "94701": {
+            "n": 0,
+            "share": 0.0,
+            "rank": 15
+          },
+          "94702": {
+            "n": 3263,
+            "share": 0.13393810032017076,
+            "rank": 4
+          },
+          "94703": {
+            "n": 4196,
+            "share": 0.17223544864953616,
+            "rank": 3
+          },
+          "94704": {
+            "n": 6020,
+            "share": 0.24710614892044988,
+            "rank": 1
+          },
+          "94705": {
+            "n": 2592,
+            "share": 0.10639520564814055,
+            "rank": 5
+          },
+          "94706": {
+            "n": 133,
+            "share": 0.0054593218947541254,
+            "rank": 9
+          },
+          "94707": {
+            "n": 901,
+            "share": 0.036983827271980955,
+            "rank": 7
+          },
+          "94708": {
+            "n": 867,
+            "share": 0.03558821114850998,
+            "rank": 8
+          },
+          "94709": {
+            "n": 1533,
+            "share": 0.06292586815532386,
+            "rank": 6
+          },
+          "94710": {
+            "n": 4816,
+            "share": 0.1976849191363599,
+            "rank": 2
+          },
+          "94720": {
+            "n": 9,
+            "share": 0.0003694277973893769,
+            "rank": 11
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "platform": "osx-arm64",
+  "packages_resolved": 191,
+  "note": "Conda dry-run solved the declared environment. Runtime checks used installed R 4.5.0 and verified Quarto 1.11.9, not a newly installed conda environment."
+}

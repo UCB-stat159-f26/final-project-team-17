@@ -1,0 +1,68 @@
+---
+title: "Crime 1: Data provenance, units, and audit"
+author: "Yanghong Liu"
+---
+
+This notebook is the first executable stage. It reads the fixed official snapshot, validates case-level identifiers and category mappings, and writes the case-level intermediate data used by both research questions.
+
+## Source and observation unit
+
+The source is [Berkeley PD Cases 2016 to Current](https://www.arcgis.com/home/item.html?id=2501f4e4924046afa2a2be6a685bc9b2), downloaded on December 9, 2026. A raw row can represent one statute attached to a case. The unit of analysis is one **Case Number**, with date/type/location agreement required before collapse. Missing identifiers, invalid dates, conflicting case attributes, and unmapped incident labels stop the pipeline rather than being silently dropped.
+
+The full metadata, lossless snapshot and category decisions are preserved in `data/`. Naive occurrence timestamps are treated as local Berkeley calendar dates. No timezone shift is applied. SHA-256 verification is run by the Makefile before execution.
+
+```{r}
+#| label: clean-and-audit
+source("scripts/01_clean.R")
+```
+
+```{r}
+#| label: display-helpers
+#| include: false
+library(readr)
+library(dplyr)
+show_table <- function(path, digits = 2) {
+  knitr::kable(read_csv(path, show_col_types = FALSE), digits = digits)
+}
+```
+
+## Selection flow
+
+Counts below explicitly distinguish statute rows from cases. The temporal analysis includes the 27 incident labels listed in the mapping. The spatial question uses a narrower, eight-label theft/burglary/vehicle-theft subset.
+
+```{r}
+show_table("tables/audit_flow.csv", 0)
+```
+
+## Coverage and missingness
+
+The principal window is 2016 through 2025. The partial 2026 data remain in this audit only. A record-free calendar month triggers an error. Months with records are not proof of complete reporting.
+
+```{r}
+show_table("tables/audit_year.csv", 3)
+```
+
+## Category decisions
+
+The three crime families are analytical groupings, not official UCR/NIBRS definitions. Generic disturbances, missing-person and recovery records, administrative events, and unspecified traffic/municipal violations are excluded. The original incident labels and rationales are retained so a reader can change and rerun the definition.
+
+```{r}
+knitr::kable(read_csv("data/category_mapping.csv", show_col_types = FALSE), caption = "Explicit inclusion and grouping decisions")
+```
+
+## Geography
+
+Every nonmissing reported ZIP label is retained in the primary spatial analysis. All source City labels read BERKELEY; this does not independently verify the ZIP or municipal boundary. Block-address missingness is reported but does not exclude a record with a usable ZIP. No exact address is inferred, geocoded, or displayed.
+
+```{r}
+read_csv("tables/geographic_audit.csv", show_col_types = FALSE) |>
+  filter(main_analysis_year) |>
+  group_by(zip) |>
+  summarise(all_cases = sum(all_cases), selected_spatial_cases = sum(spatial_category_cases), .groups = "drop") |>
+  arrange(desc(selected_spatial_cases)) |>
+  knitr::kable()
+```
+
+## Limits of this audit
+
+The [City's data page](https://berkeleyca.gov/safety-health/police/data-crime-calls-service-stops-and-use-force) explicitly cautions against comparisons over time and does not guarantee completeness or accuracy. This audit establishes internal consistency in one snapshot; it cannot establish unchanged reporting, enforcement, or offense definitions. The downstream analysis is therefore a descriptive comparison of selected records, not a validated series of historical crime incidence.

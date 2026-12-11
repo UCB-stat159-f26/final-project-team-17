@@ -1,0 +1,47 @@
+{
+  "tested_source_commit": "ca38c4bd6ca040388fa50230764cc10bd2dcb42b",
+  "source": "git archive HEAD crime",
+  "generated_output_directories_removed": [
+    "tables",
+    "figures",
+    "reports",
+    "data/processed"
+  ],
+  "checked_at_utc": "2026-12-09T23:55:07.465003+00:00",
+  "status": "PASS",
+  "platform": "osx-arm64",
+  "test_groups": 15,
+  "passed_assertions": 77,
+  "html_count": 5,
+  "png_count": 10,
+  "independent_verification": {
+    "status": "PASS",
+    "checked_numeric_cells": 1665,
+    "files": [
+      "period_total.csv",
+      "period_family.csv",
+      "period_incident_type.csv",
+      "temporal_sensitivity.csv",
+      "zip_period.csv",
+      "baseline_hotspots.csv",
+      "baseline_hotspot_combined.csv",
+      "spatial_sensitivity.csv",
+      "zip_year.csv",
+      "zip_by_type.csv"
+    ],
+    "tolerance": 1e-10
+  },
+  "csv_files_byte_identical_to_previous_fresh_environment": 25,
+  "source_scope": "Committed files only; all generated tables, figures and intermediates removed before rebuilding",
+  "environment": "Previously installed independent conda environment from crime/environment.yml; no dependency changes since installation",
+  "scope_limit": "Linux/Binder and whole-team integration are not covered",
+  "narrative_link_fix_commit": "537a163c112189133b0a1c06889ecf87731fbcda",
+  "targeted_report_render": "PASS after the one-line reflection-link correction; analysis unchanged",
+  "html_static_checks": {
+    "approved_AI_paragraph": true,
+    "approved_reflection_text": true,
+    "main_report_embedded_images": 7,
+    "reflection_link_resolves_locally": true
+  },
+  "final_browser_preview": "Not performed: browser policy blocks automatic file:// navigation; local HTML parsing checked text, resource embedding and link targets"
+}
