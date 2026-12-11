@@ -109,7 +109,7 @@ This is a substantive qualification: the claim that later records were below the
 
 The spatial analysis groups eight labels into vehicle break-ins, vehicle theft, building burglary and other theft. It retains the 15 reported ZIP labels observed in the main-window case dataset; 13 contain at least one case in the spatial subset. These categories cover `r v("spatial_cases_with_reported_zip")` cases with usable ZIPs. A ZIP share is the fraction of those selected records, not an area density or a person's probability of victimization.
 
-![Distribution of selected spatial records across reported ZIP labels.](figures/zip_period.png){#fig-zips fig-alt="ZIP shares of selected theft, burglary and vehicle-theft cases in the three study periods."}
+![Mean selected cases per calendar month by reported ZIP label and period.](figures/zip_period.png){#fig-zips fig-alt="Mean selected theft, burglary and vehicle-theft cases per calendar month across reported ZIP labels in the three study periods."}
 
 The three baseline leaders were `r v("hotspot_zips")`. Their membership is preserved in the later-period top three, although 94703 and 94710 exchange second and third place in 2020-2021. Membership persistence does not mean their individual or combined shares were constant.
 
