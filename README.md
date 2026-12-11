@@ -99,20 +99,17 @@ The shared files need coordinated ownership: changes to the root Makefile, envir
 
 ## Attribution and license scope
 
-The existing Crime module has its own licensing statement:
+The repository-wide [LICENSE](LICENSE) defines the terms for each kind of material:
 
-- `crime/LICENSE-CODE` applies MIT terms to Crime module code.
-- The Crime README offers its original report prose and generated figures under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with attribution to Yanghong Liu.
+- Team code, including the Crime module, is covered by BSD-3-Clause.
+- Original report prose and generated figures are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain author attribution, including Yanghong Liu's attribution for the Crime material.
 - BPD source data retain the provider's terms and notices; the project does not relicense them.
-
-Those statements do **not** automatically license teammates' modules or newly combined material. The group still needs to agree on and add explicit repository-wide license terms, including the intended scope for code, original writing, figures and provider data. Retain existing module attributions when doing so.
 
 ## Items to finish before submission
 
 - All members review and agree to the contribution descriptions in `about.qmd`.
 - Xiaoyang Yan and Sheldon Yuan add their own personal reflections; the current About page identifies those gaps rather than inventing reflections.
 - Finalize group-level AI documentation from the members' actual disclosures. Preserve the already approved Crime wording; the combined record still needs team review.
-- Agree on repository-wide license scope without extending the existing Crime license to others' work without agreement.
 - Review the integration pull request and confirm the final `main` revision contains all four modules and shared files.
 - Verify GitHub Pages deployment, website navigation and resource links, then record the working public URL.
 - Launch the Binder badge against the final `main` revision and verify notebook execution there. Local macOS validation is not a substitute for that hosted check.
