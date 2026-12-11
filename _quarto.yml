@@ -1,0 +1,36 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    # Listed one by one because the order matters: 02, 03 and 04 read the
+    # file that 01 writes.
+    - index.qmd
+    - calls/analysis/calls_01_clean.qmd
+    - calls/analysis/calls_02_hourly.qmd
+    - calls/analysis/calls_03_day_night.qmd
+    - calls/analysis/calls_04_robustness.qmd
+
+website:
+  title: "Berkeley Police Data - STAT 159 Team 17"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: "Calls for Service"
+        menu:
+          - href: calls/analysis/calls_01_clean.qmd
+            text: "1. Getting the data ready"
+          - href: calls/analysis/calls_02_hourly.qmd
+            text: "2. RQ1: calls by hour of day"
+          - href: calls/analysis/calls_03_day_night.qmd
+            text: "3. RQ2: call types, day and night"
+          - href: calls/analysis/calls_04_robustness.qmd
+            text: "4. RQ2: robustness checks"
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+
+execute:
+  warning: false
