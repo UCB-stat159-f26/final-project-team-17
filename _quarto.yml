@@ -4,11 +4,18 @@ project:
   render:
     # Listed one by one because the order matters: 02, 03 and 04 read the
     # file that 01 writes.
-    - index.qmd
     - calls/analysis/calls_01_clean.qmd
     - calls/analysis/calls_02_hourly.qmd
     - calls/analysis/calls_03_day_night.qmd
     - calls/analysis/calls_04_robustness.qmd
+    - about.qmd
+    - index.qmd
+  # Standalone module projects are built by Make before their pages are copied.
+  resources:
+    - crime/reports/**/*.html
+    - collision/reports/**/*.html
+    - stops/reports/**/*.html
+    - ai-documentation.txt
 
 website:
   title: "Berkeley Police Data - STAT 159 Team 17"
@@ -26,6 +33,36 @@ website:
             text: "3. RQ2: call types, day and night"
           - href: calls/analysis/calls_04_robustness.qmd
             text: "4. RQ2: robustness checks"
+      - text: "Collisions"
+        menu:
+          - href: collision/reports/final_report_collision_analysis.html
+            text: "Collision report"
+          - href: collision/reports/jiayi-analysis-notebook.html
+            text: "Analysis notebook"
+          - href: collision/reports/final_project_reflection.html
+            text: "Jiayi's reflection"
+      - text: "Crime"
+        menu:
+          - href: crime/reports/final_report_crime_analysis.html
+            text: "Crime report"
+          - href: crime/reports/analysis/01_data_audit.html
+            text: "Data audit"
+          - href: crime/reports/analysis/02_time_patterns.html
+            text: "RQ1: time patterns"
+          - href: crime/reports/analysis/03_spatial_patterns.html
+            text: "RQ2: ZIP patterns"
+          - href: crime/reports/author_contribution_and_reflection.html
+            text: "Yanghong's reflection"
+      - text: "Stops"
+        menu:
+          - href: stops/reports/notebooks/stop_data.html
+            text: "Data preparation"
+          - href: stops/reports/notebooks/rq1_stop_reason_by_race.html
+            text: "RQ1: stop reasons by perceived race"
+          - href: stops/reports/notebooks/rq2_stop_time.html
+            text: "RQ2: time patterns"
+      - href: about.qmd
+        text: "About and contributions"
 
 format:
   html:
@@ -34,3 +71,6 @@ format:
 
 execute:
   warning: false
+  cache: false
+  freeze: false
+  error: false
