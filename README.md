@@ -2,89 +2,180 @@
 
 UC Berkeley | STAT 159 Final Project | Team 17
 
-## Project overview
+## Team Members
 
-When do people call for police service in Berkeley? Do the most common reasons for calling change between day and night? We explore these questions alongside patterns in traffic collisions, reported crime, and police stops using public records from the Berkeley Police Department.
+- Xiaoyang Yan — Calls for Service
+- Yanghong Liu — Crime Data
+- Sheldon Yuan — Stop Data
+- Jiayi Wu — Collision Data
 
-For calls for service, we compare call volume by hour and examine how the most frequent call types differ between day and night. We also check whether those patterns change when we restrict the analysis to public calls or use a different definition of nighttime. For traffic collisions, we examine variation across days of the week, months, and years.
+## Project Overview
 
-Data source: [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search)
+This project explores four publicly available datasets from the Berkeley
+Police Department to better understand patterns in calls for service,
+reported crime, police stops, and traffic collisions.
 
-## Repository guide
+Our goal is to investigate how these patterns vary across time, location,
+and different categories of police records. Rather than reproducing
+existing reports, we develop eight research questions and conduct our
+own analyses using R and Python.
 
-| Location | Contents |
+We also focus on reproducibility by organizing our code into reusable
+functions, testing those functions, maintaining a shared software
+environment, and automating the analysis workflow through a Makefile.
+
+## Data Sources
+
+All four datasets are available through the
+[Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search).
+
+| Dataset | Analysis Period |
 | --- | --- |
-| `calls/` | Calls for service notebooks, R functions, and tests |
-| `collision/` | Traffic collision analysis, report, and supporting files |
-| `crime/` | Crime analysis files |
-| `notebooks/`, `src/`, `tests/` | Analysis notebooks, Python functions, and tests for the stop data analysis |
-| `index.qmd`, `_quarto.yml` | Website homepage and Quarto configuration |
-| `environment.yml`, `Makefile` | Software dependencies and commands for running the project |
-| `ai-documentation.txt` | Team documentation of AI use |
+| Calls for Service | January 2021 – October 2026 |
+| Crime Data | 2016–2025 |
+| Stop Data | January 2024 – May 2026 |
+| Collision Data | 2011–2025 |
 
-## Set up the environment
+The datasets contain administrative police records rather than a random
+sample of Berkeley residents. Each analysis uses its own data-cleaning
+procedures, observation units, and relevant time periods.
 
-You will need Git, Conda, and Make. To get a local copy of the project, run:
+## Research Questions
+
+### Calls for Service — Xiaoyang Yan
+
+- **RQ1:** How does the number of calls for service vary by hour of day?
+- **RQ2:** How do the most common call types differ between daytime
+  and nighttime?
+
+### Crime Data — Yanghong Liu
+
+- **RQ3:** How do the volume and composition of selected recorded crime
+  cases change across different time periods?
+- **RQ4:** Which reported ZIP codes have the greatest concentration of
+  selected theft and burglary records, and do these patterns persist
+  over time?
+
+### Stop Data — Sheldon Yuan
+
+- **RQ5:** How do recorded stop reasons differ by perceived race or
+  ethnicity?
+- **RQ6:** At what times of day and days of the week do most police
+  stops occur?
+
+### Collision Data — Jiayi Wu
+
+- **RQ7:** How does the number of reported traffic collisions vary by
+  day of the week?
+- **RQ8:** How do traffic collision patterns vary by month and year?
+
+The research questions are numbered across the entire team. Individual
+analysis files may retain their original RQ1 and RQ2 labels.
+
+## Repository Structure
+
+| Location | Description |
+| --- | --- |
+| `calls/` | Calls for Service data, R functions, notebooks, tests, and figures |
+| `crime/` | Crime data, processing scripts, notebooks, tests, and report |
+| `stops/` | Stop data, Python functions, notebooks, tests, and figures |
+| `collision/` | Collision data, R scripts, tests, notebook, report, and figures |
+| `index.qmd` | Main website page and team narrative |
+| `_quarto.yml` | Quarto website configuration |
+| `contribution and reflection.qmd` | Team members' contributions and personal reflections |
+| `environment.yml` | Shared R and Python software environment |
+| `Makefile` | Commands for environment setup, testing, and rendering |
+| `ai-documentation.txt` | Documentation of the team's AI usage |
+| `LICENSE` | Licensing information |
+| `.gitignore` | Rules for excluding unnecessary files |
+
+## Software Environment
+
+This project uses both R and Python for data cleaning, statistical
+analysis, visualization, and testing. Quarto is used to present the
+analysis notebooks and the final team report.
+
+The required dependencies are listed in `environment.yml`.
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/UCB-stat159-f26/final-project-team-17.git
 cd final-project-team-17
 ```
 
-From the repository root, create or update the project environment and activate it:
+### 2. Create and activate the environment
 
 ```bash
 make env
 conda activate stat159-team17
 ```
 
-The environment is defined in `environment.yml` so that team members can run the R and Python analyses with a shared set of dependencies.
+If Conda has not been initialized in the current Bash terminal, run:
 
-## Run the tests
+```bash
+eval "$(conda shell.bash hook)"
+conda activate stat159-team17
+```
 
-From the repository root with the `stat159-team17` environment active, run:
+## Testing
+
+With the project environment activated, run:
 
 ```bash
 make test
 ```
 
-This command runs the R function tests for calls for service, traffic collisions, and crime, followed by the Python function tests for police stops.
+This command runs the function tests for all four analyses, including
+R tests for Calls for Service, Crime, and Collision Data, as well as
+Python tests for Stop Data.
 
-## Build the website
+All four modules passed their function tests in the shared environment
+during our integration testing on DataHub.
 
-From the same environment, run:
+## Reproducing the Analysis
+
+To build the project website, run:
 
 ```bash
 make all
 ```
 
-This runs `quarto render` on the pages listed in `_quarto.yml` and writes the website to `_site/`. Open `_site/index.html` to view the local build. For the calls analysis, the data-cleaning notebook runs first because the later notebooks use its output.
+The generated website is stored in the `_site/` directory and can be
+viewed by opening `_site/index.html`.
 
-### Stop Data (`stops/`)
+The complete automated workflow and website configuration are being
+finalized as the four analysis modules are integrated.
 
-**Author:** Sheldon Yuan
+## Project Website and Binder
 
-**Data:** Berkeley PD Stop Data (2024 – Current) from the [BPD Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/078f7d987228453ca30cf7a99311d8de/about), covering Jan 1, 2024 – May 26, 2026 (10,931 people in 10,650 stops). Stops are recorded under California's Racial and Identity Profiling Act (RIPA), with one row per person stopped.
+The final report and supporting analysis notebooks will be available
+through our Quarto website hosted on GitHub Pages.
 
-**Research questions**
+A Binder link will also be provided to allow readers to access the
+computational environment and run the notebooks online.
 
-- **RQ1:** How do stop reasons differ by the perceived race or ethnicity of the person stopped?
-- **RQ2:** At what times of day and days of the week do most stops happen?
+## Author Contributions and Reflections
 
-**Key findings**
+Each team member contributed their own research questions, data analysis,
+reusable functions, tests, and written explanations.
 
-- Stop reason is associated with perceived race (chi-square test, χ² = 807.6, df = 15, p < 0.001). About 88% of Asian and Middle Eastern/South Asian people stopped were stopped for traffic violations, while 34% of Black people stopped were stopped on reasonable suspicion.
-- Stops peak around 1 p.m. and on Tuesdays–Thursdays, and are fewest around 5 a.m. On weekends, activity shifts to evenings and late nights.
+Detailed contributions and personal reflections are documented in
+`contribution and reflection.qmd`.
 
-**How to run** (inside the `stat159-team17` environment, from the `stops/` folder)
+## AI Documentation
 
-```bash
-cd stops
-python scripts/process_rq1_data.py      # raw data -> RQ1 tables
-python scripts/process_rq2_data.py      # raw data -> RQ2 tables
-python -m pytest tests/                 # 8 tests for src/stop_functions.py
-```
+Our team has documented the use of AI tools throughout the project,
+including assistance with debugging, code organization, statistical
+methods, testing, and writing.
 
-Then run `notebooks/rq1_stop_reason_by_race.ipynb` and `notebooks/rq2_stop_time.ipynb`. The scripts must run first, since the notebooks read from `data/processed/`.
+Individual disclosures are available in `ai-documentation.txt`.
 
-See [`stops/README.md`](stops/README.md) for the folder structure, function descriptions, and assumptions.
+## License
+
+The project code is licensed under the BSD 3-Clause License. Original
+written materials and figures are licensed under CC BY 4.0.
+
+The original datasets remain subject to the terms of their data provider.
+
+See the `LICENSE` file for additional details.
