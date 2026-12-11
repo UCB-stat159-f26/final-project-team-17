@@ -8,20 +8,16 @@
 _site/
 *_files/
 **/analysis/*.html
+/.quarto/
+**/*.quarto_ipynb
 
-# Python and Jupyter (for team members who use them)
+# Python and Jupyter
 __pycache__/
 *.py[cod]
 .venv/
 .ipynb_checkpoints/
-
-# Operating system files
-.DS_Store
-
-/.quarto/
-**/*.quarto_ipynb
-
-# Additional Python/editor outputs
-*.pyc
 .pytest_cache/
+
+# Editor and operating system files
 .vscode/
+.DS_Store
