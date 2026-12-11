@@ -1,5 +1,6 @@
 ---
 title: 'Final Project Report: Collision Analysis'
+author: Jiayi Wu
 format: html
 jupyter:
   jupytext:
@@ -48,6 +49,8 @@ Another issue I noticed was that the original Day.of.Week variable did not match
 
 I think these steps are important because even a small issue with date formatting or weekday coding could lead to incorrect conclusions about which days have more collisions.
 
+After data cleaning, 725 records were excluded from the original dataset, including 101 records with missing dates, 2 records dated before 2011, and 622 records from 2026. The final dataset contains 15,914 collision records from January 1, 2011, to December 31, 2025.
+
 
 # Research Question 1: Traffic Collisions by Day of the Week
 
@@ -66,6 +69,8 @@ One possible explanation for this pattern is that traffic volume may be higher o
 Another important point is that a higher collision count does not necessarily mean a higher risk of being involved in a collision. Without information about the total number of vehicles traveling on each day, I cannot calculate the collision rate per vehicle.
 
 This makes me realize that simply comparing the number of collisions can be useful for identifying patterns, but it does not fully explain why these differences exist.
+
+Another limitation is that the number of calendar days for each weekday may differ slightly over the study period. Comparing average collisions per weekday instead of total counts could provide a more standardized comparison. However, this difference is small given the 15-year study period.
 
 
 # Research Question 2: Traffic Collision Patterns by Month and Year

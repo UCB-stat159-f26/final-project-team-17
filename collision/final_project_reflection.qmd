@@ -1,14 +1,25 @@
 ---
-title: "Final Project Reflection"
-author: "Jiayi Wu"
+title: Final Project Reflection
+author: Jiayi Wu
 format: html
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
 ---
 
 # Author Contribution
 
 I was responsible for analyzing the Berkeley Police Department Collision Data. I focused on two research questions: how traffic collision counts vary by day of the week and how collision patterns change across months and years.
 
-I used R to clean the data, calculate collision counts, and create visualizations using ggplot2. I also wrote two reusable functions for data processing and created tests to check their outputs. Finally, I documented my methods and findings in a Quarto research report.
+I used R to clean the data, calculate collision counts, and create five visualizations using ggplot2. I also wrote four reusable functions for data cleaning and collision counting by weekday, month, and year. I created tests to verify their outputs and organized my analysis into a reproducible Quarto notebook. Finally, I documented my methods and findings in a Quarto research report.
 
 # Personal Reflection - Jiayi Wu
 
@@ -17,5 +28,7 @@ Compared to Project 2, where I mainly tried to reproduce existing results, this 
 One challenge I encountered was understanding the different date variables in the original dataset. I noticed that the weekday values did not directly match the dates, so I recalculated the weekdays in R instead of relying on the existing column. I also learned the importance of testing functions. When I tested my data cleaning function on a dataset with only one column, I found an error and fixed it using `drop = FALSE`.
 
 Another interesting part of this project was comparing monthly collision totals with average daily collisions. October had the highest total number of collisions, but September had the highest daily average. This showed me that different ways of summarizing data can lead to different conclusions.
+
+I also improved my code by replacing manually entered monthly calendar days with automatically calculated values. This helped me understand why hard-coded numbers can make an analysis less reproducible. By separating repeated calculations into reusable functions and testing them individually, I learned how to make my code easier to maintain, verify, and share with others.
 
 If I had more time or access to additional data, I would like to investigate whether traffic volume or road conditions help explain these patterns. Overall, this project helped me become more comfortable working with R, organizing my code, testing functions, and thinking critically about the results.

@@ -60,3 +60,81 @@ stopifnot(
 )
 
 print("All weekday counting tests passed!")
+
+# Test the yearly counting function
+
+# Create a small dataset with known years
+yearly_test <- data.frame(
+  Date = as.Date(c(
+    "2022-01-01",  # 2022
+    "2022-06-15",  # 2022
+    "2023-03-10",  # 2023
+    "2024-02-29"   # 2024
+  ))
+)
+
+# Run the function
+yearly_result <- count_yearly_collisions(yearly_test)
+
+# Check the expected counts
+stopifnot(
+  yearly_result$Collisions[
+    yearly_result$Year == 2022
+  ] == 2
+)
+
+stopifnot(
+  yearly_result$Collisions[
+    yearly_result$Year == 2023
+  ] == 1
+)
+
+stopifnot(
+  yearly_result$Collisions[
+    yearly_result$Year == 2024
+  ] == 1
+)
+
+print("All yearly counting tests passed!")
+
+# Test the monthly counting function
+
+# Create a small dataset with known months
+monthly_test <- data.frame(
+  Date = as.Date(c(
+    "2022-01-01",  # January
+    "2023-01-15",  # January
+    "2024-02-29",  # February
+    "2025-03-10"   # March
+  ))
+)
+
+# Run the function
+monthly_result <- count_monthly_collisions(monthly_test)
+
+# Check the expected counts
+stopifnot(
+  monthly_result$Collisions[
+    monthly_result$Month == "Jan"
+  ] == 2
+)
+
+stopifnot(
+  monthly_result$Collisions[
+    monthly_result$Month == "Feb"
+  ] == 1
+)
+
+stopifnot(
+  monthly_result$Collisions[
+    monthly_result$Month == "Mar"
+  ] == 1
+)
+
+stopifnot(
+  monthly_result$Collisions[
+    monthly_result$Month == "Apr"
+  ] == 0
+)
+
+print("All monthly counting tests passed!")

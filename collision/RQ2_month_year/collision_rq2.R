@@ -23,15 +23,9 @@ collision_clean$Month <- as.integer(
 )
 
 # 5. Count collisions by year
-yearly_counts <- as.data.frame(
-  table(collision_clean$Year)
-)
+yearly_counts <- count_yearly_collisions(collision_clean)
 
-names(yearly_counts) <- c("Year", "Collisions")
-yearly_counts$Year <- as.integer(
-  as.character(yearly_counts$Year)
-)
-
+print(yearly_counts)
 print(yearly_counts)
 
 # 6. Plot annual collision trends
@@ -52,17 +46,9 @@ ggsave(
   width = 10,
   height = 5
 )
+
 # 7. Count collisions by month
-monthly_counts <- as.data.frame(
-  table(collision_clean$Month)
-)
-
-names(monthly_counts) <- c("Month", "Collisions")
-
-monthly_counts$Month <- factor(
-  month.abb[as.integer(as.character(monthly_counts$Month))],
-  levels = month.abb
-)
+monthly_counts <- count_monthly_collisions(collision_clean)
 
 print(monthly_counts)
 
@@ -82,14 +68,22 @@ ggsave(
   width = 9,
   height = 5
 )
+
 # 9. Calculate average daily collisions by month
-days_per_month <- c(
-  465, 424, 465, 450, 465, 450,
-  465, 465, 450, 465, 450, 465
+
+all_dates <- seq(
+  from = as.Date("2011-01-01"),
+  to = as.Date("2025-12-31"),
+  by = "day"
+)
+
+days_per_month <- as.numeric(
+  table(format(all_dates, "%m"))
 )
 
 monthly_counts$Daily_Average <-
-  monthly_counts$Collisions / days_per_month
+  as.numeric(monthly_counts$Collisions) /
+  days_per_month[as.integer(monthly_counts$Month)]
 
 print(monthly_counts)
 
