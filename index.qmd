@@ -7,16 +7,18 @@ author:
   - Sheldon Yuan
   - Jiayi Wu
 abstract: >
-  We examine when Berkeley Police Department records concentrate, how their
-  composition differs, and whether prominent locations persist. Calls are most
-  frequent in the afternoon, while noise and alarm calls take larger shares at
-  night. Selected crime records show a lower monthly average in 2020–2021, but
-  the later comparison changes with the years chosen; three ZIP labels remain
-  prominent in theft-related records. Stop reasons differ across perceived
-  race/ethnicity groups, and stop timing differs from collision timing.
-  Calendar-day adjustment also changes the leading collision month. These
-  findings describe recorded activity within each dataset's own population
-  and window, with explicit limits on causal interpretation and risk comparisons.
+  We use four Berkeley Police Department datasets to study when calls, crime
+  reports, stops and collisions are recorded, and how their patterns differ.
+  Calls are most frequent in the afternoon, while noise and alarms make up
+  larger shares at night. Selected crime cases have a lower monthly average
+  in 2020–2021, but the comparison with later years depends on the time window.
+  The same three ZIP labels remain the leading locations for the selected
+  theft and burglary records. Stop reasons differ across perceived
+  race/ethnicity groups. Stops are most common on Wednesdays and collisions
+  on Fridays, although the datasets cover different years. For collisions,
+  adjusting for month length changes the leading month from October to
+  September. These results describe the records we analyzed; they do not
+  establish causes or measure a resident's personal risk.
 format:
   html:
     toc: true
@@ -75,19 +77,21 @@ stop_share <- function(group, reason) {
 
 # Introduction
 
-Police data offer several views of activity in Berkeley. Calls for service
-record requests and officer-initiated work; crime data contain case records;
-stop data describe police contacts and the people recorded within them; and
-collision data describe reported traffic events. We study these four datasets
-to ask **when records are most common, how their composition differs, and
-whether the same locations remain prominent over time**.
+Our project looks at four parts of police activity in Berkeley. Calls for
+service include public requests and officer-initiated work. Crime data
+contain case records, Stops records police contacts, and Collisions covers
+reported traffic events. We use these datasets to ask **when records are
+most common, how the mix of recorded events differs, and whether the same
+locations remain prominent over time**.
 
 Our initial questions focused on daily call patterns, pandemic-era crime
 comparisons and property-crime locations, stop reasons and timing, and the
-calendar patterns of collisions. We retained those themes while making the
-observation units and study windows more precise. An apparent difference can
-depend on whether we count statute rows or cases, compare totals or monthly
-averages, or use a selected subset as the denominator.
+calendar patterns of collisions. We kept these questions but narrowed some
+of them to fit the available data. We also had to decide what to count and
+how to compare groups. For example, counting statute rows gives a different
+total from counting cases, and comparing period totals can be misleading
+when the periods have different lengths.
+The results also depend on which records we include in each denominator.
 
 The report follows **Calls for Service → Crime → Stops → Collisions**.
 Each section answers two questions before we discuss common findings and
@@ -99,8 +103,11 @@ Stops observation, or that similar timing has a common cause.
 
 All four modules use fixed downloads from the
 [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search).
-We retain their different coverage periods because they reflect the available
-snapshots and the questions each member investigated.
+Each module uses the years available in its saved download and relevant to
+its questions. These are administrative records, not a random sample of
+Berkeley residents. Entries depend on what is reported to police or recorded
+by officers, so patterns in these files may differ from patterns in all
+incidents.
 
 | Dataset and author | Snapshot and analysis window | Observation unit and retained scope |
 |---|---|---|
@@ -119,13 +126,31 @@ processing does not perform a timezone conversion.
 
 Crime's `r crime_value("raw_statute_rows")` statute rows represent
 `r crime_value("unique_cases_all_dates")` distinct case numbers across the
-snapshot. Counting a case once prevents multiple statutes from inflating the
-case total. The final time analysis includes 27 of 41 incident labels in
-three analytical families. The spatial analysis uses eight theft, burglary
-and vehicle-theft labels and reported ZIPs. This narrows the original broad
-crime question and the proposed “ZIP code / block” choice to explicit,
-documented subsets. The proposed “2022–present” comparison ends in 2025;
-incomplete 2026 records remain in the audit only.
+snapshot. We check that rows with the same case number agree on the date,
+incident type and location before counting the case once. This prevents
+multiple statutes from inflating the case total.
+
+Our original Crime question covered reported crime broadly. The final time
+analysis uses 27 of the 41 incident labels, grouped as **property-related,
+violence-related and other selected offenses**. Some excluded labels, such
+as Disturbance and Death Investigation, do not identify a specific offense
+on their own. We also leave out administrative records, missing-person
+reports, vehicle recovery, and traffic and municipal-code categories.
+These are choices about the scope of our study; an excluded record does
+not necessarily mean that no crime occurred. The totals therefore refer
+to selected case records rather than all crime in Berkeley.
+
+For the location question, we use eight labels covering vehicle break-ins,
+vehicle theft, building burglary and other theft. This follows the theft
+and burglary examples in our proposal. Fraud, identity theft, vandalism
+and arson remain in the time analysis but are outside this spatial subset.
+We use reported ZIP labels because every case in the spatial subset has
+a ZIP, while the block field mixes street addresses and intersections.
+Comparing blocks would require further address standardization and
+geographic checks. A missing block field does not exclude a case with a
+usable ZIP. Finally, “2022–present” becomes 2022–2025 because 2025
+was the last completed calendar year when we downloaded the data. Incomplete
+2026 records remain in the audit only.
 
 Collision cleaning excludes 101 records without dates, two dated before
 2011 and 622 from 2026, reducing 16,639 source records to 15,914. Weekdays
@@ -135,9 +160,10 @@ partial-year exposure differences, but does not establish complete reporting.
 
 The [City's data notice](https://berkeleyca.gov/safety-health/police/data-crime-calls-service-stops-and-use-force)
 disclaims completeness and explicitly cautions against comparison over time.
-Our temporal summaries describe these snapshots under stated selection rules;
-they cannot certify historically comparable recording or measure changes in
-all underlying events.
+Using the same cleaning rules makes our comparisons reproducible, but it
+does not show that reporting practices stayed the same. We therefore
+interpret changes as differences in these saved records, not as direct
+estimates of changes in all underlying events.
 
 # Research Questions
 
@@ -203,13 +229,23 @@ has a higher night share, but its night count
 day count (`r number(call_type("Traffic Stop", "day_n"))`). The total number
 of calls in each time block matters.
 
-The module reports Cramér's V = `r lookup(calls_test, "cramers_v")` for the
-type-by-period table. Its small chi-square p-value is less informative than
-the size and stability of the differences in this large record set. Saved
-share-difference intervals resample whole days 2,000 times with seed 159,
-allowing dependence within a day but assuming sampled days adequately
-represent the variation of interest. This does not address all serial
-dependence or changes in reporting.
+The chi-square test asks whether the 11 call-type groups, including
+“All other types,” are independent of day versus night. That is the null
+hypothesis. A count table is suitable for this question because both
+variables are categorical. However, the test also assumes independent
+records, and calls may be related within a day. With this large dataset,
+even small differences can also give a small p-value. We therefore put more
+weight on the observed shares and Cramér's V =
+`r lookup(calls_test, "cramers_v")` than on the p-value alone.
+
+The saved confidence intervals for share differences come from resampling
+whole days 2,000 times with seed 159. This keeps calls from the same day
+together instead of treating each call as an independent observation.
+It treats the observed days as exchangeable resampling units, which is
+an approximation: nearby days and different years may have different
+patterns. These intervals describe uncertainty in the estimated share
+differences under that resampling assumption, not uncertainty about
+every Berkeley resident's risk.
 
 The main directions persist when the night boundary shifts to 19:00–07:00
 or follows sunset and sunrise. Public-only comparisons also retain the
@@ -265,7 +301,7 @@ change. The claim that later records returned to or fell below an earlier
 level is therefore sensitive to which years are included. Neither scheme
 isolates a pandemic effect or establishes unchanged reporting practices.
 
-### RQ4: Baseline-leading ZIP labels remain prominent, with changing shares
+### RQ4: The same three ZIP labels remain the leading locations
 
 The spatial question uses `r crime_value("spatial_category_cases_main_window")`
 cases from eight theft, burglary and vehicle-theft labels. The baseline
@@ -276,7 +312,8 @@ Their combined share changes from **`r crime_value("hotspot_share_baseline")`%**
 to **`r crime_value("hotspot_share_middle")`%** and
 **`r crime_value("hotspot_share_later")`%**. They remain the top-three set,
 but their combined share falls and their internal ranking changes in the
-middle period. Persistent prominence therefore coexists with redistribution.
+middle period. The leading locations stayed the same as a group, even
+though the distribution of records shifted.
 
 ![Shares of selected spatial cases for the three baseline-leading ZIP labels and their combined total. The labels are fixed using 2016–2019; each period's eligible spatial cases form its denominator.](crime/figures/baseline_hotspot_tracking.png){#fig-crime-space fig-alt="The fixed baseline top-three ZIP labels remain prominent, while their combined share falls from 65.0 percent to 61.7 percent."}
 
@@ -318,15 +355,20 @@ observations.
 
 ![Recorded stop-reason shares within each perceived race/ethnicity group. Small groups are combined into Other; missing or unclassified reasons remain visible.](stops/figures/rq1_reason_by_race.png){#fig-stops-reasons fig-alt="Conditional reason shares differ across perceived race and ethnicity groups, including a larger reasonable-suspicion share among Black person-stop observations."}
 
-The module's chi-square statistic is
+Here the null hypothesis is that recorded stop reason and perceived
+race/ethnicity are independent. As with Calls, a chi-square test compares
+the counts in categories. After the small groups are combined, the
+notebook reports a smallest expected cell count of 7.6, so sparse cells
+are not the main concern. The chi-square statistic is
 `r number(stop_value("chi_square"), 1)` with
 `r number(stop_value("df"))` degrees of freedom and a nominal p-value of
 approximately `r format(as.numeric(stop_value("p_value")), scientific = TRUE, digits = 3)`.
-Its reference distribution assumes independent observations. People within
-the same stop may be dependent, and repeated people across stops cannot be
-identified here. We treat the test as exploratory evidence of association,
-emphasizing observed shares rather than interpreting the p-value as a
-fully calibrated measure of uncertainty.
+The independence assumption is still a concern. People within the same
+stop may be related, and we cannot identify repeat appearances of the
+same person across different stops. A large enough expected cell count
+does not solve that problem. We treat the test as exploratory and focus
+on the observed differences in shares rather than taking the very small
+p-value at face value.
 
 The records describe reasons among people already stopped. They lack a
 benchmark for who was exposed to possible stops and do not establish
@@ -381,11 +423,14 @@ without trips, vehicles or distance travelled we cannot infer risk per trip.
 
 ### RQ8: Annual variation and month length both affect the summary
 
-The annual series reaches its largest count in **2017, with 1,423
-records**, and drops to **587 in 2020**. Counts rise again in 2021 and
-2022 while remaining below the earlier peak. The timing is compatible
-with changes in travel during the pandemic, but the data cannot separate
-that explanation from reporting changes or other conditions.
+The annual series peaks in **2017, with 1,423 records**. The decline
+begins before 2020: counts fall to 919 in 2019 and then to **587 in 2020**.
+They rise again in 2021 and 2022 but remain below the earlier peak.
+Counts are fairly similar in 2023 and 2024, at **871 and 877**, before
+falling to **784 in 2025**. The increase after 2020 therefore does not
+continue steadily through the end of the study period. Changes in travel
+during the pandemic could be part of the explanation, but these records
+cannot separate that from reporting changes or other factors.
 
 ![Annual reported collision records within the 2011–2025 analysis window.](collision/RQ2_month_year/yearly_collisions.png){#fig-collision-year fig-alt="Annual collision records peak in 2017 and are substantially lower in 2020."}
 
@@ -398,7 +443,7 @@ by October at 3.23; January is lowest at 2.64.
 
 ![Collision records per calendar day by month, pooled over 2011–2025. Calendar-day adjustment changes the leading month from October to September.](collision/RQ2_month_year/monthly_daily_average.png){#fig-collision-month fig-alt="September has the largest calendar-day-adjusted collision average, followed by October; January has the smallest."}
 
-The changed ranking shows why a denominator belongs in the conclusion.
+Comparing totals with daily averages changes which month appears busiest.
 Calendar days provide a comparison adjusted for month length, but still
 do not measure traffic exposure. Pooling years can hide changes within
 individual years; the module's year-month heatmap provides that detail.
@@ -408,11 +453,13 @@ and [analysis notebook](https://github.com/UCB-stat159-f26/final-project-team-17
 
 # Limitations and Shared Interpretation
 
-The strongest connection across modules is the role of the **observation
-unit and denominator**. A statute row differs from a case; a person-stop
-observation differs from a stop event; a type's share differs from its
-count; and a pooled month total differs from records per calendar day.
-Making these choices explicit changes what each result can answer.
+Across the four analyses, what we count and what we divide by affect the
+conclusions. Counting statutes instead of cases would inflate Crime
+totals. Counting people instead of stop IDs would count some stops more
+than once. A higher share of a call type can occur alongside a lower
+count, and a longer month has more days in which collisions can occur.
+These choices are part of interpreting the results, not just cleaning
+the data.
 
 Four limitations apply across the project:
 
@@ -434,18 +481,19 @@ Four limitations apply across the project:
    Crime and Collisions primarily use descriptive counts; sensitivity
    checks assess specific choices, not every source of uncertainty.
 
-The checks differ in what they establish. Calls' broad composition pattern
-persists across source restrictions and definitions of night. Crime's
-later-period temporal conclusion changes with the window, while its
-leading ZIP set is less sensitive to excluding low-volume labels.
-Collision month rankings change after calendar adjustment. These checks
-identify which summaries are stable and which require qualification.
+The sensitivity checks also led to different conclusions. The main
+Calls pattern remains when we change the definition of night or look
+only at public calls. For Crime, changing the comparison years reverses
+the direction of the later-period change, while removing low-volume ZIP
+labels has little effect on the leading locations' combined share.
+For Collisions, adjusting for month length changes which month is highest.
+We report these differences because they affect the answers to our questions.
 
 # Conclusion
 
-The eight questions reveal distinct patterns in Berkeley's published
-police records. Calls concentrate in afternoon hours, while noise and
-alarms take larger shares at night. Selected crime cases have a lower
+We found several patterns in the four datasets. Calls are most frequent
+in the afternoon, while noise and alarms take larger shares at night.
+Selected crime cases have a lower
 monthly average in 2020–2021, but the later comparison depends on the
 years chosen. Three ZIP labels remain prominent for selected theft-related
 cases even as their shares change. Stop-reason composition differs across
@@ -454,12 +502,14 @@ and stops have their own hourly and weekday concentration. Collisions
 peak on Friday by total count, and the leading
 pooled month changes after accounting for calendar length.
 
-Together, these findings support a more specific account of recorded
-activity than a single citywide total would provide. Stronger claims would
-require documented reporting and classification histories, validated
-geographic units, exposure measures and a design appropriate for causal or
-population comparisons. Those additions would address limitations that
-more complex models alone cannot resolve.
+The main lesson from these comparisons is that a result needs its counting
+unit, time window and denominator to be useful. Our findings describe the
+records in these downloads. To go further, we would first need to check
+how reporting and category definitions changed over time, validate the
+location fields, and obtain measures such as traffic volume for risk
+comparisons. Questions about causes would also need a study design that
+can separate competing explanations. Adding a more complicated model
+would not, by itself, answer those questions.
 
 # Analysis Materials and Reproduction
 
