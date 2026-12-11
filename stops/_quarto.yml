@@ -1,0 +1,25 @@
+project:
+  type: default
+  output-dir: reports
+  execute-dir: project
+  render:
+    - notebooks/stop_data.ipynb
+    - notebooks/rq1_stop_reason_by_race.ipynb
+    - notebooks/rq2_stop_time.ipynb
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    embed-resources: true
+    code-fold: true
+    code-tools: true
+
+execute:
+  enabled: true
+  cache: false
+  freeze: false
+  error: false
+
+jupyter: python3
+lang: en
