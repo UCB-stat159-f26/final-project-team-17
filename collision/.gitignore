@@ -1,2 +1,7 @@
 *.html
 *_files/
+reports/
+.quarto/
+
+/.quarto/
+**/*.quarto_ipynb

@@ -122,3 +122,41 @@ The analysis scripts generate all five figures and save them in their correspond
 ```{r}
 sessionInfo()
 ```
+
+
+# 9. Saved Summaries for the Group Report
+
+The following exports reuse the results calculated above. The group narrative can read these CSV files without rerunning the collision analysis or copying numbers by hand.
+
+```{r}
+#| label: export-collision-summaries
+dir.create("tables", showWarnings = FALSE)
+
+# These counts must describe the same cleaned record population.
+stopifnot(
+  sum(weekday_counts$Collisions) == nrow(collision_clean),
+  sum(yearly_counts$Collisions) == nrow(collision_clean),
+  sum(monthly_counts$Collisions) == nrow(collision_clean),
+  sum(year_month_df$Collisions) == nrow(collision_clean)
+)
+
+write.csv(weekday_counts, "tables/weekday_counts.csv", row.names = FALSE)
+write.csv(yearly_counts, "tables/yearly_counts.csv", row.names = FALSE)
+write.csv(monthly_counts, "tables/monthly_counts.csv", row.names = FALSE)
+write.csv(year_month_df, "tables/year_month_counts.csv", row.names = FALSE)
+
+original_dates <- as.Date(collision$Date, format = "%Y-%m-%d")
+cleaning_summary <- data.frame(
+  metric = c("raw_records", "missing_or_invalid_date", "before_2011",
+             "after_2025", "excluded_records", "retained_records",
+             "first_date", "last_date"),
+  value = c(nrow(collision), sum(is.na(original_dates)),
+            sum(original_dates < as.Date("2011-01-01"), na.rm = TRUE),
+            sum(original_dates > as.Date("2025-12-31"), na.rm = TRUE),
+            nrow(collision) - nrow(collision_clean), nrow(collision_clean),
+            as.character(min(collision_clean$Date)),
+            as.character(max(collision_clean$Date)))
+)
+write.csv(cleaning_summary, "tables/cleaning_summary.csv", row.names = FALSE)
+cleaning_summary
+```

@@ -1,0 +1,17 @@
+project:
+  type: default
+  output-dir: reports
+  execute-dir: project
+  render:
+    - jiayi-analysis-notebook.qmd
+    - final_report_collision_analysis.qmd
+    - final_project_reflection.qmd
+format:
+  html:
+    embed-resources: true
+    toc: true
+    code-fold: true
+execute:
+  cache: false
+  freeze: false
+  error: false

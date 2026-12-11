@@ -40,6 +40,13 @@ weekday_test <- data.frame(
 # Run the function
 weekday_result <- count_weekday_collisions(weekday_test)
 
+# Require the expected rows before comparing values; empty subsets must not pass.
+stopifnot(nrow(weekday_result) == 3L,
+          !anyNA(weekday_result$Weekday),
+          setequal(as.character(weekday_result$Weekday),
+                   c("Monday", "Tuesday", "Wednesday")),
+          sum(weekday_result$Collisions) == 4L)
+
 # Check the expected counts
 stopifnot(
   weekday_result$Collisions[
@@ -138,3 +145,21 @@ stopifnot(
 )
 
 print("All monthly counting tests passed!")
+
+# Regression check: output labels/counts must not depend on an available
+# non-English LC_TIME locale, and the function must restore that caller locale.
+local({
+  original_locale <- Sys.getlocale("LC_TIME")
+  on.exit(Sys.setlocale("LC_TIME", original_locale), add = TRUE)
+  candidates <- c("fr_FR.UTF-8", "zh_CN.UTF-8", "French_France.1252")
+  for (candidate in candidates) {
+    chosen <- suppressWarnings(Sys.setlocale("LC_TIME", candidate))
+    if (nzchar(chosen)) {
+      localized_result <- count_weekday_collisions(weekday_test)
+      stopifnot(identical(localized_result, weekday_result),
+                identical(Sys.getlocale("LC_TIME"), chosen))
+      message("Weekday locale regression passed for ", chosen)
+      break
+    }
+  }
+})

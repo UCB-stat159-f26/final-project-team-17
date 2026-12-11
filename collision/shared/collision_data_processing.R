@@ -29,6 +29,11 @@ data_clean <- data[
 #' @return A data frame with weekdays and collision counts.
 count_weekday_collisions <- function(data) {
 
+  # weekdays() uses LC_TIME. Use the portable C locale for the English
+  # plot labels, then restore the caller's locale even if counting fails.
+  original_locale <- Sys.getlocale("LC_TIME")
+  on.exit(Sys.setlocale("LC_TIME", original_locale), add = TRUE)
+  Sys.setlocale("LC_TIME", "C")
   weekday <- weekdays(data$Date)
 
   counts <- as.data.frame(table(weekday))
