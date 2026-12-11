@@ -1,0 +1,65 @@
+---
+title: "Crime 2: Time patterns and category composition"
+author: "Yanghong Liu"
+---
+
+## Research question and estimands
+
+How do the volume and composition of selected recorded crime categories differ across 2016-2019, 2020-2021 and 2022-2025? The estimands are cases per observed calendar month and category shares among the selected cases. Counts are not population rates, and the period labels do not identify a COVID-19 causal effect.
+
+This notebook reads the cleaned case-level intermediate dataset and executes the same script that can be run independently from `crime/`.
+
+```{r}
+#| label: run-time-analysis
+source("RQ1_time/crime_rq1.R")
+```
+
+```{r}
+#| label: display-helpers
+#| include: false
+library(readr)
+library(dplyr)
+show_table <- function(path, digits = 2) {
+  knitr::kable(read_csv(path, show_col_types = FALSE), digits = digits)
+}
+```
+
+## Continuous monthly pattern
+
+The continuous series prevents period averages from hiding short-lived peaks or reversals. A trailing twelve-month average is descriptive smoothing; the first eleven values are intentionally unavailable.
+
+![Monthly selected case counts.](../figures/monthly_total.png){fig-alt="Monthly counts of selected recorded cases from 2016 through 2025, with a trailing twelve-month average."}
+
+```{r}
+show_table("tables/period_total.csv", 3)
+```
+
+## Levels and composition
+
+Period totals have different exposure lengths (48, 24 and 48 calendar months), so the main level comparison uses monthly means. Shares use the same selected-case denominator within each period. Both quantities are shown because a category's share can grow while its count falls.
+
+![Monthly trends by analytical crime family.](../figures/monthly_by_family.png){fig-alt="Faceted monthly case counts for the three analytical crime families."}
+
+![Mean monthly counts by family and period.](../figures/period_monthly_means.png){fig-alt="Monthly mean counts comparing three periods for each analytical crime family."}
+
+![Composition of selected cases across periods.](../figures/period_composition.png){fig-alt="Stacked bars showing selected case shares by analytical crime family in each period."}
+
+```{r}
+show_table("tables/period_effects.csv", 3)
+```
+
+The full incident-label breakdown is saved in `tables/period_incident_type.csv` so broad-family averages can be checked against specific types rather than taken as homogeneous changes.
+
+## Sensitivity to period choice
+
+The equal-window comparison uses 2018-2019, 2020-2021 and 2022-2023. Both schemes use the same case unit and category mapping. This deliberately changes which years are included: disagreement reveals dependence on temporal aggregation and is not a reason to select a preferred answer.
+
+![Comparison of main and equal-length period results.](../figures/temporal_sensitivity.png){fig-alt="Relative changes from the baseline for the main and equal-length period schemes."}
+
+```{r}
+show_table("tables/temporal_sensitivity.csv", 3)
+```
+
+## Interpretation boundaries
+
+Changes in reporting, classification, exposure and enforcement can affect these counts. Every calendar month having records does not demonstrate completeness. The analysis does not estimate causal effects or use record count as a measure of individual victimization risk. The main narrative discusses the observed effect sizes and where sensitivity checks change the interpretation.
