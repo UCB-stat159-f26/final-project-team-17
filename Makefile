@@ -15,4 +15,4 @@ test:
 	cd calls && Rscript tests/testthat.R
 	cd collision && Rscript shared/test_collision_processing.R
 	cd crime && Rscript --vanilla tests/testthat.R
-	python -m pytest -q tests/test_stop_functions.py
+	cd stops && python -m pytest -q tests/test_stop_functions.py
