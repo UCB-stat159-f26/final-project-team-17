@@ -1,0 +1,11 @@
+{
+  "xiaoyang-calls-for-service": "a2bcbe45a4e988f65a2e08f7db426957e98b3efa",
+  "jiayi-collision-analysis": "92382b13cc438da4577d92f147fee52644ac231c",
+  "yanghong-crime-analysis": "f8770ec978bc03d61d6b49efcbf47e88276c4166",
+  "sheldon-stop-data": "ad210fe444d29ed9cc960975a0ebb2a9004ebaf0",
+  "tested_source_commit": "0b63779ffb1a526607e0f9ec95b5f264075117b5",
+  "latest_merged_calls": "64553d54970631c72919c3c1a66e74320d55bb0f",
+  "latest_merged_stops": "3ed59a4c19484473db335435ad6c0389b16a4783",
+  "subsequent_history_merge": "e952747",
+  "post_build_change": "Only .gitignore rule deduplication through e952747; then verification documentation."
+}

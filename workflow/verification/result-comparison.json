@@ -1,0 +1,314 @@
+{
+  "comparison": "Original branch outputs versus raw-only clean rebuild",
+  "tolerance": {
+    "relative": 1e-10,
+    "absolute": 1e-10
+  },
+  "branch_commits": {
+    "crime": "f8770ec978bc03d61d6b49efcbf47e88276c4166",
+    "collision": "92382b13cc438da4577d92f147fee52644ac231c",
+    "stops": "ad210fe444d29ed9cc960975a0ebb2a9004ebaf0"
+  },
+  "modules": {
+    "crime": {
+      "comparison_method": "Direct committed CSV comparison",
+      "tables": [
+        {
+          "table": "crime/tables/audit_flow.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 8
+        },
+        {
+          "table": "crime/tables/audit_year.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 11
+        },
+        {
+          "table": "crime/tables/baseline_hotspot_combined.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 3
+        },
+        {
+          "table": "crime/tables/baseline_hotspots.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 9
+        },
+        {
+          "table": "crime/tables/calendar_coverage.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 120
+        },
+        {
+          "table": "crime/tables/case_multiplicity.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 20
+        },
+        {
+          "table": "crime/tables/category_counts.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 41
+        },
+        {
+          "table": "crime/tables/category_year_counts.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 451
+        },
+        {
+          "table": "crime/tables/geographic_audit.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 136
+        },
+        {
+          "table": "crime/tables/monthly_family.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 360
+        },
+        {
+          "table": "crime/tables/monthly_total.csv",
+          "byte_identical": false,
+          "match_with_tolerance": true,
+          "numeric_differences": 29,
+          "max_absolute_numeric_difference": 1.1368683772161603e-13,
+          "max_relative_numeric_difference": 1.7288582596114462e-16,
+          "rows": 120
+        },
+        {
+          "table": "crime/tables/period_effects.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 12
+        },
+        {
+          "table": "crime/tables/period_family.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 9
+        },
+        {
+          "table": "crime/tables/period_incident_type.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 81
+        },
+        {
+          "table": "crime/tables/period_total.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 3
+        },
+        {
+          "table": "crime/tables/report_incident_changes.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 27
+        },
+        {
+          "table": "crime/tables/report_period_summary.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 3
+        },
+        {
+          "table": "crime/tables/report_type_hotspots.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 12
+        },
+        {
+          "table": "crime/tables/report_values.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 63
+        },
+        {
+          "table": "crime/tables/spatial_coverage.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 3
+        },
+        {
+          "table": "crime/tables/spatial_sensitivity.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 6
+        },
+        {
+          "table": "crime/tables/temporal_sensitivity.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 24
+        },
+        {
+          "table": "crime/tables/zip_by_type.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 180
+        },
+        {
+          "table": "crime/tables/zip_period.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 45
+        },
+        {
+          "table": "crime/tables/zip_year.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 150
+        }
+      ],
+      "table_count": 25,
+      "all_match": true
+    },
+    "stops": {
+      "comparison_method": "Direct committed CSV comparison with relocation path mapping",
+      "tables": [
+        {
+          "table": "stops/data/processed/rq1_chi_square_results.csv",
+          "byte_identical": false,
+          "match_with_tolerance": true,
+          "numeric_differences": 1,
+          "max_absolute_numeric_difference": 4.935515883730707e-178,
+          "max_relative_numeric_difference": 2.428956979806438e-16,
+          "rows": 4
+        },
+        {
+          "table": "stops/data/processed/rq1_reason_by_race_counts.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 6
+        },
+        {
+          "table": "stops/data/processed/rq1_reason_by_race_props.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 6
+        },
+        {
+          "table": "stops/data/processed/rq1_std_residuals.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 6
+        },
+        {
+          "table": "stops/data/processed/rq1_stop_reason_by_person.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 10931
+        },
+        {
+          "table": "stops/data/processed/rq2_stops.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 10650
+        },
+        {
+          "table": "stops/data/processed/rq2_stops_by_day.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 7
+        },
+        {
+          "table": "stops/data/processed/rq2_stops_by_day_hour.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 7
+        },
+        {
+          "table": "stops/data/processed/rq2_stops_by_hour.csv",
+          "byte_identical": true,
+          "match_with_tolerance": true,
+          "rows": 24
+        }
+      ],
+      "table_count": 9,
+      "all_match": true
+    },
+    "collision": {
+      "comparison_method": "No CSV summaries existed on original collision branch; independently reconstructed its declared calculations from committed raw data",
+      "raw_sha256": "721eb3da422811cbbf48465adedccf2b07dd5660bf419191a3414492674043e5",
+      "rebuilt_raw_matches_original": true,
+      "definitions_checked": [
+        "collision/shared/collision_data_processing.R",
+        "collision/RQ2_month_year/collision_rq2.R"
+      ],
+      "tables": [
+        {
+          "table": "collision/tables/weekday_counts.csv",
+          "byte_identical": false,
+          "match_with_tolerance": true,
+          "rows": 7
+        },
+        {
+          "table": "collision/tables/yearly_counts.csv",
+          "byte_identical": false,
+          "match_with_tolerance": true,
+          "rows": 15
+        },
+        {
+          "table": "collision/tables/monthly_counts.csv",
+          "byte_identical": false,
+          "match_with_tolerance": true,
+          "numeric_differences": 10,
+          "max_absolute_numeric_difference": 5.329070518200751e-15,
+          "max_relative_numeric_difference": 1.8872945856537278e-15,
+          "rows": 12
+        },
+        {
+          "table": "collision/tables/year_month_counts.csv",
+          "byte_identical": false,
+          "match_with_tolerance": true,
+          "rows": 180
+        },
+        {
+          "table": "collision/tables/cleaning_summary.csv",
+          "byte_identical": false,
+          "match_with_tolerance": true,
+          "rows": 8
+        }
+      ],
+      "table_count": 5,
+      "all_match": true
+    }
+  },
+  "units_and_counts": {
+    "crime": {
+      "unit": "unique case_id; statute rows collapsed before analysis",
+      "raw_statute_rows": 152001,
+      "unique_cases_all_dates": 110998,
+      "main_window_all_cases": 102364,
+      "selected_temporal_cases": 91345,
+      "selected_spatial_cases": 58909
+    },
+    "collision": {
+      "unit": "one retained source collision record; original counting definition unchanged",
+      "raw_records": 16639,
+      "retained_records": 15914,
+      "start": "2011-01-01",
+      "end": "2025-12-31",
+      "weekday_year_month_totals": 15914
+    },
+    "stops": {
+      "rq1_unit": "one source person record",
+      "rq1_people": 10931,
+      "rq2_unit": "one LEA_Record_ID stop",
+      "rq2_stops": 10650
+    }
+  },
+  "all_match": true,
+  "limitations": [
+    "Collision comparison is an independent reconstruction because its original branch did not commit CSV summaries.",
+    "Comparison verifies stability of saved numerical results and record-counting units; it does not validate the substantive statistical assumptions.",
+    "No repository files, branches, commits, or environments were changed by this comparison."
+  ]
+}

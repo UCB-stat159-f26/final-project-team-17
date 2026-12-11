@@ -1,0 +1,86 @@
+[
+  {
+    "file": "calls/results/calls_cleaning_summary.csv",
+    "rows": 10,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_hourly_by_source.csv",
+    "rows": 24,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_hourly_by_year.csv",
+    "rows": 6,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_hourly_key_numbers.csv",
+    "rows": 10,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_hourly_profile.csv",
+    "rows": 24,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_hourly_weekday_weekend.csv",
+    "rows": 24,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_types_by_year.csv",
+    "rows": 11,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_types_chi_square.csv",
+    "rows": 4,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_types_day_night.csv",
+    "rows": 11,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_types_day_night_public.csv",
+    "rows": 11,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_types_night_percent.csv",
+    "rows": 49,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_types_per_day.csv",
+    "rows": 11,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_types_robustness.csv",
+    "rows": 11,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  },
+  {
+    "file": "calls/results/calls_types_three_parts.csv",
+    "rows": 11,
+    "float_cells_changed": 0,
+    "max_abs_delta": 0.0
+  }
+]

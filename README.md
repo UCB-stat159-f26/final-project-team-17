@@ -46,6 +46,8 @@ make clean  # remove generated website/rendering output; retain source data, res
 
 `make all` runs the tests, regenerates each module’s results, builds the website and checks its links. It renders the shared report after the saved results are available. For module-specific commands and interpretation, use the module documentation and Makefiles.
 
+The first clean rebuild passed in a newly created common environment: all four modules executed, 17 HTML pages were generated, and 219 local references resolved. See [the integration verification record](INTEGRATION_VERIFICATION.md) for the tested revision, result comparisons and limits of these checks.
+
 `make clean` removes `_site/`, Quarto caches, and the rendered report directories for Collisions, Crime and Stops. It retains raw snapshots, source documents, summary tables and figures.
 
 The generated website is in `_site/`; its entry page is `_site/index.html`. For a local read-only preview after building:

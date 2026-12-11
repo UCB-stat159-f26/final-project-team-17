@@ -1,0 +1,376 @@
+cd calls && "Rscript" --vanilla tests/testthat.R
+
+Attaching package: ‘dplyr’
+
+The following object is masked from ‘package:testthat’:
+
+    matches
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: ‘tidyr’
+
+The following object is masked from ‘package:testthat’:
+
+    matches
+
+
+Attaching package: ‘lubridate’
+
+The following objects are masked from ‘package:base’:
+
+    date, intersect, setdiff, union
+
+
+Attaching package: ‘readr’
+
+The following objects are masked from ‘package:testthat’:
+
+    edition_get, local_edition
+
+✔ | F W  S  OK | Context
+
+⠏ |          0 | calls                                                          
+⠹ |          3 | calls                                                          
+⠋ |         21 | calls                                                          
+⠸ |         34 | calls                                                          
+⠇ |         59 | calls                                                          
+✔ |         78 | calls
+
+══ Results ═════════════════════════════════════════════════════════════════════
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 78 ]
+<fresh-environment>/bin/make -C crime all
+make[1]: Entering directory '<clean-source-export>/crime'
+python3 scripts/verify_snapshot.py
+Snapshot verified: 2026-12-09; b15592409913b516dba658b320730ade78fc73a0673ec4dd6c345085272514da
+Rscript --vanilla tests/testthat.R
+processing: .............................................................................
+
+══ DONE ════════════════════════════════════════════════════════════════════════
+15 test groups; 77 passed assertions.
+"quarto" render
+
+[1/5] analysis/01_data_audit.qmd
+
+
+processing file: 01_data_audit.qmd
+1/13                  
+2/13 [clean-and-audit]
+3/13                  
+4/13 [display-helpers]
+5/13                  
+6/13 [unnamed-chunk-1]
+7/13                  
+8/13 [unnamed-chunk-2]
+9/13                  
+10/13 [unnamed-chunk-3]
+11/13                  
+12/13 [unnamed-chunk-4]
+13/13                  
+output file: 01_data_audit.knit.md
+
+
+[2/5] analysis/02_time_patterns.qmd
+
+
+processing file: 02_time_patterns.qmd
+1/11                    
+2/11 [run-time-analysis]
+3/11                    
+4/11 [display-helpers]  
+5/11                    
+6/11 [unnamed-chunk-1]  
+7/11                    
+8/11 [unnamed-chunk-2]  
+9/11                    
+10/11 [unnamed-chunk-3]  
+11/11                    
+output file: 02_time_patterns.knit.md
+
+
+[3/5] analysis/03_spatial_patterns.qmd
+
+
+processing file: 03_spatial_patterns.qmd
+1/15                       
+2/15 [run-spatial-analysis]
+3/15                       
+4/15 [display-helpers]     
+5/15                       
+6/15 [unnamed-chunk-1]     
+7/15                       
+8/15 [unnamed-chunk-2]     
+9/15                       
+10/15 [unnamed-chunk-3]     
+11/15                       
+12/15 [unnamed-chunk-4]     
+13/15                       
+14/15 [save-report-values]  
+15/15                       
+output file: 03_spatial_patterns.knit.md
+
+
+[4/5] final_report_crime_analysis.qmd
+
+
+processing file: final_report_crime_analysis.qmd
+1/9                     
+2/9 [narrative-inputs]  
+3/9                     
+4/9 [period-summary]    
+5/9                     
+6/9 [incident-contrasts]
+7/9                     
+8/9 [type-leaders]      
+9/9                     
+output file: final_report_crime_analysis.knit.md
+
+
+[5/5] author_contribution_and_reflection.qmd
+
+Output created: reports/author_contribution_and_reflection.html
+
+<fresh-environment>/bin/make verify-results
+make[2]: Entering directory '<clean-source-export>/crime'
+python3 tests/independent/recompute.py
+Independent expectations recomputed from raw snapshot.
+python3 tests/independent/compare.py
+{"status": "PASS", "checked_numeric_cells": 1665, "files": ["period_total.csv", "period_family.csv", "period_incident_type.csv", "temporal_sensitivity.csv", "zip_period.csv", "baseline_hotspots.csv", "baseline_hotspot_combined.csv", "spatial_sensitivity.csv", "zip_year.csv", "zip_by_type.csv"], "tolerance": 1e-10}
+make[2]: Leaving directory '<clean-source-export>/crime'
+make[1]: Leaving directory '<clean-source-export>/crime'
+<fresh-environment>/bin/make -C collision all
+make[1]: Entering directory '<clean-source-export>/collision'
+"quarto" render
+
+[1/3] jiayi-analysis-notebook.qmd
+
+
+processing file: jiayi-analysis-notebook.qmd
+1/27                             
+2/27 [unnamed-chunk-1]           
+3/27                             
+4/27 [unnamed-chunk-2]           
+5/27                             
+6/27 [unnamed-chunk-3]           
+7/27                             
+8/27 [unnamed-chunk-4]           
+9/27                             
+10/27 [unnamed-chunk-5]           
+11/27                             
+12/27 [unnamed-chunk-6]           
+13/27                             
+14/27 [unnamed-chunk-7]           
+15/27                             
+16/27 [unnamed-chunk-8]           
+17/27                             
+18/27 [unnamed-chunk-9]           
+19/27                             
+20/27 [unnamed-chunk-10]          
+21/27                             
+22/27 [unnamed-chunk-11]          
+23/27                             
+24/27 [unnamed-chunk-12]          
+25/27                             
+26/27 [export-collision-summaries]
+27/27                             
+output file: jiayi-analysis-notebook.knit.md
+
+
+[2/3] final_report_collision_analysis.qmd
+
+[3/3] final_project_reflection.qmd
+
+Output created: reports/final_project_reflection.html
+
+make[1]: Leaving directory '<clean-source-export>/collision'
+<fresh-environment>/bin/make -C stops all
+make[1]: Entering directory '<clean-source-export>/stops'
+python -m pytest -q tests
+........                                                                 [100%]
+8 passed in 0.31s
+QUARTO_PYTHON="$(python -c 'import sys; print(sys.executable)')" "quarto" render --execute
+
+[1/3] notebooks/stop_data.ipynb
+
+Starting python3 kernel...[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Done
+
+Executing 'stop_data.ipynb'
+  Cell 1/2: ''...Done
+  Cell 2/2: ''...Done
+
+
+[2/3] notebooks/rq1_stop_reason_by_race.ipynb
+
+Starting python3 kernel...[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Done
+
+Executing 'rq1_stop_reason_by_race.ipynb'
+  Cell 1/8: ''...Done
+  Cell 2/8: ''...Done
+  Cell 3/8: ''...Done
+  Cell 4/8: ''...Done
+  Cell 5/8: ''...Done
+  Cell 6/8: ''...Done
+  Cell 7/8: ''...Done
+  Cell 8/8: ''...Done
+
+
+[3/3] notebooks/rq2_stop_time.ipynb
+
+Starting python3 kernel...[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Done
+
+Executing 'rq2_stop_time.ipynb'
+  Cell 1/7: ''...Done
+  Cell 2/7: ''...Done
+  Cell 3/7: ''...Done
+  Cell 4/7: ''...Done
+  Cell 5/7: ''...Done
+  Cell 6/7: ''...Done
+  Cell 7/7: ''...Done
+
+
+Output created: reports/notebooks/rq2_stop_time.html
+
+make[1]: Leaving directory '<clean-source-export>/stops'
+"quarto" render
+
+[1/6] calls/analysis/calls_01_clean.qmd
+
+
+processing file: calls_01_clean.qmd
+1/23                  
+2/23 [setup]          
+3/23                  
+4/23 [load-raw]       
+5/23                  
+6/23 [missing-values] 
+7/23                  
+8/23 [time-zone-check]
+9/23                  
+10/23 [last-days]      
+11/23                  
+12/23 [monthly-totals] 
+13/23                  
+14/23 [clean]          
+15/23                  
+16/23 [source-table]   
+17/23                  
+18/23 [source-share]   
+19/23                  
+20/23 [call-types]     
+21/23                  
+22/23 [save]           
+23/23                  
+output file: calls_01_clean.knit.md
+
+
+[2/6] calls/analysis/calls_02_hourly.qmd
+
+
+processing file: calls_02_hourly.qmd
+1/27                      
+2/27 [setup]              
+3/27                      
+4/27 [hourly-counts]      
+5/27                      
+6/27 [profile]            
+7/27                      
+8/27 [fig-overall]        
+9/27                      
+10/27 [key-numbers]        
+11/27                      
+12/27 [chi-square]         
+13/27                      
+14/27 [by-source]          
+15/27                      
+16/27 [fig-by-source]      
+17/27                      
+18/27 [weekday-weekend]    
+19/27                      
+20/27 [fig-weekday-weekend]
+21/27                      
+22/27 [fig-heatmap]        
+23/27                      
+24/27 [by-year]            
+25/27                      
+26/27 [fig-by-year]        
+27/27                      
+output file: calls_02_hourly.knit.md
+
+
+[3/6] calls/analysis/calls_03_day_night.qmd
+
+
+processing file: calls_03_day_night.qmd
+1/21                    
+2/21 [setup]            
+3/21                    
+4/21 [top-types]        
+5/21                    
+6/21 [day-night-shares] 
+7/21                    
+8/21 [fig-day-night]    
+9/21                    
+10/21 [fig-difference]   
+11/21                    
+12/21 [calls-per-day]    
+13/21                    
+14/21 [by-year]          
+15/21                    
+16/21 [independence-test]
+17/21                    
+18/21 [night-percent]    
+19/21                    
+20/21 [fig-night-percent]
+21/21                    
+output file: calls_03_day_night.knit.md
+
+
+[4/6] calls/analysis/calls_04_robustness.qmd
+
+
+processing file: calls_04_robustness.qmd
+1/9              
+2/9 [setup]      
+3/9              
+4/9 [public-only]
+5/9              
+6/9 [robustness] 
+7/9              
+8/9 [three-parts]
+9/9              
+output file: calls_04_robustness.knit.md
+
+
+[5/6] about.qmd
+
+[6/6] index.qmd
+
+
+processing file: index.qmd
+1/7                          
+2/7 [saved-results]          
+3/7                          
+4/7 [calls-composition-table]
+5/7                          
+6/7 [selected-crime-periods] 
+7/7                          
+output file: index.knit.md
+
+
+Output created: _site/index.html
+
+<fresh-environment>/bin/make check-site
+make[1]: Entering directory '<clean-source-export>'
+"python3" workflow/check_site.py _site
+Website links OK: 17 HTML pages, 219 local references.
+make[1]: Leaving directory '<clean-source-export>'
