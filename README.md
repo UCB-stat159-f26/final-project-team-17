@@ -1,5 +1,6 @@
 # Exploring Berkeley Police Department Data
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-17/HEAD)
 UC Berkeley | STAT 159 Final Project | Team 17
 
 ## Team Members

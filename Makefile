@@ -8,7 +8,9 @@ env:
 
 # Build the website using the render list in _quarto.yml.
 all:
-	quarto render
+	cd stops && python scripts/process_rq1_data.py && python scripts/process_rq2_data.py
+	cd stops && jupyter nbconvert --to notebook --execute --inplace notebooks/rq1_stop_reason_by_race.ipynb notebooks/rq2_stop_time.ipynb
+	unset R_HOME; quarto render
 
 # Run the function tests for all four datasets.
 test:

@@ -2,30 +2,86 @@ project:
   type: website
   output-dir: _site
   render:
-    # Listed one by one because the order matters: 02, 03 and 04 read the
-    # file that 01 writes.
     - index.qmd
     - calls/analysis/calls_01_clean.qmd
     - calls/analysis/calls_02_hourly.qmd
     - calls/analysis/calls_03_day_night.qmd
     - calls/analysis/calls_04_robustness.qmd
+    
+    - crime/analysis/01_data_audit.qmd
+    - crime/analysis/02_time_patterns.qmd
+    - crime/analysis/03_spatial_patterns.qmd
+    - crime/final_report_crime_analysis.qmd
+ 
+    - stops/notebooks/rq1_stop_reason_by_race.ipynb
+    - stops/notebooks/rq2_stop_time.ipynb
+    - main narrative/main.ipynb
+
+    - collision/jiayi-analysis-notebook.qmd
+    - collision/final_report_collision_analysis.qmd
+
+    - contribution and reflection.qmd
 
 website:
   title: "Berkeley Police Data - STAT 159 Team 17"
+  repo-url: https://github.com/UCB-stat159-f26/final-project-team-17
+  repo-actions: [source]
+  page-navigation: true   
+
   navbar:
     left:
       - href: index.qmd
-        text: Home
-      - text: "Calls for Service"
-        menu:
+        text: Main Narrative
+      - href: contribution and reflection.qmd
+        text: About the Team
+    right:
+      - text: "Launch Binder"
+        href: https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-17/HEAD
+      - icon: github
+        href: https://github.com/UCB-stat159-f26/final-project-team-17
+
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - text: "Main Narrative"
+        href: index.qmd
+      - section: "Calls for Service (Xiaoyang Yan)"
+        contents:
           - href: calls/analysis/calls_01_clean.qmd
             text: "1. Getting the data ready"
           - href: calls/analysis/calls_02_hourly.qmd
-            text: "2. RQ1: calls by hour of day"
+            text: "2. Calls by hour of day"
           - href: calls/analysis/calls_03_day_night.qmd
-            text: "3. RQ2: call types, day and night"
+            text: "3. Call types, day and night"
           - href: calls/analysis/calls_04_robustness.qmd
-            text: "4. RQ2: robustness checks"
+            text: "4. Robustness checks"
+      - section: "Crime (Yanghong Liu)"
+        contents:
+          - href: crime/analysis/01_data_audit.qmd
+            text: "1. Data audit"
+          - href: crime/analysis/02_time_patterns.qmd
+            text: "2. Time patterns"
+          - href: crime/analysis/03_spatial_patterns.qmd
+            text: "3. Spatial patterns"
+          - href: crime/final_report_crime_analysis.qmd
+            text: "Crime report"
+      - section: "Stops (Sheldon Yuan)"
+        contents:
+          - href: stops/notebooks/rq1_stop_reason_by_race.ipynb
+            text: "1. Stop reason by perceived race"
+          - href: stops/notebooks/rq2_stop_time.ipynb
+            text: "2. When stops happen"
+          - href: main narrative/main.ipynb
+            text: "Stop data report"
+      - section: "Collisions (Jiayi Wu)"
+        contents:
+          - href: collision/jiayi-analysis-notebook.qmd
+            text: "Analysis notebook"
+          - href: collision/final_report_collision_analysis.qmd
+            text: "Collision report"
+      - text: "Contributions & Reflections"
+        href: contribution and reflection.qmd
 
 format:
   html:
