@@ -48,7 +48,7 @@ From the repository root with the `stat159-team17` environment active, run:
 make test
 ```
 
-This command runs the R tests for the calls for service functions, followed by the Python tests for the stop data functions.
+This command runs the R function tests for calls for service, traffic collisions, and crime, followed by the Python function tests for police stops.
 
 ## Build the website
 

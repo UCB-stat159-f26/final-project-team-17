@@ -10,7 +10,9 @@ env:
 all:
 	quarto render
 
-# Run the calls for service R tests and the stop data Python tests.
+# Run the function tests for all four datasets.
 test:
 	cd calls && Rscript tests/testthat.R
+	cd collision && Rscript shared/test_collision_processing.R
+	cd crime && Rscript --vanilla tests/testthat.R
 	python -m pytest -q tests/test_stop_functions.py
