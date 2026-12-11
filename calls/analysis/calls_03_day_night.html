@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Xiaoyang Yan">
+
+<title>RQ2: How do the most common call types differ between day and night? – Berkeley Police Data - STAT 159 Team 17</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../calls/analysis/calls_04_robustness.html" rel="next">
+<link href="../../calls/analysis/calls_02_hourly.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-0b8b1b5b7c7264101cabbc81d2474f7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Berkeley Police Data - STAT 159 Team 17</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../../index.html" aria-current="page"> 
+<span class="menu-text">Main Narrative</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../contribution and reflection.html"> 
+<span class="menu-text">About the Team</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-17/HEAD"> 
+<span class="menu-text">Launch Binder</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/UCB-stat159-f26/final-project-team-17"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../calls/analysis/calls_01_clean.html">Calls for Service (Xiaoyang Yan)</a></li><li class="breadcrumb-item"><a href="../../calls/analysis/calls_03_day_night.html">3. Call types, day and night</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Main Narrative</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Calls for Service (Xiaoyang Yan)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../calls/analysis/calls_01_clean.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Getting the data ready</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../calls/analysis/calls_02_hourly.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Calls by hour of day</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../calls/analysis/calls_03_day_night.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3. Call types, day and night</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../calls/analysis/calls_04_robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Robustness checks</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Crime (Yanghong Liu)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../crime/analysis/01_data_audit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Data audit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../crime/analysis/02_time_patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Time patterns</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../crime/analysis/03_spatial_patterns.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Spatial patterns</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../crime/final_report_crime_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Crime report</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Stops (Sheldon Yuan)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../stops/notebooks/rq1_stop_reason_by_race.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Stop reason by perceived race</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../stops/notebooks/rq2_stop_time.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. When stops happen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../main narrative/main.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stop data report</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Collisions (Jiayi Wu)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../collision/jiayi-analysis-notebook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analysis notebook</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../collision/final_report_collision_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Collision report</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../contribution and reflection.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributions &amp; Reflections</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-10-most-common-call-types" id="toc-the-10-most-common-call-types" class="nav-link active" data-scroll-target="#the-10-most-common-call-types">1. The 10 most common call types</a></li>
+  <li><a href="#day-share-and-night-share" id="toc-day-share-and-night-share" class="nav-link" data-scroll-target="#day-share-and-night-share">2. Day share and night share</a>
+  <ul class="collapse">
+  <li><a href="#shares-and-actual-numbers" id="toc-shares-and-actual-numbers" class="nav-link" data-scroll-target="#shares-and-actual-numbers">Shares and actual numbers</a></li>
+  <li><a href="#is-the-difference-the-same-in-every-year" id="toc-is-the-difference-the-same-in-every-year" class="nav-link" data-scroll-target="#is-the-difference-the-same-in-every-year">Is the difference the same in every year?</a></li>
+  <li><a href="#a-test-of-independence" id="toc-a-test-of-independence" class="nav-link" data-scroll-target="#a-test-of-independence">A test of independence</a></li>
+  </ul></li>
+  <li><a href="#which-types-lean-most-towards-night-or-day" id="toc-which-types-lean-most-towards-night-or-day" class="nav-link" data-scroll-target="#which-types-lean-most-towards-night-or-day">3. Which types lean most towards night or day?</a></li>
+  <li><a href="#answer-to-rq2" id="toc-answer-to-rq2" class="nav-link" data-scroll-target="#answer-to-rq2">Answer to RQ2</a></li>
+  <li><a href="#limits" id="toc-limits" class="nav-link" data-scroll-target="#limits">Limits</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/calls/analysis/calls_03_day_night.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../calls/analysis/calls_01_clean.html">Calls for Service (Xiaoyang Yan)</a></li><li class="breadcrumb-item"><a href="../../calls/analysis/calls_03_day_night.html">3. Call types, day and night</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">RQ2: How do the most common call types differ between day and night?</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Xiaoyang Yan </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This notebook uses the clean table made in <code>calls_01_clean.qmd</code> (January 2021 to October 2026).</p>
+<p><strong>Definitions</strong></p>
+<ul>
+<li><strong>Day</strong> is 6:00 am to 5:59 pm. <strong>Night</strong> is 6:00 pm to 5:59 am. Both are 12 hours long. <code>calls_04_robustness.qmd</code> checks other definitions.</li>
+<li>The <strong>share</strong> of a call type is its percent of all calls in that period. I compare shares, not raw counts, because the day has many more calls than the night (see RQ1). With raw counts almost every type would look “more common in the day”.</li>
+</ul>
+<p>Plan:</p>
+<ol type="1">
+<li>Find the 10 most common call types overall.</li>
+<li>Compare their day share and night share.</li>
+<li>Look at which types lean most towards the night or the day.</li>
+</ol>
+<p>The checks for public calls only, for other definitions of night and for the evening and late night are in <code>calls_04_robustness.qmd</code>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">"R"</span>, <span class="st">"calls.R"</span>))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="fu">here</span>(<span class="st">"R"</span>, <span class="st">"plotting.R"</span>))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="fu">here</span>(<span class="st">"figures"</span>), <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="fu">here</span>(<span class="st">"results"</span>), <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>calls <span class="ot">&lt;-</span> <span class="fu">load_clean_calls</span>(<span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"processed"</span>, <span class="st">"calls_clean.csv.gz"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">period =</span> <span class="fu">label_period</span>(hour, <span class="at">day_start =</span> <span class="dv">6</span>, <span class="at">day_end =</span> <span class="dv">18</span>))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>calls <span class="sc">|&gt;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(period, <span class="at">name =</span> <span class="st">"calls"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percent =</span> <span class="dv">100</span> <span class="sc">*</span> calls <span class="sc">/</span> <span class="fu">sum</span>(calls)) <span class="sc">|&gt;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>(<span class="at">digits =</span> <span class="dv">1</span>, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">period</th>
+<th style="text-align: right;">calls</th>
+<th style="text-align: right;">percent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Day</td>
+<td style="text-align: right;">220,252</td>
+<td style="text-align: right;">61.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Night</td>
+<td style="text-align: right;">137,231</td>
+<td style="text-align: right;">38.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="the-10-most-common-call-types" class="level2">
+<h2 class="anchored" data-anchor-id="the-10-most-common-call-types">1. The 10 most common call types</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>top_n_types <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>overall <span class="ot">&lt;-</span> calls <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(call_label) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">calls =</span> <span class="fu">n</span>(), <span class="at">percent_started_by_officers =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(source_group <span class="sc">==</span> <span class="st">"Officer"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">percent_of_all_calls =</span> <span class="dv">100</span> <span class="sc">*</span> calls <span class="sc">/</span> <span class="fu">sum</span>(calls)) <span class="sc">|&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(calls, <span class="at">n =</span> top_n_types) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">relocate</span>(percent_of_all_calls, <span class="at">.after =</span> calls)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>top_types <span class="ot">&lt;-</span> overall<span class="sc">$</span>call_label</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"The top"</span>, top_n_types, <span class="st">"types cover"</span>, <span class="fu">round</span>(<span class="fu">sum</span>(overall<span class="sc">$</span>percent_of_all_calls), <span class="dv">1</span>), <span class="st">"% of all calls</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>The top 10 types cover 55.1 % of all calls</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(overall, <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 9%">
+<col style="width: 28%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">call_label</th>
+<th style="text-align: right;">calls</th>
+<th style="text-align: right;">percent_of_all_calls</th>
+<th style="text-align: right;">percent_started_by_officers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Security Check</td>
+<td style="text-align: right;">36,097</td>
+<td style="text-align: right;">10.1</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Disturbance</td>
+<td style="text-align: right;">31,464</td>
+<td style="text-align: right;">8.8</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Traffic Stop</td>
+<td style="text-align: right;">23,242</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Audible Alarm</td>
+<td style="text-align: right;">21,939</td>
+<td style="text-align: right;">6.1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Welfare Check</td>
+<td style="text-align: right;">17,152</td>
+<td style="text-align: right;">4.8</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wireless 911</td>
+<td style="text-align: right;">16,324</td>
+<td style="text-align: right;">4.6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Theft</td>
+<td style="text-align: right;">13,871</td>
+<td style="text-align: right;">3.9</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Noise Disturbance</td>
+<td style="text-align: right;">13,617</td>
+<td style="text-align: right;">3.8</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parking Violation</td>
+<td style="text-align: right;">11,720</td>
+<td style="text-align: right;">3.3</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advice</td>
+<td style="text-align: right;">11,530</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Two things to keep in mind when reading this list:</p>
+<ul>
+<li><strong>Security Check</strong> and <strong>Traffic Stop</strong> are almost always started by officers. About half of <strong>Parking Violation</strong> calls are too. Their timing shows when officers do these tasks.</li>
+<li><strong>Wireless 911</strong> seems to describe how the call arrived (a 911 call from a mobile phone), not what the problem was. BPD does not publish a definition of each call type, so this reading is my own.</li>
+<li>I write call types exactly as they appear in the data. Some are abbreviations, such as <code>Susp. Circ.</code> and <code>Susp. Person</code> (I read these as suspicious circumstances and suspicious person) and <code>PC Violation</code>.</li>
+</ul>
+</section>
+<section id="day-share-and-night-share" class="level2">
+<h2 class="anchored" data-anchor-id="day-share-and-night-share">2. Day share and night share</h2>
+<p><code>type_shares()</code> gives the share of each type within the day and within the night. <code>diff_pp</code> is the night share minus the day share, in percentage points. <code>ratio</code> is the night share divided by the day share.</p>
+<p><code>share_diff_ci()</code> gives a 95% bootstrap confidence interval for each difference. As in RQ1 I resample whole days (2,000 times, seed 159).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>shares <span class="ot">&lt;-</span> <span class="fu">type_shares</span>(calls, top_types)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>intervals <span class="ot">&lt;-</span> <span class="fu">share_diff_ci</span>(calls, top_types, <span class="at">n_boot =</span> <span class="dv">2000</span>, <span class="at">seed =</span> <span class="dv">159</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>comparison <span class="ot">&lt;-</span> shares <span class="sc">|&gt;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(intervals, call_label, low, high), <span class="at">by =</span> <span class="st">"call_label"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ratio =</span> night_pct <span class="sc">/</span> day_pct)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(comparison, <span class="fu">here</span>(<span class="st">"results"</span>, <span class="st">"calls_types_day_night.csv"</span>))</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(comparison, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 10%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">call_label</th>
+<th style="text-align: right;">day_n</th>
+<th style="text-align: right;">night_n</th>
+<th style="text-align: right;">day_pct</th>
+<th style="text-align: right;">night_pct</th>
+<th style="text-align: right;">diff_pp</th>
+<th style="text-align: right;">low</th>
+<th style="text-align: right;">high</th>
+<th style="text-align: right;">ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Security Check</td>
+<td style="text-align: right;">24,643</td>
+<td style="text-align: right;">11,454</td>
+<td style="text-align: right;">11.19</td>
+<td style="text-align: right;">8.35</td>
+<td style="text-align: right;">-2.84</td>
+<td style="text-align: right;">-3.13</td>
+<td style="text-align: right;">-2.54</td>
+<td style="text-align: right;">0.75</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Disturbance</td>
+<td style="text-align: right;">18,974</td>
+<td style="text-align: right;">12,490</td>
+<td style="text-align: right;">8.61</td>
+<td style="text-align: right;">9.10</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">1.06</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Traffic Stop</td>
+<td style="text-align: right;">11,994</td>
+<td style="text-align: right;">11,248</td>
+<td style="text-align: right;">5.45</td>
+<td style="text-align: right;">8.20</td>
+<td style="text-align: right;">2.75</td>
+<td style="text-align: right;">2.41</td>
+<td style="text-align: right;">3.10</td>
+<td style="text-align: right;">1.51</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Audible Alarm</td>
+<td style="text-align: right;">10,266</td>
+<td style="text-align: right;">11,673</td>
+<td style="text-align: right;">4.66</td>
+<td style="text-align: right;">8.51</td>
+<td style="text-align: right;">3.85</td>
+<td style="text-align: right;">3.64</td>
+<td style="text-align: right;">4.05</td>
+<td style="text-align: right;">1.82</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Welfare Check</td>
+<td style="text-align: right;">11,140</td>
+<td style="text-align: right;">6,012</td>
+<td style="text-align: right;">5.06</td>
+<td style="text-align: right;">4.38</td>
+<td style="text-align: right;">-0.68</td>
+<td style="text-align: right;">-0.82</td>
+<td style="text-align: right;">-0.52</td>
+<td style="text-align: right;">0.87</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wireless 911</td>
+<td style="text-align: right;">9,765</td>
+<td style="text-align: right;">6,559</td>
+<td style="text-align: right;">4.43</td>
+<td style="text-align: right;">4.78</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">1.08</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Theft</td>
+<td style="text-align: right;">10,152</td>
+<td style="text-align: right;">3,719</td>
+<td style="text-align: right;">4.61</td>
+<td style="text-align: right;">2.71</td>
+<td style="text-align: right;">-1.90</td>
+<td style="text-align: right;">-2.03</td>
+<td style="text-align: right;">-1.77</td>
+<td style="text-align: right;">0.59</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Noise Disturbance</td>
+<td style="text-align: right;">1,868</td>
+<td style="text-align: right;">11,749</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">8.56</td>
+<td style="text-align: right;">7.71</td>
+<td style="text-align: right;">7.46</td>
+<td style="text-align: right;">7.97</td>
+<td style="text-align: right;">10.09</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parking Violation</td>
+<td style="text-align: right;">9,543</td>
+<td style="text-align: right;">2,177</td>
+<td style="text-align: right;">4.33</td>
+<td style="text-align: right;">1.59</td>
+<td style="text-align: right;">-2.75</td>
+<td style="text-align: right;">-2.87</td>
+<td style="text-align: right;">-2.62</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advice</td>
+<td style="text-align: right;">8,404</td>
+<td style="text-align: right;">3,126</td>
+<td style="text-align: right;">3.82</td>
+<td style="text-align: right;">2.28</td>
+<td style="text-align: right;">-1.54</td>
+<td style="text-align: right;">-1.67</td>
+<td style="text-align: right;">-1.42</td>
+<td style="text-align: right;">0.60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">All other types</td>
+<td style="text-align: right;">103,503</td>
+<td style="text-align: right;">57,024</td>
+<td style="text-align: right;">46.99</td>
+<td style="text-align: right;">41.55</td>
+<td style="text-align: right;">-5.44</td>
+<td style="text-align: right;">-5.89</td>
+<td style="text-align: right;">-5.01</td>
+<td style="text-align: right;">0.88</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plot_data <span class="ot">&lt;-</span> comparison <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(call_label <span class="sc">!=</span> OTHER_TYPES) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">call_label =</span> <span class="fu">fct_reorder</span>(call_label, diff_pp),</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">leans =</span> <span class="fu">if_else</span>(diff_pp <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="st">"Night"</span>, <span class="st">"Day"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>share_points <span class="ot">&lt;-</span> plot_data <span class="sc">|&gt;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(call_label, <span class="at">Day =</span> day_pct, <span class="at">Night =</span> night_pct) <span class="sc">|&gt;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(Day, Night), <span class="at">names_to =</span> <span class="st">"period"</span>, <span class="at">values_to =</span> <span class="st">"percent"</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>fig_share <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(plot_data, <span class="fu">aes</span>(<span class="at">y =</span> call_label)) <span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> day_pct, <span class="at">xend =</span> night_pct, <span class="at">yend =</span> call_label), <span class="at">colour =</span> <span class="st">"#c3c2b7"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">data =</span> share_points, <span class="fu">aes</span>(<span class="at">x =</span> percent, <span class="at">colour =</span> period), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> REPORT_COLORS[<span class="fu">c</span>(<span class="st">"Day"</span>, <span class="st">"Night"</span>)],</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="at">Day =</span> <span class="st">"Day (6 am - 6 pm)"</span>, <span class="at">Night =</span> <span class="st">"Night (6 pm - 6 am)"</span>)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">13</span>), <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">12</span>, <span class="at">by =</span> <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"The 10 most common call types: share of calls in the day and at night"</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Percent of calls in that period"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_report</span>() <span class="sc">+</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.major.y =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.major.x =</span> <span class="fu">element_line</span>(<span class="at">colour =</span> GRID, <span class="at">linewidth =</span> <span class="fl">0.4</span>))</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">here</span>(<span class="st">"figures"</span>, <span class="st">"calls_types_day_night.png"</span>), fig_share, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="fl">4.6</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>fig_share</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-day-night" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-day-night-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="calls_03_day_night_files/figure-html/fig-day-night-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-day-night-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Share of day calls and share of night calls for the 10 most common call types.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>fig_diff <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(plot_data, <span class="fu">aes</span>(<span class="at">y =</span> call_label)) <span class="sc">+</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">x =</span> diff_pp, <span class="at">fill =</span> leans), <span class="at">width =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">xmin =</span> low, <span class="at">xmax =</span> high), <span class="at">width =</span> <span class="fl">0.25</span>, <span class="at">colour =</span> INK, <span class="at">orientation =</span> <span class="st">"y"</span>) <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> INK_SOFT) <span class="sc">+</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">if_else</span>(diff_pp <span class="sc">&gt;</span> <span class="dv">0</span>, high <span class="sc">+</span> <span class="fl">0.3</span>, low <span class="sc">-</span> <span class="fl">0.3</span>), <span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"%+.1f"</span>, diff_pp),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">hjust =</span> <span class="fu">if_else</span>(diff_pp <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>)),</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">3.4</span>, <span class="at">colour =</span> INK</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> REPORT_COLORS[<span class="fu">c</span>(<span class="st">"Day"</span>, <span class="st">"Night"</span>)],</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="at">Day =</span> <span class="st">"Larger share in the day"</span>, <span class="at">Night =</span> <span class="st">"Larger share at night"</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span>, <span class="dv">10</span>), <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">10</span>, <span class="at">by =</span> <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Night share minus day share, with 95% interval"</span>,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Difference (percentage points)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_report</span>() <span class="sc">+</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.major.y =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.major.x =</span> <span class="fu">element_line</span>(<span class="at">colour =</span> GRID, <span class="at">linewidth =</span> <span class="fl">0.4</span>))</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">here</span>(<span class="st">"figures"</span>, <span class="st">"calls_types_difference.png"</span>), fig_diff, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="fl">4.6</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>fig_diff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-difference" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-difference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="calls_03_day_night_files/figure-html/fig-difference-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-difference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Night share minus day share for the 10 most common call types. The black bars are 95% bootstrap intervals.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>What changes between day and night</strong></p>
+<ul>
+<li><strong>Noise Disturbance</strong> changes the most. It is under 1% of daytime calls and about 8.6% of night calls, roughly ten times the share.</li>
+<li><strong>Audible Alarm</strong> and <strong>Traffic Stop</strong> also take a clearly larger share at night (about +3.8 and +2.8 points). Traffic stops are started by officers, so this shows when officers make stops.</li>
+<li><strong>Security Check</strong>, <strong>Parking Violation</strong>, <strong>Theft</strong> and <strong>Advice</strong> take a larger share in the day (between about -1.5 and -2.8 points).</li>
+<li><strong>Disturbance</strong>, <strong>Wireless 911</strong> and <strong>Welfare Check</strong> change little (less than 1 point each).</li>
+</ul>
+<p>None of the ten intervals includes zero. The intervals only describe random variation from one day to the next. They do not cover slower changes from year to year, which I check next. Some differences are also small in practical terms, such as +0.5 points for Disturbance.</p>
+<section id="shares-and-actual-numbers" class="level3">
+<h3 class="anchored" data-anchor-id="shares-and-actual-numbers">Shares and actual numbers</h3>
+<p>A share can fall at night simply because other types (noise, alarms) take up more of the night. To see what happens in actual numbers, the table shows the average number of calls per calendar day in the 12 day hours and in the 12 night hours.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n_days <span class="ot">&lt;-</span> <span class="fu">n_distinct</span>(calls<span class="sc">$</span>date)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>per_day <span class="ot">&lt;-</span> shares <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    call_label,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">day_calls_per_day =</span> day_n <span class="sc">/</span> n_days,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">night_calls_per_day =</span> night_n <span class="sc">/</span> n_days,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">night_to_day =</span> night_calls_per_day <span class="sc">/</span> day_calls_per_day</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(per_day, <span class="fu">here</span>(<span class="st">"results"</span>, <span class="st">"calls_types_per_day.csv"</span>))</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(per_day, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 28%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">call_label</th>
+<th style="text-align: right;">day_calls_per_day</th>
+<th style="text-align: right;">night_calls_per_day</th>
+<th style="text-align: right;">night_to_day</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Security Check</td>
+<td style="text-align: right;">11.57</td>
+<td style="text-align: right;">5.38</td>
+<td style="text-align: right;">0.46</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Disturbance</td>
+<td style="text-align: right;">8.91</td>
+<td style="text-align: right;">5.86</td>
+<td style="text-align: right;">0.66</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Traffic Stop</td>
+<td style="text-align: right;">5.63</td>
+<td style="text-align: right;">5.28</td>
+<td style="text-align: right;">0.94</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Audible Alarm</td>
+<td style="text-align: right;">4.82</td>
+<td style="text-align: right;">5.48</td>
+<td style="text-align: right;">1.14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Welfare Check</td>
+<td style="text-align: right;">5.23</td>
+<td style="text-align: right;">2.82</td>
+<td style="text-align: right;">0.54</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wireless 911</td>
+<td style="text-align: right;">4.58</td>
+<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Theft</td>
+<td style="text-align: right;">4.77</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Noise Disturbance</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">5.52</td>
+<td style="text-align: right;">6.29</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parking Violation</td>
+<td style="text-align: right;">4.48</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">0.23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advice</td>
+<td style="text-align: right;">3.95</td>
+<td style="text-align: right;">1.47</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">All other types</td>
+<td style="text-align: right;">48.59</td>
+<td style="text-align: right;">26.77</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>In actual numbers, only <strong>Noise Disturbance</strong> (about 0.9 calls per day in the day hours, 5.5 in the night hours) and <strong>Audible Alarm</strong> (4.8 and 5.5) have more calls at night. Traffic Stop is almost level (5.6 and 5.3). Every other type has fewer calls at night. Theft, for example, drops from about 4.8 to 1.7 calls per day, so its lower night share is a real drop and not only an effect of the other types growing.</p>
+</section>
+<section id="is-the-difference-the-same-in-every-year" class="level3">
+<h3 class="anchored" data-anchor-id="is-the-difference-the-same-in-every-year">Is the difference the same in every year?</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>by_year <span class="ot">&lt;-</span> calls <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">year =</span> <span class="fu">year</span>(date)) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_split</span>(year) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(\(one_year) {</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">type_shares</span>(one_year, top_types) <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">transmute</span>(call_label, <span class="at">year =</span> one_year<span class="sc">$</span>year[<span class="dv">1</span>], diff_pp)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  }) <span class="sc">|&gt;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> year, <span class="at">values_from =</span> diff_pp)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>year_columns <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(by_year[, <span class="sc">-</span><span class="dv">1</span>])</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>by_year <span class="ot">&lt;-</span> by_year <span class="sc">|&gt;</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">same_direction_every_year =</span> <span class="fu">apply</span>(<span class="fu">sign</span>(year_columns), <span class="dv">1</span>, \(signs) <span class="fu">n_distinct</span>(signs) <span class="sc">==</span> <span class="dv">1</span>))</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(by_year, <span class="fu">here</span>(<span class="st">"results"</span>, <span class="st">"calls_types_by_year.csv"</span>))</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(by_year, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">call_label</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026</th>
+<th style="text-align: left;">same_direction_every_year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Security Check</td>
+<td style="text-align: right;">-5.40</td>
+<td style="text-align: right;">-4.00</td>
+<td style="text-align: right;">-2.61</td>
+<td style="text-align: right;">-0.88</td>
+<td style="text-align: right;">-1.82</td>
+<td style="text-align: right;">-2.38</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Disturbance</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">-0.08</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Traffic Stop</td>
+<td style="text-align: right;">3.36</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">1.41</td>
+<td style="text-align: right;">2.81</td>
+<td style="text-align: right;">3.56</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Audible Alarm</td>
+<td style="text-align: right;">3.93</td>
+<td style="text-align: right;">3.64</td>
+<td style="text-align: right;">4.39</td>
+<td style="text-align: right;">4.14</td>
+<td style="text-align: right;">3.83</td>
+<td style="text-align: right;">2.96</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Welfare Check</td>
+<td style="text-align: right;">-0.36</td>
+<td style="text-align: right;">-0.33</td>
+<td style="text-align: right;">-0.68</td>
+<td style="text-align: right;">-1.15</td>
+<td style="text-align: right;">-0.98</td>
+<td style="text-align: right;">-0.57</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wireless 911</td>
+<td style="text-align: right;">-0.12</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: left;">FALSE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Theft</td>
+<td style="text-align: right;">-1.91</td>
+<td style="text-align: right;">-1.69</td>
+<td style="text-align: right;">-1.77</td>
+<td style="text-align: right;">-1.89</td>
+<td style="text-align: right;">-1.86</td>
+<td style="text-align: right;">-2.41</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Noise Disturbance</td>
+<td style="text-align: right;">8.79</td>
+<td style="text-align: right;">8.31</td>
+<td style="text-align: right;">7.30</td>
+<td style="text-align: right;">6.40</td>
+<td style="text-align: right;">7.16</td>
+<td style="text-align: right;">8.59</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Parking Violation</td>
+<td style="text-align: right;">-2.04</td>
+<td style="text-align: right;">-2.87</td>
+<td style="text-align: right;">-3.32</td>
+<td style="text-align: right;">-2.67</td>
+<td style="text-align: right;">-2.65</td>
+<td style="text-align: right;">-2.99</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advice</td>
+<td style="text-align: right;">-1.12</td>
+<td style="text-align: right;">-2.10</td>
+<td style="text-align: right;">-1.76</td>
+<td style="text-align: right;">-1.18</td>
+<td style="text-align: right;">-1.27</td>
+<td style="text-align: right;">-1.84</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">All other types</td>
+<td style="text-align: right;">-5.59</td>
+<td style="text-align: right;">-6.03</td>
+<td style="text-align: right;">-3.86</td>
+<td style="text-align: right;">-6.28</td>
+<td style="text-align: right;">-6.40</td>
+<td style="text-align: right;">-4.08</td>
+<td style="text-align: left;">TRUE</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The table shows night share minus day share for each year (2026 is January to October).</p>
+<ul>
+<li>Eight of the ten types keep the same direction in all six years: Noise Disturbance, Audible Alarm and Traffic Stop are always higher at night; Security Check, Parking Violation, Theft, Advice and Welfare Check are always higher in the day.</li>
+<li><strong>Disturbance</strong> and <strong>Wireless 911</strong> change sign in one year each. Their differences are small and not stable, so I treat them as “about the same in both periods”.</li>
+<li>The sizes move from year to year. Security Check goes from -5.4 points in 2021 to -0.9 in 2024, and Traffic Stop from +3.9 in 2022 to +1.1 in 2026. Both are officer-initiated, so this probably reflects changes in police activity. Noise Disturbance stays between +6.4 and +8.8.</li>
+</ul>
+</section>
+<section id="a-test-of-independence" class="level3">
+<h3 class="anchored" data-anchor-id="a-test-of-independence">A test of independence</h3>
+<p>A chi-square test asks whether call type (the 10 types plus “all other types”) and period (day or night) are independent. <strong>Cramér’s V</strong> turns the chi-square value into a number between 0 (no link) and 1 (perfect link) that does not grow with the sample size.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>count_table <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(shares[, <span class="fu">c</span>(<span class="st">"day_n"</span>, <span class="st">"night_n"</span>)])</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(count_table) <span class="ot">&lt;-</span> shares<span class="sc">$</span>call_label</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>independence_test <span class="ot">&lt;-</span> <span class="fu">chisq.test</span>(count_table)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>independence_test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Pearson's Chi-squared test
+
+data:  count_table
+X-squared = 20937, df = 10, p-value &lt; 2.2e-16</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> <span class="fu">cramers_v</span>(count_table)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Cramér's V ="</span>, <span class="fu">round</span>(v, <span class="dv">2</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Cramér's V = 0.24 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">item =</span> <span class="fu">c</span>(<span class="st">"chi_square"</span>, <span class="st">"dof"</span>, <span class="st">"p_value"</span>, <span class="st">"cramers_v"</span>),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">value =</span> <span class="fu">c</span>(</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(independence_test<span class="sc">$</span>statistic, <span class="dv">1</span>), independence_test<span class="sc">$</span>parameter,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format.pval</span>(independence_test<span class="sc">$</span>p.value), <span class="fu">round</span>(v, <span class="dv">4</span>)</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write_csv</span>(<span class="fu">here</span>(<span class="st">"results"</span>, <span class="st">"calls_types_chi_square.csv"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>The test clearly rejects independence. As in RQ1, the p-value should not be read literally: calls are not fully independent of each other and the sample is very large. Cramér’s V of about 0.24 is the more useful number. By the usual rule of thumb (0.1 small, 0.3 medium) the link between call type and period is small to medium. The mix of calls changes at night, but day and night are not two completely different worlds. The value also depends on how the types are grouped (here: ten types plus “all other types”).</p>
+</section>
+</section>
+<section id="which-types-lean-most-towards-night-or-day" class="level2">
+<h2 class="anchored" data-anchor-id="which-types-lean-most-towards-night-or-day">3. Which types lean most towards night or day?</h2>
+<p>The top 10 is a short list. Here I look at every call type with at least 1,000 calls and ask: what percent of this type’s calls happen at night? Over all calls the answer is about 38%. A type far above that leans towards the night, and a type far below it leans towards the day.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>min_calls <span class="ot">&lt;-</span> <span class="dv">1000</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>night_share_all <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(calls<span class="sc">$</span>period <span class="sc">==</span> <span class="st">"Night"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>by_type <span class="ot">&lt;-</span> calls <span class="sc">|&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(call_label) <span class="sc">|&gt;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">calls =</span> <span class="fu">n</span>(), <span class="at">night_percent =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(period <span class="sc">==</span> <span class="st">"Night"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(calls <span class="sc">&gt;=</span> min_calls) <span class="sc">|&gt;</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(night_percent)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">write_csv</span>(by_type, <span class="fu">here</span>(<span class="st">"results"</span>, <span class="st">"calls_types_night_percent.csv"</span>))</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">nrow</span>(by_type), <span class="st">"call types have at least"</span>, <span class="fu">format</span>(min_calls, <span class="at">big.mark =</span> <span class="st">","</span>), <span class="st">"calls</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>49 call types have at least 1,000 calls</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Overall,"</span>, <span class="fu">round</span>(night_share_all, <span class="dv">1</span>), <span class="st">"% of calls happen at night</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Overall, 38.4 % of calls happen at night</code></pre>
+</div>
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>extremes <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">slice_head</span>(by_type, <span class="at">n =</span> <span class="dv">8</span>), <span class="fu">slice_tail</span>(by_type, <span class="at">n =</span> <span class="dv">8</span>))</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(extremes, <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">call_label</th>
+<th style="text-align: right;">calls</th>
+<th style="text-align: right;">night_percent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Transportation</td>
+<td style="text-align: right;">1,796</td>
+<td style="text-align: right;">8.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Abandoned Vehicle</td>
+<td style="text-align: right;">3,289</td>
+<td style="text-align: right;">9.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PC Violation</td>
+<td style="text-align: right;">3,460</td>
+<td style="text-align: right;">17.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Parking Violation</td>
+<td style="text-align: right;">11,720</td>
+<td style="text-align: right;">18.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Identity Theft</td>
+<td style="text-align: right;">1,648</td>
+<td style="text-align: right;">18.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Found Property</td>
+<td style="text-align: right;">2,648</td>
+<td style="text-align: right;">20.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lost Property</td>
+<td style="text-align: right;">1,047</td>
+<td style="text-align: right;">20.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stolen Vehicle</td>
+<td style="text-align: right;">6,184</td>
+<td style="text-align: right;">23.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Traffic Stop</td>
+<td style="text-align: right;">23,242</td>
+<td style="text-align: right;">48.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unknown Injuries</td>
+<td style="text-align: right;">1,212</td>
+<td style="text-align: right;">48.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Family Disturbance</td>
+<td style="text-align: right;">4,192</td>
+<td style="text-align: right;">49.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Audible Alarm</td>
+<td style="text-align: right;">21,939</td>
+<td style="text-align: right;">53.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Susp. Circ.</td>
+<td style="text-align: right;">10,780</td>
+<td style="text-align: right;">53.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Suspicoius Vehicle</td>
+<td style="text-align: right;">2,354</td>
+<td style="text-align: right;">72.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Noise Disturbance</td>
+<td style="text-align: right;">13,617</td>
+<td style="text-align: right;">86.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Loud Report</td>
+<td style="text-align: right;">1,225</td>
+<td style="text-align: right;">86.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>fig_lean <span class="ot">&lt;-</span> extremes <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">type_label =</span> <span class="fu">paste0</span>(call_label, <span class="st">" ("</span>, <span class="fu">format</span>(calls, <span class="at">big.mark =</span> <span class="st">","</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>), <span class="st">")"</span>),</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">type_label =</span> <span class="fu">fct_reorder</span>(type_label, night_percent),</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">leans =</span> <span class="fu">if_else</span>(night_percent <span class="sc">&gt;</span> night_share_all, <span class="st">"Night"</span>, <span class="st">"Day"</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">y =</span> type_label, <span class="at">colour =</span> leans)) <span class="sc">+</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> night_share_all, <span class="at">xend =</span> night_percent, <span class="at">yend =</span> type_label), <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> night_percent), <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> night_share_all, <span class="at">colour =</span> INK_SOFT) <span class="sc">+</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">if_else</span>(leans <span class="sc">==</span> <span class="st">"Night"</span>, night_percent <span class="sc">+</span> <span class="dv">2</span>, night_percent <span class="sc">-</span> <span class="dv">2</span>),</span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">label =</span> <span class="fu">paste0</span>(<span class="fu">round</span>(night_percent), <span class="st">"%"</span>), <span class="at">hjust =</span> <span class="fu">if_else</span>(leans <span class="sc">==</span> <span class="st">"Night"</span>, <span class="dv">0</span>, <span class="dv">1</span>)),</span>
+<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">3.4</span>, <span class="at">colour =</span> INK</span>
+<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> night_share_all <span class="sc">+</span> <span class="fl">1.5</span>, <span class="at">y =</span> <span class="fl">4.5</span>, <span class="at">hjust =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="fl">3.4</span>, <span class="at">colour =</span> INK_SOFT,</span>
+<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>           <span class="at">lineheight =</span> <span class="fl">0.95</span>, <span class="at">label =</span> <span class="fu">paste0</span>(<span class="st">"All calls:</span><span class="sc">\n</span><span class="st">"</span>, <span class="fu">round</span>(night_share_all), <span class="st">"% at night"</span>)) <span class="sc">+</span></span>
+<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> REPORT_COLORS[<span class="fu">c</span>(<span class="st">"Day"</span>, <span class="st">"Night"</span>)], <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">20</span>)) <span class="sc">+</span></span>
+<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"The 8 most day-leaning and 8 most night-leaning call types"</span>,</span>
+<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Percent of this type's calls made at night (6 pm - 6 am)"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_report</span>() <span class="sc">+</span></span>
+<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.major.y =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.major.x =</span> <span class="fu">element_line</span>(<span class="at">colour =</span> GRID, <span class="at">linewidth =</span> <span class="fl">0.4</span>))</span>
+<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">here</span>(<span class="st">"figures"</span>, <span class="st">"calls_types_night_percent.png"</span>), fig_lean, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="fl">5.6</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span>
+<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a>fig_lean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-night-percent" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-night-percent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="calls_03_day_night_files/figure-html/fig-night-percent-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-night-percent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Percent of calls made at night, for the 8 most day-leaning and 8 most night-leaning call types with at least 1,000 calls.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Names are as BPD writes them, including the spelling “Suspicoius Vehicle”. The number in brackets is the number of calls of that type.</p>
+<ul>
+<li><strong>Night-leaning types</strong> are mostly about noise and things that look suspicious: Loud Report and Noise Disturbance (about 86-87% at night), then “Suspicoius Vehicle” (72%), <code>Susp. Circ.</code> and Audible Alarm (both about 53-54%). Family Disturbance, Unknown Injuries and Traffic Stop are close to half (48-50%). Traffic Stop is officer-initiated.</li>
+<li>The data has two suspicious-vehicle types with different codes: “Suspicoius Vehicle” (code 1196, 72% at night) and <code>Susp. Vehicle</code> (code SUSVEH, 45% at night). I do not know how BPD decides between them, so I keep them apart and do not read much into the 72%.</li>
+<li><strong>Day-leaning types</strong> are mostly routine tasks and reports: Transportation, Abandoned Vehicle, PC Violation, Parking Violation, Identity Theft, Found Property, Lost Property and Stolen Vehicle. Less than a quarter of each of these happen at night.</li>
+</ul>
+<p>Several day-leaning types are reports of something found out later (a stolen car, identity theft, lost property). The time of the call is when the person reported it, which is usually in the daytime. It does not show when the event happened.</p>
+</section>
+<section id="answer-to-rq2" class="level2">
+<h2 class="anchored" data-anchor-id="answer-to-rq2">Answer to RQ2</h2>
+<p>The most common call types are not the same in the day and at night.</p>
+<ol type="1">
+<li><strong>Night has far more noise and alarm calls.</strong> Noise Disturbance goes from under 1% of daytime calls to about 8.6% of night calls, and Audible Alarm from 4.7% to 8.5% (13% between midnight and 6 am). These are the only two of the ten types with more calls at night in actual numbers. Both results hold in every year and for public calls alone (see <code>calls_04_robustness.qmd</code>).</li>
+<li><strong>Theft and Advice are daytime types.</strong> Their share and their actual number both fall at night, in every year and for public calls alone.</li>
+<li><strong>Officer-initiated types follow police activity.</strong> Traffic Stop takes a larger share at night (5.4% to 8.2%), Security Check and Parking Violation a larger share in the day. These show when officers do these tasks, and their size changes a lot from year to year.</li>
+<li><strong>Disturbance and Wireless 911 do not depend on the clock.</strong> Their differences are under half a point and change sign between years.</li>
+<li>Overall the link between call type and period is small to medium (Cramér’s V about 0.24). The direction of each difference stays the same under three definitions of night (checked in <code>calls_04_robustness.qmd</code>).</li>
+</ol>
+</section>
+<section id="limits" class="level2">
+<h2 class="anchored" data-anchor-id="limits">Limits</h2>
+<ul>
+<li>A call type is the label given by dispatch when the call comes in. It can be wrong or incomplete, and it is not a confirmed crime.</li>
+<li>The time is when the call was created. For reports made after the fact (theft, stolen vehicle, identity theft), people tend to report in the daytime even if the event happened at night.</li>
+<li>Officer-initiated types (Security Check, Traffic Stop) reflect when officers do those tasks. <code>calls_04_robustness.qmd</code> removes them.</li>
+<li>I mostly compare shares. A type with a higher share at night can still have fewer calls at night in actual numbers, because the night has fewer calls overall. Section 2 gives the actual numbers for the top 10.</li>
+<li>The bootstrap intervals describe day-to-day variation only. The yearly table shows that some differences also drift over the years.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../calls/analysis/calls_02_hourly.html" class="pagination-link" aria-label="2. Calls by hour of day">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2. Calls by hour of day</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../calls/analysis/calls_04_robustness.html" class="pagination-link" aria-label="4. Robustness checks">
+        <span class="nav-page-text">4. Robustness checks</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/calls/analysis/calls_03_day_night.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></div></div></footer></body></html>

@@ -1,0 +1,1075 @@
+[
+  {
+    "objectID": "contribution and reflection.html",
+    "href": "contribution and reflection.html",
+    "title": "Author Contributions and Reflections",
+    "section": "",
+    "text": "I was responsible for analyzing the Berkeley Police Department Collision Data. I focused on two research questions: how traffic collision counts vary by day of the week and how collision patterns change across months and years. I used R to clean the data, calculate collision counts, and create five visualizations using ggplot2. I also wrote four reusable functions for data cleaning and collision counting by weekday, month, and year. I created tests to verify their outputs and organized my analysis into a reproducible Quarto notebook. Finally, I documented my methods and findings in a Quarto research report.\nI updated environment.yml to include the R and Python packages used by our team and wrote the setup and testing instructions in the README. I also updated the Makefile so that make test runs both the calls for service R tests and the police stops Python tests. I verified that both passed in the shared environment. My remaining responsibilities include bringing everyone’s contributions and reflections into one notebook and testing the full project workflow after the team’s changes are merged.\n\n\n\nYanghong Liu’s contribution is the Crime module, covering changes in selected recorded cases over time and the concentration and persistence of theft-related records across reported ZIP labels. The module includes data preparation, analysis, figures, tests, a narrative report, and reproducibility support.\nIn addition to the crime analysis, I am responsible for writing the team’s main narrative. My role is to bring together the findings from all eight research questions (RQ1–RQ8), select figures from the individual analyses, and explain what the results show across the four datasets.\n\n\n\nI chose the Calls for Service dataset and wrote two research questions about call volume by hour and how call types differ between day and night. I cleaned the data, built the analysis and robustness check notebooks in R and Quarto, and added helper functions and tests.\nI am also responsible for setting up Binder so readers can open and run our notebooks in a browser. I am also responsible for cleaning up the repository before submission and adding the project’s licensing information to the LICENSE file.\n\n\n\nI was responsible for the Stop Data analysis. I chose the Stop Data (2024 – Current) dataset, and explored its structure. I wrote six documented functions for loading, cleaning, and summarizing the data, along with pytest tests for them, and two processing scripts that save intermediate results for the analysis notebooks. I then analyzed how stop reasons differ by perceived race (using a chi-square test and standardized residuals) and when stops happen by hour and day of week .\nI am also responsible for organizing the team’s analysis notebooks and main report into a Quarto website. My role includes setting up the site navigation so readers can move from the main findings to the supporting analyses, and publishing the website on GitHub Pages.",
+    "crumbs": [
+      "Main Narrative",
+      "Contributions & Reflections"
+    ]
+  },
+  {
+    "objectID": "contribution and reflection.html#author-contributions",
+    "href": "contribution and reflection.html#author-contributions",
+    "title": "Author Contributions and Reflections",
+    "section": "",
+    "text": "I was responsible for analyzing the Berkeley Police Department Collision Data. I focused on two research questions: how traffic collision counts vary by day of the week and how collision patterns change across months and years. I used R to clean the data, calculate collision counts, and create five visualizations using ggplot2. I also wrote four reusable functions for data cleaning and collision counting by weekday, month, and year. I created tests to verify their outputs and organized my analysis into a reproducible Quarto notebook. Finally, I documented my methods and findings in a Quarto research report.\nI updated environment.yml to include the R and Python packages used by our team and wrote the setup and testing instructions in the README. I also updated the Makefile so that make test runs both the calls for service R tests and the police stops Python tests. I verified that both passed in the shared environment. My remaining responsibilities include bringing everyone’s contributions and reflections into one notebook and testing the full project workflow after the team’s changes are merged.\n\n\n\nYanghong Liu’s contribution is the Crime module, covering changes in selected recorded cases over time and the concentration and persistence of theft-related records across reported ZIP labels. The module includes data preparation, analysis, figures, tests, a narrative report, and reproducibility support.\nIn addition to the crime analysis, I am responsible for writing the team’s main narrative. My role is to bring together the findings from all eight research questions (RQ1–RQ8), select figures from the individual analyses, and explain what the results show across the four datasets.\n\n\n\nI chose the Calls for Service dataset and wrote two research questions about call volume by hour and how call types differ between day and night. I cleaned the data, built the analysis and robustness check notebooks in R and Quarto, and added helper functions and tests.\nI am also responsible for setting up Binder so readers can open and run our notebooks in a browser. I am also responsible for cleaning up the repository before submission and adding the project’s licensing information to the LICENSE file.\n\n\n\nI was responsible for the Stop Data analysis. I chose the Stop Data (2024 – Current) dataset, and explored its structure. I wrote six documented functions for loading, cleaning, and summarizing the data, along with pytest tests for them, and two processing scripts that save intermediate results for the analysis notebooks. I then analyzed how stop reasons differ by perceived race (using a chi-square test and standardized residuals) and when stops happen by hour and day of week .\nI am also responsible for organizing the team’s analysis notebooks and main report into a Quarto website. My role includes setting up the site navigation so readers can move from the main findings to the supporting analyses, and publishing the website on GitHub Pages.",
+    "crumbs": [
+      "Main Narrative",
+      "Contributions & Reflections"
+    ]
+  },
+  {
+    "objectID": "contribution and reflection.html#personal-reflections",
+    "href": "contribution and reflection.html#personal-reflections",
+    "title": "Author Contributions and Reflections",
+    "section": "Personal Reflections",
+    "text": "Personal Reflections\n\nJiayi Wu\nCompared to Project 2, where I mainly tried to reproduce existing results, this project gave me more freedom to explore my own research questions. I learned that choosing how to analyze and present data is just as important as writing the code itself.\nOne challenge I encountered was understanding the different date variables in the original dataset. I noticed that the weekday values did not directly match the dates, so I recalculated the weekdays in R instead of relying on the existing column. I also learned the importance of testing functions. When I tested my data cleaning function on a dataset with only one column, I found an error and fixed it using drop = FALSE.\nAnother interesting part of this project was comparing monthly collision totals with average daily collisions. October had the highest total number of collisions, but September had the highest daily average. This showed me that different ways of summarizing data can lead to different conclusions.\nI also improved my code by replacing manually entered monthly calendar days with automatically calculated values. This helped me understand why hard-coded numbers can make an analysis less reproducible. By separating repeated calculations into reusable functions and testing them individually, I learned how to make my code easier to maintain, verify, and share with others.\nIf I had more time or access to additional data, I would like to investigate whether traffic volume or road conditions help explain these patterns. Overall, this project helped me become more comfortable working with R, organizing my code, testing functions, and thinking critically about the results.\n\n\nYanghong Liu\nWhereas my first set of research questions examined changes in Berkeley crime reports during the coronavirus outbreak and whether the hot spots for property crimes remained the same, the final research will retain these two concepts but focus on a more limited set of crime reports.\nAn essential aspect to consider is which observations should be included. The data file contains 152,001 observations, but only 110,998 different case numbers since one case could have more than one statute. To determine the number of observations, a row-wise approach would yield a different conclusion than counting cases. The cleaning process will check this.\nHowever, the time ratio is also influenced by the denominator. The three periods have 48, 24, and 48 months, so I analyze the ratios based on monthly averages. It is also important for me to distinguish between volume and composition. The average monthly number of property records decreased during 2020-2021, but their percentage of the chosen records increased. This may be because other categories decreased.\nThe test for windows has altered my response to my initial query. In the primary comparison test, the monthly average in the later period is approximately 1.4% lower than in the baseline period. In contrast, in the alternate comparison test, the monthly average in the later period is roughly 11.5% higher than in the baseline period. Both the baseline and later periods change.\nRegarding the question about space, I understand using the baseline top-three ZIP codes as a way to track the same places throughout the period under consideration. The three ZIP codes continue to feature prominently even if the overall proportion is different. However, this does not mean that the people living there have the most personal risk.\nThe main problem is isolating the effects of any shift in reported cases from changes in actual crime. The same standard for case-cleaning cannot verify that reporting and classification remain constant over time.\nIf I continued this project, my next steps would focus on documenting the history of reporting and classification before moving on to a more complicated model. This way, I would have a concise record of the decisions regarding categories and denominators, which will influence what the numbers could actually say.\n\n\nXiaoyang Yan\nI learned that small data choices matter: leaving times in UTC would shift every hourly result, and percentages are fairer than counts because nights have fewer calls. The hardest part was merging four projects built with different tools into one website. Next time, I would agree on a shared folder layout in the first week and open pull requests earlier.\n\n\nSheldon\nThe main thing I learned in this project was how to use branches to collaborate. In the last project, my teammate and I didn’t communicate well, so we never really used branches collaboratively. This time I learned the details of working on my own branch and merging into main through pull requests. One practical lesson was that it is much cleaner to keep all of my work inside one folder that represents my part of the project. Otherwise, the repository ends up messy, with several folders of the same name (like notebooks/ or data/) containing files from different team members.\nI also learned how much of data analysis happens before any statistics. The Stop Data had no single “reason for stop” column, and each row was a person rather than a stop, so I had to decide how to build the variables and what to count for each question before I could analyze anything.\nAt first I wasn’t sure how to organize the files for my part. I originally thought it would be better for the whole team to share one notebooks/ folder, one data/ folder, and so on. After seeing that each of my teammates had put their work into their own folder, I realized that this makes pull requests and merging much easier, because people are much less likely to edit the same files. For the analysis itself, it was confusing that the Transparency Hub has three different stop datasets covering different years, and the project prompt didn’t say which one to use.\nIn terms of what I would do differently, I would agree on the repository structure with my team at the very beginning. I ended up moving all my files into a stops/ folder after the merge to match everyone else’s layout, which could have been avoided. I would also commit my changes before switching branches, check file names and paths before running code, and write the tests together with each function instead of afterward.",
+    "crumbs": [
+      "Main Narrative",
+      "Contributions & Reflections"
+    ]
+  },
+  {
+    "objectID": "collision/jiayi-analysis-notebook.html",
+    "href": "collision/jiayi-analysis-notebook.html",
+    "title": "Collision Analysis Notebook",
+    "section": "",
+    "text": "This notebook contains the computational workflow for my analysis of Berkeley traffic collision data from 2011 to 2025.\nThe analysis focuses on two research questions:\n\nRQ1: How does the number of traffic collisions vary by day of the week?\nRQ2: How do traffic collision patterns vary by month and year?",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Analysis notebook"
+    ]
+  },
+  {
+    "objectID": "collision/jiayi-analysis-notebook.html#yearly-collision-counts",
+    "href": "collision/jiayi-analysis-notebook.html#yearly-collision-counts",
+    "title": "Collision Analysis Notebook",
+    "section": "6.1 Yearly Collision Counts",
+    "text": "6.1 Yearly Collision Counts\n\nyearly_counts\n\n   Year Collisions\n1  2011       1216\n2  2012       1203\n3  2013       1169\n4  2014       1223\n5  2015       1292\n6  2016       1396\n7  2017       1423\n8  2018       1273\n9  2019        919\n10 2020        587\n11 2021        787\n12 2022        894\n13 2023        871\n14 2024        877\n15 2025        784\n\n\n\n\n\nAnnual traffic collisions",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Analysis notebook"
+    ]
+  },
+  {
+    "objectID": "collision/jiayi-analysis-notebook.html#monthly-collision-counts",
+    "href": "collision/jiayi-analysis-notebook.html#monthly-collision-counts",
+    "title": "Collision Analysis Notebook",
+    "section": "6.2 Monthly Collision Counts",
+    "text": "6.2 Monthly Collision Counts\n\nmonthly_counts\n\n   Month Collisions Daily_Average\n1    Jan       1227      2.638710\n2    Feb       1218      2.872642\n3    Mar       1304      2.804301\n4    Apr       1302      2.893333\n5    May       1313      2.823656\n6    Jun       1222      2.715556\n7    Jul       1293      2.780645\n8    Aug       1359      2.922581\n9    Sep       1481      3.291111\n10   Oct       1500      3.225806\n11   Nov       1393      3.095556\n12   Dec       1302      2.800000\n\n\n\n\n\nMonthly traffic collisions",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Analysis notebook"
+    ]
+  },
+  {
+    "objectID": "collision/jiayi-analysis-notebook.html#average-daily-collisions",
+    "href": "collision/jiayi-analysis-notebook.html#average-daily-collisions",
+    "title": "Collision Analysis Notebook",
+    "section": "6.3 Average Daily Collisions",
+    "text": "6.3 Average Daily Collisions\nThe daily average adjusts for differences in the number of calendar days across months, including leap years.\n\n\n\nAverage daily collisions",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Analysis notebook"
+    ]
+  },
+  {
+    "objectID": "collision/jiayi-analysis-notebook.html#year-month-heatmap",
+    "href": "collision/jiayi-analysis-notebook.html#year-month-heatmap",
+    "title": "Collision Analysis Notebook",
+    "section": "6.4 Year-Month Heatmap",
+    "text": "6.4 Year-Month Heatmap\n\nhead(year_month_df)\n\n  Year Month Collisions\n1 2011   Jan         91\n2 2012   Jan         81\n3 2013   Jan         92\n4 2014   Jan        116\n5 2015   Jan         92\n6 2016   Jan         97\n\n\n\n\n\nYear-month collision heatmap",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Analysis notebook"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq2_stop_time.html",
+    "href": "stops/notebooks/rq2_stop_time.html",
+    "title": "RQ2: At what times of day and days of the week do most stops happen?",
+    "section": "",
+    "text": "Data: Berkeley PD Stop Data (2024 - Current), Jan 2024 – May 2026, prepared by scripts/process_rq2_data.py. Counts are per stop (one row per LEA_Record_ID), so a stop involving 3 people counts once.\nimport os\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nos.makedirs(\"../figures\", exist_ok=True)\n\ntime_table = pd.read_csv(\"../data/processed/rq2_stops_by_day_hour.csv\", index_col=0)\ntime_table.columns = time_table.columns.astype(int)\ntime_table.index.name = \"day_of_week\"\nstops = pd.read_csv(\"../data/processed/rq2_stops.csv\", parse_dates=[\"stop_datetime\"])\n\nprint(\"Stops:\", len(stops))\nprint(\"Date range:\", stops[\"stop_datetime\"].min().date(), \"to\", stops[\"stop_datetime\"].max().date())\n\nStops: 10650\nDate range: 2024-01-01 to 2026-05-26",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "2. When stops happen"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq2_stop_time.html#stops-by-day-of-week-and-hour",
+    "href": "stops/notebooks/rq2_stop_time.html#stops-by-day-of-week-and-hour",
+    "title": "RQ2: At what times of day and days of the week do most stops happen?",
+    "section": "Stops by day of week and hour",
+    "text": "Stops by day of week and hour\n\nfig, ax = plt.subplots(figsize=(12, 4))\nim = ax.imshow(time_table, aspect=\"auto\", cmap=\"viridis\")\nax.set_yticks(range(7))\nax.set_yticklabels(time_table.index)\nax.set_xticks(range(24))\nax.set_xticklabels(range(24))\nax.set_xlabel(\"Hour of day\")\nax.set_title(\"Number of stops by day of week and hour (BPD, 2024–2026)\")\nfig.colorbar(im, ax=ax, label=\"Stops\")\nplt.tight_layout()\nplt.savefig(\"../figures/rq2_stops_heatmap.png\", dpi=150)\nplt.show()",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "2. When stops happen"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq2_stop_time.html#totals-by-hour-and-by-day",
+    "href": "stops/notebooks/rq2_stop_time.html#totals-by-hour-and-by-day",
+    "title": "RQ2: At what times of day and days of the week do most stops happen?",
+    "section": "Totals by hour and by day",
+    "text": "Totals by hour and by day\n\nby_hour = time_table.sum(axis=0)\nby_day = time_table.sum(axis=1)\n\nfig, axes = plt.subplots(1, 2, figsize=(12, 4))\nby_hour.plot(kind=\"bar\", ax=axes[0], color=\"steelblue\")\naxes[0].set_xlabel(\"Hour of day\")\naxes[0].set_ylabel(\"Stops\")\naxes[0].set_title(\"Stops by hour of day\")\nby_day.plot(kind=\"bar\", ax=axes[1], color=\"steelblue\")\naxes[1].set_xlabel(\"\")\naxes[1].set_ylabel(\"Stops\")\naxes[1].set_title(\"Stops by day of week\")\naxes[1].tick_params(axis=\"x\", rotation=45)\nplt.tight_layout()\nplt.savefig(\"../figures/rq2_stops_by_hour_and_day.png\", dpi=150)\nplt.show()\n\n\n\n\n\n\n\n\n\nprint(\"Busiest hour:\", by_hour.idxmax(), \"with\", by_hour.max(), \"stops\")\nprint(\"Quietest hour:\", by_hour.idxmin(), \"with\", by_hour.min(), \"stops\")\n\nday_summary = pd.DataFrame({\"stops\": by_day,\n                            \"share_pct\": (by_day / by_day.sum() * 100).round(1)})\nday_summary\n\nBusiest hour: 13 with 694 stops\nQuietest hour: 5 with 68 stops\n\n\n\n\n\n\n\n\n\nstops\nshare_pct\n\n\nday_of_week\n\n\n\n\n\n\nMonday\n1509\n14.2\n\n\nTuesday\n1811\n17.0\n\n\nWednesday\n1915\n18.0\n\n\nThursday\n1680\n15.8\n\n\nFriday\n1394\n13.1\n\n\nSaturday\n1267\n11.9\n\n\nSunday\n1074\n10.1",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "2. When stops happen"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq2_stop_time.html#weekdays-vs.-weekends",
+    "href": "stops/notebooks/rq2_stop_time.html#weekdays-vs.-weekends",
+    "title": "RQ2: At what times of day and days of the week do most stops happen?",
+    "section": "Weekdays vs. weekends",
+    "text": "Weekdays vs. weekends\nThe heatmap suggests different daily rhythms on weekdays and weekends. Each line is the average of the day rows in that group.|\n\nweekday = time_table.loc[[\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\"]].mean(axis=0)\nweekend = time_table.loc[[\"Saturday\", \"Sunday\"]].mean(axis=0)\n\nfig, ax = plt.subplots(figsize=(10, 4))\nax.plot(weekday.index, weekday.values, marker=\"o\", label=\"Weekday (Mon–Fri)\")\nax.plot(weekend.index, weekend.values, marker=\"o\", label=\"Weekend (Sat–Sun)\")\nax.set_xticks(range(24))\nax.set_xlabel(\"Hour of day\")\nax.set_ylabel(\"Stops (average over days in group)\")\nax.set_title(\"Hourly stop pattern: weekdays vs. weekends (BPD, 2024–2026)\")\nax.legend()\nplt.tight_layout()\nplt.savefig(\"../figures/rq2_weekday_vs_weekend.png\", dpi=150)\nplt.show()",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "2. When stops happen"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq2_stop_time.html#save-results-for-the-main-report",
+    "href": "stops/notebooks/rq2_stop_time.html#save-results-for-the-main-report",
+    "title": "RQ2: At what times of day and days of the week do most stops happen?",
+    "section": "Save results for the main report",
+    "text": "Save results for the main report\n\nhour_summary = pd.DataFrame({\"all_stops\": by_hour,\n                             \"weekday_avg\": weekday.round(1),\n                             \"weekend_avg\": weekend.round(1)})\nhour_summary.index.name = \"hour\"\nhour_summary.to_csv(\"../data/processed/rq2_stops_by_hour.csv\")\nday_summary.to_csv(\"../data/processed/rq2_stops_by_day.csv\")\nhour_summary.T\n\n\n\n\n\n\n\nhour\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n...\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n\n\n\n\nall_stops\n371.0\n263.0\n216.0\n159.0\n118.0\n68.0\n78.0\n317.0\n551.0\n560.0\n...\n628.0\n551.0\n565.0\n646.0\n549.0\n544.0\n457.0\n570.0\n599.0\n564.0\n\n\nweekday_avg\n46.4\n32.0\n26.0\n21.0\n17.0\n11.2\n13.2\n53.0\n96.4\n97.8\n...\n98.8\n80.4\n95.4\n111.0\n91.4\n73.6\n59.2\n81.8\n86.4\n81.6\n\n\nweekend_avg\n69.5\n51.5\n43.0\n27.0\n16.5\n6.0\n6.0\n26.0\n34.5\n35.5\n...\n67.0\n74.5\n44.0\n45.5\n46.0\n88.0\n80.5\n80.5\n83.5\n78.0\n\n\n\n\n3 rows × 24 columns",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "2. When stops happen"
+    ]
+  },
+  {
+    "objectID": "crime/final_report_crime_analysis.html",
+    "href": "crime/final_report_crime_analysis.html",
+    "title": "Selected Crime Records in Berkeley",
+    "section": "",
+    "text": "Selected recorded cases averaged 782.4, 698.8, and 771.2 per month in 2016-2019, 2020-2021 and 2022-2025, respectively. The later-period monthly mean changed by -1.4% relative to the baseline, but this comparison changes with the time window.\nComposition and volume tell different stories. In 2020-2021, property-related records declined in monthly number while their share of selected records increased.\nThe ZIP labels 94704, 94710, 94703, selected as the baseline top three, remained the top-three set in both later periods. Their combined share fell from 65.0% to 61.7%, indicating persistence in membership alongside a modest redistribution of records.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "Crime report"
+    ]
+  },
+  {
+    "objectID": "crime/final_report_crime_analysis.html#changes-from-the-proposal",
+    "href": "crime/final_report_crime_analysis.html#changes-from-the-proposal",
+    "title": "Selected Crime Records in Berkeley",
+    "section": "Changes from the proposal",
+    "text": "Changes from the proposal\nThe proposal asked broadly about changes in reported crime types. The final temporal analysis uses 27 of the 41 published incident labels, retaining 91,345 of the 102,364 cases recorded in 2016-2025. This makes the study population explicit. Labels such as Disturbance, 2nd Response and Death Investigation do not, by themselves, identify a particular criminal offense; administrative records, missing-person reports and vehicle recovery also describe different kinds of events. Traffic and municipal-code categories, including driving under the influence, are outside the selected scope. Excluding a label does not establish that its cases involved no crime. The versioned category mapping records these analytical choices, and the reported totals therefore describe selected case records rather than a comprehensive crime count.\nThe proposed property-crime hotspot question is narrowed further to eight incident labels covering vehicle break-ins, vehicle theft, building burglary and other theft. This yields 58,909 cases and keeps the spatial question focused on the theft and burglary examples in the proposal. Other property-related labels, including fraud, identity theft, vandalism and arson, remain in the temporal analysis but are outside this hotspot comparison. Consequently, the spatial subset has its own denominator.\nThe proposal’s open-ended “2022-present” period becomes 2022-2025. The snapshot begins in 2016, and 2025 is the last completed calendar year at download; 2026 records are retained in the audit only. Monthly means account for the unequal lengths of the three periods. Choosing full calendar years avoids a partial-year comparison, but does not certify complete reporting or identify a pandemic effect.\nFinally, the proposal left the location unit open as “ZIP code / block.” The implemented analysis uses reported ZIP labels. The block field mixes address strings and intersections and has some missing values; using these entries as comparable spatial units would require additional standardization and geographic validation. ZIP analysis retains cases with usable ZIPs even when block information is absent. Its conclusions concern concentration across reported labels, with no claim about exact municipal boundaries, block-level hotspot stability or population-adjusted victimization risk.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "Crime report"
+    ]
+  },
+  {
+    "objectID": "crime/final_report_crime_analysis.html#case-volume-and-continuous-patterns",
+    "href": "crime/final_report_crime_analysis.html#case-volume-and-continuous-patterns",
+    "title": "Selected Crime Records in Berkeley",
+    "section": "Case volume and continuous patterns",
+    "text": "Case volume and continuous patterns\nPeriod totals span 48, 24 and 48 months, so comparisons use monthly means, not the unadjusted totals. The twelve-month trailing average in the figure summarizes longer variation without replacing the underlying monthly counts.\n\n\n\n\n\n\nFigure 1: Selected recorded cases over time. Dashed boundaries bracket the analytical 2020-2021 window, not an estimated intervention.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPeriod\nCases\nCalendar months\nCases per month\nChange from baseline (%)\n\n\n\n\n2016-2019\n37,557\n48\n782.4\n0.0\n\n\n2020-2021\n16,770\n24\n698.8\n-10.7\n\n\n2022-2025\n37,018\n48\n771.2\n-1.4\n\n\n\n\n\nThe 2020-2021 monthly mean changed by -10.7% relative to 2016-2019. The 2022-2025 mean is closer to the baseline, at -1.4%. These broad averages are compatible with changes within each period, and they should not be summarized as a uniform decade-long movement or as an estimate of what COVID-19 caused.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "Crime report"
+    ]
+  },
+  {
+    "objectID": "crime/final_report_crime_analysis.html#category-composition-can-move-differently-from-counts",
+    "href": "crime/final_report_crime_analysis.html#category-composition-can-move-differently-from-counts",
+    "title": "Selected Crime Records in Berkeley",
+    "section": "Category composition can move differently from counts",
+    "text": "Category composition can move differently from counts\nProperty-related records averaged 597.8 cases per month in the baseline and 560.8 in 2020-2021, a change of -6.2%. Yet their share increased from 76.4% to 80.3%, or 3.9 percentage points. This occurred because the other selected families declined more strongly in relative terms. A growing share therefore does not necessarily mean a growing number of records.\n\n\n\n\n\n\nFigure 2: Monthly mean levels by analytical family.\n\n\n\n\n\n\n\n\n\nFigure 3: The composition of the same selected-case population.\n\n\n\nIn 2022-2025, property-related and violence-related monthly means were 1.9% and 7.7% higher than baseline, while other selected offenses changed by -50.3%. The near-baseline total thus combines distinct category patterns. The small ‘other’ family includes substance and weapon-related labels whose observed frequency may be especially sensitive to enforcement and recording practices; the analysis does not measure those mechanisms.\nThe largest incident-label changes by absolute monthly difference are shown below. They expose heterogeneity within the broad families. In particular, Burglary Auto and Theft from Auto move in different directions. Without validated historical coding documentation, those movements cannot be assumed to represent separate behavioral changes. The spatial analysis groups these two labels as vehicle break-ins to reduce dependence on their distinction.\n\n\n\n\n\n\n\n\n\n\n\nIncident label\n2016-2019 / month\n2022-2025 / month\nDifference / month\n\n\n\n\nBurglary Auto\n161.3\n95.4\n-65.9\n\n\nVehicle Stolen\n48.0\n79.7\n31.6\n\n\nTheft from Auto\n21.1\n46.8\n25.7\n\n\nTheft Felony (over $950)\n42.7\n62.2\n19.5\n\n\nNarcotics Violation\n37.7\n19.0\n-18.6\n\n\nBurglary Commercial\n21.4\n35.0\n13.6\n\n\nAlcohol Related Offense\n19.5\n6.0\n-13.5\n\n\nVandalism\n60.3\n48.7\n-11.6",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "Crime report"
+    ]
+  },
+  {
+    "objectID": "crime/final_report_crime_analysis.html#the-later-period-comparison-is-sensitive-to-the-window",
+    "href": "crime/final_report_crime_analysis.html#the-later-period-comparison-is-sensitive-to-the-window",
+    "title": "Selected Crime Records in Berkeley",
+    "section": "The later-period comparison is sensitive to the window",
+    "text": "The later-period comparison is sensitive to the window\nAn equal-window comparison uses 2018-2019, 2020-2021 and 2022-2023, with 24 months in each period and the same category and counting rules. The middle-period comparison remains negative at -6.8%. However, the later period is now +11.5% relative to its baseline, rather than -1.4% under the main scheme.\n\n\n\n\n\n\nFigure 4: Sensitivity to which baseline and later years are included.\n\n\n\nThis is a substantive qualification: the claim that later records were below the baseline is not stable to a reasonable change in temporal aggregation. Equal durations do not themselves make a window more valid; the check changes both the baseline years and the later years. It shows why the continuous series and exact period definitions must accompany any headline comparison.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "Crime report"
+    ]
+  },
+  {
+    "objectID": "crime/final_report_crime_analysis.html#where-selected-theft-and-burglary-records-concentrate",
+    "href": "crime/final_report_crime_analysis.html#where-selected-theft-and-burglary-records-concentrate",
+    "title": "Selected Crime Records in Berkeley",
+    "section": "Where selected theft and burglary records concentrate",
+    "text": "Where selected theft and burglary records concentrate\nThe spatial analysis groups eight labels into vehicle break-ins, vehicle theft, building burglary and other theft. It retains the 15 reported ZIP labels observed in the main-window case dataset; 13 contain at least one case in the spatial subset. These categories cover 58,909 cases with usable ZIPs. A ZIP share is the fraction of those selected records, not an area density or a person’s probability of victimization.\n\n\n\n\n\n\nFigure 5: Distribution of selected spatial records across reported ZIP labels.\n\n\n\nThe three baseline leaders were 94704, 94710, 94703. Their membership is preserved in the later-period top three, although 94703 and 94710 exchange second and third place in 2020-2021. Membership persistence does not mean their individual or combined shares were constant.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "Crime report"
+    ]
+  },
+  {
+    "objectID": "crime/final_report_crime_analysis.html#category-specific-locations-differ",
+    "href": "crime/final_report_crime_analysis.html#category-specific-locations-differ",
+    "title": "Selected Crime Records in Berkeley",
+    "section": "Category-specific locations differ",
+    "text": "Category-specific locations differ\nIn 2022-2025, 94704 ranks first for building burglary, other theft and vehicle break-ins, whereas 94703 ranks first for vehicle theft. A single combined hotspot label would conceal this difference. The heatmap uses within-type shares, so a darker cell identifies a larger fraction of that type’s records, rather than simply a more common offense type.\n\n\n\n\n\n\nFigure 6: Within-type ZIP shares in the latest complete main period.\n\n\n\n\n\n\n\n\nSelected type\nLeading ZIP label\nCases\nWithin-type share (%)\n\n\n\n\nBuilding burglary\n94704\n1060\n28.4\n\n\nOther theft\n94704\n2742\n27.5\n\n\nVehicle break-ins\n94704\n1534\n22.5\n\n\nVehicle theft\n94703\n796\n20.8",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "Crime report"
+    ]
+  },
+  {
+    "objectID": "crime/final_report_crime_analysis.html#following-a-frozen-baseline-hotspot-list",
+    "href": "crime/final_report_crime_analysis.html#following-a-frozen-baseline-hotspot-list",
+    "title": "Selected Crime Records in Berkeley",
+    "section": "Following a frozen baseline hotspot list",
+    "text": "Following a frozen baseline hotspot list\nThe three hotspot labels were selected using only 2016-2019 counts, with ascending ZIP label as the tie-breaker. Their later outcomes were then evaluated without reselecting the list. Their combined share is 65.0%, 61.2% and 61.7% across the three periods, a baseline-to-later change of -3.3 percentage points.\n\n\n\n\n\n\nFigure 7: The fixed baseline top-three labels remain prominent, with changing shares.\n\n\n\nThe annual-share heatmap in the spatial notebook provides finer time resolution. The main conclusion is persistent prominence with redistribution, not an unchanged spatial pattern. Similar population sizes, land uses, parking, travel, or reporting could contribute to persistence, but those explanations are not measured here.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "Crime report"
+    ]
+  },
+  {
+    "objectID": "crime/final_report_crime_analysis.html#sensitivity-to-low-volume-zip-labels",
+    "href": "crime/final_report_crime_analysis.html#sensitivity-to-low-volume-zip-labels",
+    "title": "Selected Crime Records in Berkeley",
+    "section": "Sensitivity to low-volume ZIP labels",
+    "text": "Sensitivity to low-volume ZIP labels\nA denominator check retains only the eight ZIP labels with the most baseline cases and keeps the same fixed top-three list. This removes at most 1.09% of a period’s selected spatial cases. The largest difference in the top-three combined share is 0.67 percentage points. Thus, low-volume labels have little effect on the main concentration finding. This check does not validate ZIP accuracy or resolve municipal boundaries.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "Crime report"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/02_time_patterns.html",
+    "href": "crime/analysis/02_time_patterns.html",
+    "title": "Crime 2: Time patterns and category composition",
+    "section": "",
+    "text": "How do the volume and composition of selected recorded crime categories differ across 2016-2019, 2020-2021 and 2022-2025? The estimands are cases per observed calendar month and category shares among the selected cases. Counts are not population rates, and the period labels do not identify a COVID-19 causal effect.\nThis notebook reads the cleaned case-level intermediate dataset and executes the same script that can be run independently from crime/.\n\nsource(\"RQ1_time/crime_rq1.R\")",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "2. Time patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/02_time_patterns.html#research-question-and-estimands",
+    "href": "crime/analysis/02_time_patterns.html#research-question-and-estimands",
+    "title": "Crime 2: Time patterns and category composition",
+    "section": "",
+    "text": "How do the volume and composition of selected recorded crime categories differ across 2016-2019, 2020-2021 and 2022-2025? The estimands are cases per observed calendar month and category shares among the selected cases. Counts are not population rates, and the period labels do not identify a COVID-19 causal effect.\nThis notebook reads the cleaned case-level intermediate dataset and executes the same script that can be run independently from crime/.\n\nsource(\"RQ1_time/crime_rq1.R\")",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "2. Time patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/02_time_patterns.html#continuous-monthly-pattern",
+    "href": "crime/analysis/02_time_patterns.html#continuous-monthly-pattern",
+    "title": "Crime 2: Time patterns and category composition",
+    "section": "Continuous monthly pattern",
+    "text": "Continuous monthly pattern\nThe continuous series prevents period averages from hiding short-lived peaks or reversals. A trailing twelve-month average is descriptive smoothing; the first eleven values are intentionally unavailable.\n\n\n\nMonthly selected case counts.\n\n\n\nshow_table(\"tables/period_total.csv\", 3)\n\n\n\n\nperiod\ncategory\nn\nmonths\nmonthly_mean\nshare\n\n\n\n\n2016-2019\nAll selected crime\n37557\n48\n782.438\n1\n\n\n2020-2021\nAll selected crime\n16770\n24\n698.750\n1\n\n\n2022-2025\nAll selected crime\n37018\n48\n771.208\n1",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "2. Time patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/02_time_patterns.html#levels-and-composition",
+    "href": "crime/analysis/02_time_patterns.html#levels-and-composition",
+    "title": "Crime 2: Time patterns and category composition",
+    "section": "Levels and composition",
+    "text": "Levels and composition\nPeriod totals have different exposure lengths (48, 24 and 48 calendar months), so the main level comparison uses monthly means. Shares use the same selected-case denominator within each period. Both quantities are shown because a category’s share can grow while its count falls.\n\n\n\nMonthly trends by analytical crime family.\n\n\n\n\n\nMean monthly counts by family and period.\n\n\n\n\n\nComposition of selected cases across periods.\n\n\n\nshow_table(\"tables/period_effects.csv\", 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nperiod\ncategory\nn\nmonths\nmonthly_mean\nshare\nbaseline_monthly_mean\nbaseline_share\nchange_from_baseline_pct\nshare_change_from_baseline_pp\n\n\n\n\n2016-2019\nAll selected crime\n37557\n48\n782.438\n1.000\n782.438\n1.000\n0.000\n0.000\n\n\n2020-2021\nAll selected crime\n16770\n24\n698.750\n1.000\n782.438\n1.000\n-10.696\n0.000\n\n\n2022-2025\nAll selected crime\n37018\n48\n771.208\n1.000\n782.438\n1.000\n-1.435\n0.000\n\n\n2016-2019\nOther selected offenses\n3041\n48\n63.354\n0.081\n63.354\n0.081\n0.000\n0.000\n\n\n2016-2019\nProperty-related\n28694\n48\n597.792\n0.764\n597.792\n0.764\n0.000\n0.000\n\n\n2016-2019\nViolence-related\n5822\n48\n121.292\n0.155\n121.292\n0.155\n0.000\n0.000\n\n\n2020-2021\nOther selected offenses\n797\n24\n33.208\n0.048\n63.354\n0.081\n-47.583\n-3.344\n\n\n2020-2021\nProperty-related\n13460\n24\n560.833\n0.803\n597.792\n0.764\n-6.182\n3.861\n\n\n2020-2021\nViolence-related\n2513\n24\n104.708\n0.150\n121.292\n0.155\n-13.672\n-0.517\n\n\n2022-2025\nOther selected offenses\n1512\n48\n31.500\n0.041\n63.354\n0.081\n-50.280\n-4.013\n\n\n2022-2025\nProperty-related\n29234\n48\n609.042\n0.790\n597.792\n0.764\n1.882\n2.571\n\n\n2022-2025\nViolence-related\n6272\n48\n130.667\n0.169\n121.292\n0.155\n7.729\n1.441\n\n\n\n\n\nThe full incident-label breakdown is saved in tables/period_incident_type.csv so broad-family averages can be checked against specific types rather than taken as homogeneous changes.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "2. Time patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/02_time_patterns.html#sensitivity-to-period-choice",
+    "href": "crime/analysis/02_time_patterns.html#sensitivity-to-period-choice",
+    "title": "Crime 2: Time patterns and category composition",
+    "section": "Sensitivity to period choice",
+    "text": "Sensitivity to period choice\nThe equal-window comparison uses 2018-2019, 2020-2021 and 2022-2023. Both schemes use the same case unit and category mapping. This deliberately changes which years are included: disagreement reveals dependence on temporal aggregation and is not a reason to select a preferred answer.\n\n\n\nComparison of main and equal-length period results.\n\n\n\nshow_table(\"tables/temporal_sensitivity.csv\", 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nperiod\ncategory\nn\nmonths\nmonthly_mean\nshare\nscheme\nperiod_position\nbaseline_monthly_mean\nchange_from_baseline_pct\n\n\n\n\n2018-2019\nAll selected crime\n17988\n24\n749.500\n1.000\nequal\n1\n749.500\n0.000\n\n\n2020-2021\nAll selected crime\n16770\n24\n698.750\n1.000\nequal\n2\n749.500\n-6.771\n\n\n2022-2023\nAll selected crime\n20058\n24\n835.750\n1.000\nequal\n3\n749.500\n11.508\n\n\n2018-2019\nOther selected offenses\n1086\n24\n45.250\n0.060\nequal\n1\n45.250\n0.000\n\n\n2020-2021\nOther selected offenses\n797\n24\n33.208\n0.048\nequal\n2\n45.250\n-26.611\n\n\n2022-2023\nOther selected offenses\n722\n24\n30.083\n0.036\nequal\n3\n45.250\n-33.517\n\n\n2018-2019\nProperty-related\n14120\n24\n588.333\n0.785\nequal\n1\n588.333\n0.000\n\n\n2020-2021\nProperty-related\n13460\n24\n560.833\n0.803\nequal\n2\n588.333\n-4.674\n\n\n2022-2023\nProperty-related\n16070\n24\n669.583\n0.801\nequal\n3\n588.333\n13.810\n\n\n2018-2019\nViolence-related\n2782\n24\n115.917\n0.155\nequal\n1\n115.917\n0.000\n\n\n2020-2021\nViolence-related\n2513\n24\n104.708\n0.150\nequal\n2\n115.917\n-9.669\n\n\n2022-2023\nViolence-related\n3266\n24\n136.083\n0.163\nequal\n3\n115.917\n17.398\n\n\n2016-2019\nAll selected crime\n37557\n48\n782.438\n1.000\nmain\n1\n782.438\n0.000\n\n\n2020-2021\nAll selected crime\n16770\n24\n698.750\n1.000\nmain\n2\n782.438\n-10.696\n\n\n2022-2025\nAll selected crime\n37018\n48\n771.208\n1.000\nmain\n3\n782.438\n-1.435\n\n\n2016-2019\nOther selected offenses\n3041\n48\n63.354\n0.081\nmain\n1\n63.354\n0.000\n\n\n2020-2021\nOther selected offenses\n797\n24\n33.208\n0.048\nmain\n2\n63.354\n-47.583\n\n\n2022-2025\nOther selected offenses\n1512\n48\n31.500\n0.041\nmain\n3\n63.354\n-50.280\n\n\n2016-2019\nProperty-related\n28694\n48\n597.792\n0.764\nmain\n1\n597.792\n0.000\n\n\n2020-2021\nProperty-related\n13460\n24\n560.833\n0.803\nmain\n2\n597.792\n-6.182\n\n\n2022-2025\nProperty-related\n29234\n48\n609.042\n0.790\nmain\n3\n597.792\n1.882\n\n\n2016-2019\nViolence-related\n5822\n48\n121.292\n0.155\nmain\n1\n121.292\n0.000\n\n\n2020-2021\nViolence-related\n2513\n24\n104.708\n0.150\nmain\n2\n121.292\n-13.672\n\n\n2022-2025\nViolence-related\n6272\n48\n130.667\n0.169\nmain\n3\n121.292\n7.729",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "2. Time patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/02_time_patterns.html#interpretation-boundaries",
+    "href": "crime/analysis/02_time_patterns.html#interpretation-boundaries",
+    "title": "Crime 2: Time patterns and category composition",
+    "section": "Interpretation boundaries",
+    "text": "Interpretation boundaries\nChanges in reporting, classification, exposure and enforcement can affect these counts. Every calendar month having records does not demonstrate completeness. The analysis does not estimate causal effects or use record count as a measure of individual victimization risk. The main narrative discusses the observed effect sizes and where sensitivity checks change the interpretation.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "2. Time patterns"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_04_robustness.html",
+    "href": "calls/analysis/calls_04_robustness.html",
+    "title": "RQ2 robustness checks: public calls and the definition of night",
+    "section": "",
+    "text": "This notebook checks whether the answer to RQ2 in calls_03_day_night.qmd holds up. It uses the same clean table, the same 10 most common call types and the same definition of day (6:00 am to 5:59 pm) and night (6:00 pm to 5:59 am). The ten types are listed in section 1 of calls_03_day_night.qmd and again in the table of section 2 below.\nShow code\nlibrary(tidyverse)\nlibrary(here)\nlibrary(knitr)\n\nsource(here(\"R\", \"calls.R\"))\n\ndir.create(here(\"results\"), showWarnings = FALSE)\n\ncalls &lt;- load_clean_calls(here(\"data\", \"processed\", \"calls_clean.csv.gz\")) |&gt;\n  mutate(period = label_period(hour, day_start = 6, day_end = 18))\n\ntop_n_types &lt;- 10\ntop_types &lt;- calls |&gt;\n  count(call_label, name = \"calls\") |&gt;\n  slice_max(calls, n = top_n_types) |&gt;\n  pull(call_label)\n\nshares &lt;- type_shares(calls, top_types)",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "4. Robustness checks"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_04_robustness.html#calls-from-the-public-only",
+    "href": "calls/analysis/calls_04_robustness.html#calls-from-the-public-only",
+    "title": "RQ2 robustness checks: public calls and the definition of night",
+    "section": "1. Calls from the public only",
+    "text": "1. Calls from the public only\nSecurity Check and Traffic Stop are officer-initiated, so their day and night shares reflect police activity. Here I repeat the comparison using only calls that came from the public, with the top 10 public call types.\n\n\nShow code\npublic_calls &lt;- filter(calls, source_group == \"Public\")\npublic_top &lt;- public_calls |&gt;\n  count(call_label, name = \"calls\") |&gt;\n  slice_max(calls, n = top_n_types) |&gt;\n  pull(call_label)\n\npublic_shares &lt;- type_shares(public_calls, public_top)\npublic_comparison &lt;- public_shares |&gt;\n  left_join(\n    select(share_diff_ci(public_calls, public_top, n_boot = 2000, seed = 159), call_label, low, high),\n    by = \"call_label\"\n  ) |&gt;\n  mutate(ratio = night_pct / day_pct)\n\nwrite_csv(public_comparison, here(\"results\", \"calls_types_day_night_public.csv\"))\n\ncat(format(nrow(public_calls), big.mark = \",\"), \"public calls,\",\n    round(100 * mean(public_calls$period == \"Night\"), 1), \"% at night\\n\")\n\n\n268,687 public calls, 39.8 % at night\n\n\nShow code\ncat(\"Cramér's V =\", round(cramers_v(public_shares[, c(\"day_n\", \"night_n\")]), 2), \"\\n\")\n\n\nCramér's V = 0.26 \n\n\nShow code\nkable(public_comparison, digits = 2, format.args = list(big.mark = \",\"))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncall_label\nday_n\nnight_n\nday_pct\nnight_pct\ndiff_pp\nlow\nhigh\nratio\n\n\n\n\nDisturbance\n18,567\n12,370\n11.48\n11.56\n0.08\n-0.19\n0.33\n1.01\n\n\nAudible Alarm\n10,260\n11,645\n6.35\n10.88\n4.54\n4.28\n4.80\n1.71\n\n\nWelfare Check\n10,794\n5,920\n6.68\n5.53\n-1.14\n-1.33\n-0.95\n0.83\n\n\nWireless 911\n9,764\n6,559\n6.04\n6.13\n0.09\n-0.10\n0.28\n1.01\n\n\nNoise Disturbance\n1,862\n11,707\n1.15\n10.94\n9.79\n9.47\n10.11\n9.50\n\n\nTheft\n9,643\n3,498\n5.96\n3.27\n-2.70\n-2.85\n-2.54\n0.55\n\n\nAdvice\n7,623\n3,075\n4.71\n2.87\n-1.84\n-1.99\n-1.70\n0.61\n\n\nSusp. Circ.\n4,307\n5,758\n2.66\n5.38\n2.72\n2.55\n2.87\n2.02\n\n\nTrespassing\n5,558\n2,871\n3.44\n2.68\n-0.75\n-0.89\n-0.62\n0.78\n\n\nAid to Citizen\n4,607\n3,475\n2.85\n3.25\n0.40\n0.26\n0.53\n1.14\n\n\nAll other types\n78,696\n40,128\n48.67\n37.50\n-11.17\n-11.59\n-10.74\n0.77\n\n\n\n\n\nThe picture for public calls is the same where the types overlap:\n\nNoise Disturbance and Audible Alarm take a much larger share at night (about +9.8 and +4.5 points). Susp. Circ. (suspicious circumstances) also rises (+2.7).\nTheft, Advice, Welfare Check and Trespassing take a larger share in the day.\nDisturbance and Wireless 911 are the same in both periods. Their intervals include zero.\n\nSo for Noise Disturbance, Audible Alarm, Theft and Advice the result does not come from officer-initiated calls. Welfare Check is more clearly a daytime type here (-1.1 points) than in the table for all calls in calls_03_day_night.qmd. This check says nothing about Security Check, Traffic Stop and Parking Violation, because those are mostly officer-initiated and are not in the public top 10.\nCramér’s V is about 0.26 here. It should not be compared directly with the 0.24 for all calls (see calls_03_day_night.qmd), because the ten types are not the same.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "4. Robustness checks"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_04_robustness.html#does-the-definition-of-night-matter",
+    "href": "calls/analysis/calls_04_robustness.html#does-the-definition-of-night-matter",
+    "title": "RQ2 robustness checks: public calls and the definition of night",
+    "section": "2. Does the definition of “night” matter?",
+    "text": "2. Does the definition of “night” matter?\nThe 6 am / 6 pm split is simple but arbitrary. I try two other definitions:\n\n7 am to 7 pm as day.\nSunrise to sunset in Berkeley on each date (computed with the suncalc package). In June the day is then almost 15 hours long, in December about 9.5 hours.\n\n\n\nShow code\ndefinitions &lt;- list(\n  \"6 am - 6 pm (main)\" = calls$period,\n  \"7 am - 7 pm\" = label_period(calls$hour, 7, 19),\n  \"sunrise - sunset\" = label_sun_period(calls$created_utc)\n)\n\nrobust &lt;- map(definitions, \\(labels) type_shares(mutate(calls, period = labels), top_types)$diff_pp) |&gt;\n  as_tibble() |&gt;\n  mutate(call_label = shares$call_label, .before = 1)\n\nwrite_csv(robust, here(\"results\", \"calls_types_robustness.csv\"))\n\ntibble(\n  definition = names(definitions),\n  percent_of_calls_at_night = map_dbl(definitions, \\(labels) 100 * mean(labels == \"Night\"))\n) |&gt;\n  kable(digits = 1)\n\n\n\n\n\ndefinition\npercent_of_calls_at_night\n\n\n\n\n6 am - 6 pm (main)\n38.4\n\n\n7 am - 7 pm\n35.3\n\n\nsunrise - sunset\n35.0\n\n\n\n\n\nShow code\nagreement &lt;- 100 * mean(definitions[[\"sunrise - sunset\"]] == calls$period)\ncat(\"Sunrise/sunset and 6 am/6 pm agree for\", round(agreement, 1), \"% of calls\\n\")\n\n\nSunrise/sunset and 6 am/6 pm agree for 91.6 % of calls\n\n\nShow code\nsame_direction &lt;- apply(sign(as.matrix(robust[, -1])), 1, \\(signs) n_distinct(signs) == 1)\ncat(\"Types whose difference has the same sign under all three definitions:\",\n    sum(same_direction), \"of\", nrow(robust), \"\\n\")\n\n\nTypes whose difference has the same sign under all three definitions: 11 of 11 \n\n\nShow code\nkable(robust, digits = 2)\n\n\n\n\n\ncall_label\n6 am - 6 pm (main)\n7 am - 7 pm\nsunrise - sunset\n\n\n\n\nSecurity Check\n-2.84\n-2.62\n-2.71\n\n\nDisturbance\n0.49\n0.19\n0.21\n\n\nTraffic Stop\n2.75\n2.59\n2.79\n\n\nAudible Alarm\n3.85\n5.05\n4.64\n\n\nWelfare Check\n-0.68\n-0.85\n-0.84\n\n\nWireless 911\n0.35\n0.17\n0.25\n\n\nTheft\n-1.90\n-2.45\n-2.30\n\n\nNoise Disturbance\n7.71\n8.25\n8.19\n\n\nParking Violation\n-2.75\n-2.86\n-2.78\n\n\nAdvice\n-1.54\n-1.69\n-1.67\n\n\nAll other types\n-5.44\n-5.77\n-5.78\n\n\n\n\n\nThe table shows night share minus day share (percentage points) under each definition. All ten types keep the same direction, and Noise Disturbance is the largest change under all three. (The “all other types” row is fixed by the other rows, because the differences add up to zero.) The sizes do move: Audible Alarm rises from +3.8 to between +4.6 and +5.1, Theft goes from -1.9 to about -2.4, and the small Disturbance difference shrinks from +0.5 to about +0.2. I only computed intervals for the main definition. The direction of the answer does not depend on where exactly I draw the line.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "4. Robustness checks"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_04_robustness.html#evening-and-late-night",
+    "href": "calls/analysis/calls_04_robustness.html#evening-and-late-night",
+    "title": "RQ2 robustness checks: public calls and the definition of night",
+    "section": "3. Evening and late night",
+    "text": "3. Evening and late night\n“Night” joins two different parts of the day: the evening (6 pm to midnight), when most people are awake, and the late night (midnight to 6 am). The table shows the share of each type in the three parts.\n\n\nShow code\ncalls_by_part &lt;- calls |&gt;\n  mutate(part = case_when(\n    hour &gt;= 6 & hour &lt; 18 ~ \"day\",\n    hour &gt;= 18 ~ \"evening\",\n    .default = \"late_night\"\n  ))\n\ncalls_by_part |&gt;\n  count(part, name = \"calls\") |&gt;\n  mutate(percent_of_all_calls = 100 * calls / sum(calls)) |&gt;\n  kable(digits = 1, format.args = list(big.mark = \",\"))\n\n\n\n\n\npart\ncalls\npercent_of_all_calls\n\n\n\n\nday\n220,252\n61.6\n\n\nevening\n94,461\n26.4\n\n\nlate_night\n42,770\n12.0\n\n\n\n\n\nShow code\nthree_parts &lt;- calls_by_part |&gt;\n  count(part, call_label = lump_types(call_label, top_types)) |&gt;\n  mutate(percent = 100 * n / sum(n), .by = part) |&gt;\n  select(-n) |&gt;\n  pivot_wider(names_from = part, values_from = percent, names_glue = \"{part}_pct\")\n\nwrite_csv(three_parts, here(\"results\", \"calls_types_three_parts.csv\"))\nkable(three_parts, digits = 1)\n\n\n\n\n\ncall_label\nday_pct\nevening_pct\nlate_night_pct\n\n\n\n\nSecurity Check\n11.2\n8.4\n8.2\n\n\nDisturbance\n8.6\n9.2\n8.8\n\n\nTraffic Stop\n5.4\n8.4\n7.7\n\n\nAudible Alarm\n4.7\n6.4\n13.2\n\n\nWelfare Check\n5.1\n4.6\n3.8\n\n\nWireless 911\n4.4\n4.9\n4.6\n\n\nTheft\n4.6\n3.5\n0.9\n\n\nNoise Disturbance\n0.8\n7.5\n10.9\n\n\nParking Violation\n4.3\n2.1\n0.5\n\n\nAdvice\n3.8\n2.6\n1.5\n\n\nAll other types\n47.0\n42.3\n39.9\n\n\n\n\n\nThe two halves of the night are not alike:\n\nAudible Alarm is mainly a late-night type: 4.7% of day calls, 6.4% of evening calls and 13.2% of late-night calls.\nNoise Disturbance is high in both halves (7.5% in the evening, 10.9% late at night) and under 1% in the day.\nTheft, Parking Violation and Advice fall step by step. Theft goes from 4.6% in the day to 3.5% in the evening and 0.9% late at night.\nDisturbance, Wireless 911, Security Check and Traffic Stop have about the same share in the evening and late at night.\n\nSo a single “night” number hides part of the story, most of all for Audible Alarm and Theft.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "4. Robustness checks"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_04_robustness.html#summary",
+    "href": "calls/analysis/calls_04_robustness.html#summary",
+    "title": "RQ2 robustness checks: public calls and the definition of night",
+    "section": "Summary",
+    "text": "Summary\n\nFor public calls alone, Noise Disturbance and Audible Alarm still lean towards the night, and Theft and Advice towards the day.\nUnder all three definitions of night, every one of the ten types keeps the direction of its difference.\nSplitting the night shows that Audible Alarm is mostly a late-night type and that Theft falls step by step from day to evening to late night.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "4. Robustness checks"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_02_hourly.html",
+    "href": "calls/analysis/calls_02_hourly.html",
+    "title": "RQ1: How does the number of calls for service vary by hour of day?",
+    "section": "",
+    "text": "This notebook uses the clean table made in calls_01_clean.qmd (January 2021 to October 2026) and looks at how many calls Berkeley police receive in each hour of the day.\nPlan:\nThroughout, “9 am” means the hour from 9:00 to 9:59 in Berkeley time.\nShow code\nlibrary(tidyverse)\nlibrary(here)\nlibrary(knitr)\n\nsource(here(\"R\", \"calls.R\"))\nsource(here(\"R\", \"plotting.R\"))\n\ndir.create(here(\"figures\"), showWarnings = FALSE)\ndir.create(here(\"results\"), showWarnings = FALSE)\n\ncalls &lt;- load_clean_calls(here(\"data\", \"processed\", \"calls_clean.csv.gz\"))\nfirst_date &lt;- min(calls$date)\nlast_date &lt;- max(calls$date)\n\ncat(format(nrow(calls), big.mark = \",\"), \"calls from\", format(first_date), \"to\", format(last_date), \"\\n\")\n\n\n357,483 calls from 2021-01-01 to 2026-10-31",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "2. Calls by hour of day"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_02_hourly.html#calls-per-day-and-hour",
+    "href": "calls/analysis/calls_02_hourly.html#calls-per-day-and-hour",
+    "title": "RQ1: How does the number of calls for service vary by hour of day?",
+    "section": "1. Calls per day and hour",
+    "text": "1. Calls per day and hour\nhourly_counts() makes one row for every day and every hour. Hours with no calls are kept as zeros. This is important: at 4 am there are many days with zero calls, and leaving them out would make the 4 am average too high.\nEleven days in the study period are not 24 hours long because the clocks change (daylight saving time). On those days one hour is missing or happens twice, so I leave them out of this notebook.\n\n\nShow code\ndst_days &lt;- dst_transition_dates(first_date, last_date)\ncat(\"Days left out:\", paste(dst_days, collapse = \", \"), \"\\n\")\n\n\nDays left out: 2021-03-14, 2021-11-07, 2022-03-13, 2022-11-06, 2023-03-12, 2023-11-05, 2024-03-10, 2024-11-03, 2025-03-09, 2025-11-02, 2026-03-08 \n\n\nShow code\ncounts &lt;- hourly_counts(calls, first_date, last_date) |&gt;\n  filter(!date %in% dst_days)\n\ncat(format(n_distinct(counts$date), big.mark = \",\"), \"days x 24 hours,\",\n    format(sum(counts$n), big.mark = \",\"), \"calls\\n\")\n\n\n2,119 days x 24 hours, 356,009 calls\n\n\nShow code\nkable(head(counts, 5))\n\n\n\n\n\ndate\nhour\nn\n\n\n\n\n2021-01-01\n0\n12\n\n\n2021-01-01\n1\n7\n\n\n2021-01-01\n2\n1\n\n\n2021-01-01\n3\n2\n\n\n2021-01-01\n4\n1",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "2. Calls by hour of day"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_02_hourly.html#the-typical-day",
+    "href": "calls/analysis/calls_02_hourly.html#the-typical-day",
+    "title": "RQ1: How does the number of calls for service vary by hour of day?",
+    "section": "2. The typical day",
+    "text": "2. The typical day\nFor each hour I take the average over all days. To show how sure I am about each average I use a bootstrap: I draw days at random (with replacement) 2,000 times and recompute the average each time. The middle 95% of those averages is the confidence interval. I resample whole days because calls on the same day are related to each other.\nThe p10 and p90 columns show how much single days differ: on 10% of days the count was at or below p10, and on 10% of days it was at or above p90.\n\n\nShow code\nspread &lt;- counts |&gt;\n  group_by(hour) |&gt;\n  summarise(p10 = quantile(n, 0.10), p90 = quantile(n, 0.90))\n\nprofile &lt;- bootstrap_hourly_ci(counts, n_boot = 2000, seed = 159) |&gt;\n  left_join(spread, by = \"hour\")\n\nprofile |&gt;\n  mutate(hour = hour_label(hour)) |&gt;\n  write_csv(here(\"results\", \"calls_hourly_profile.csv\"))\n\nprofile |&gt;\n  mutate(hour = hour_label(hour)) |&gt;\n  kable(digits = 2)\n\n\n\n\n\nhour\nmean\nlow\nhigh\np10\np90\n\n\n\n\n12 am\n5.12\n5.00\n5.24\n2\n9\n\n\n1 am\n4.21\n4.10\n4.31\n1\n7\n\n\n2 am\n3.53\n3.44\n3.62\n1\n6\n\n\n3 am\n2.72\n2.64\n2.80\n1\n5\n\n\n4 am\n2.37\n2.30\n2.44\n0\n5\n\n\n5 am\n2.13\n2.07\n2.19\n0\n4\n\n\n6 am\n3.17\n3.09\n3.26\n1\n6\n\n\n7 am\n5.68\n5.56\n5.79\n2\n9\n\n\n8 am\n7.40\n7.26\n7.55\n3\n12\n\n\n9 am\n8.78\n8.64\n8.94\n4\n14\n\n\n10 am\n9.37\n9.22\n9.52\n5\n14\n\n\n11 am\n9.72\n9.57\n9.87\n5\n15\n\n\n12 pm\n10.24\n10.07\n10.41\n6\n15\n\n\n1 pm\n10.47\n10.31\n10.63\n6\n16\n\n\n2 pm\n9.73\n9.58\n9.88\n5\n14\n\n\n3 pm\n9.55\n9.41\n9.68\n5\n14\n\n\n4 pm\n10.50\n10.34\n10.67\n6\n16\n\n\n5 pm\n8.96\n8.81\n9.10\n5\n14\n\n\n6 pm\n8.27\n8.14\n8.40\n5\n12\n\n\n7 pm\n7.72\n7.59\n7.85\n4\n12\n\n\n8 pm\n7.15\n7.03\n7.27\n4\n11\n\n\n9 pm\n7.46\n7.34\n7.59\n4\n11\n\n\n10 pm\n7.34\n7.20\n7.49\n4\n12\n\n\n11 pm\n6.42\n6.29\n6.55\n3\n10\n\n\n\n\n\n\n\nShow code\nbusiest &lt;- profile |&gt; slice_max(mean, n = 1)\nquietest &lt;- profile |&gt; slice_min(mean, n = 1)\n\nfig_overall &lt;- ggplot(profile, aes(x = hour, y = mean)) +\n  geom_ribbon(aes(ymin = p10, ymax = p90, fill = \"Middle 80% of days\"), alpha = 0.15) +\n  geom_line(aes(colour = \"Average\"), linewidth = 1) +\n  geom_point(colour = SINGLE_COLOR, size = 1.8) +\n  annotate(\n    \"text\", x = busiest$hour, y = busiest$mean + 2.3, size = 3.4, colour = INK, lineheight = 0.95,\n    label = paste0(\"Busiest: \", hour_label(busiest$hour), \"\\n\", round(busiest$mean, 1), \" calls\")\n  ) +\n  annotate(\n    \"text\", x = quietest$hour - 0.4, y = quietest$mean - 0.9, size = 3.4, colour = INK,\n    hjust = 1, lineheight = 0.95,\n    label = paste0(\"Quietest: \", hour_label(quietest$hour), \"\\n\", round(quietest$mean, 1), \" calls\")\n  ) +\n  scale_colour_manual(values = c(Average = SINGLE_COLOR)) +\n  scale_fill_manual(values = c(\"Middle 80% of days\" = SINGLE_COLOR)) +\n  scale_x_hours() +\n  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +\n  labs(title = \"Calls for service by hour of day, Berkeley, 2021-2026\", y = \"Calls per hour\") +\n  theme_report()\n\nggsave(here(\"figures\", \"calls_hourly_overall.png\"), fig_overall, width = 8, height = 4.4, dpi = 200)\nfig_overall\n\n\n\n\n\n\n\n\nFigure 1: Average number of calls in each hour of the day. The band shows the middle 80% of days.\n\n\n\n\n\n\n\nShow code\ntotal_by_hour &lt;- counts |&gt;\n  group_by(hour) |&gt;\n  summarise(total = sum(n))\n\nblock_share &lt;- total_by_hour |&gt;\n  mutate(block = case_when(\n    hour &lt; 6 ~ \"12 am - 5:59 am\",\n    hour &lt; 12 ~ \"6 am - 11:59 am\",\n    hour &lt; 18 ~ \"12 pm - 5:59 pm\",\n    .default = \"6 pm - 11:59 pm\"\n  )) |&gt;\n  group_by(block) |&gt;\n  summarise(first_hour = min(hour), calls = sum(total)) |&gt;\n  arrange(first_hour) |&gt;\n  mutate(percent_of_all_calls = 100 * calls / sum(calls)) |&gt;\n  select(block, percent_of_all_calls)\n\ndaily_total &lt;- counts |&gt;\n  group_by(date) |&gt;\n  summarise(total = sum(n))\n\none_pm_vs_four_am &lt;- counts |&gt;\n  filter(hour %in% c(4, 13)) |&gt;\n  pivot_wider(names_from = hour, values_from = n, names_prefix = \"hour_\") |&gt;\n  summarise(percent = 100 * mean(hour_13 &gt; hour_4)) |&gt;\n  pull(percent)\n\nkey_numbers &lt;- tibble(\n  item = c(\n    \"days\", \"calls_per_day\", \"calls_per_hour_overall\",\n    \"busiest_hour\", \"busiest_hour_calls\", \"quietest_hour\", \"quietest_hour_calls\",\n    \"busiest_to_quietest_ratio\", \"percent_days_1pm_busier_than_4am\", \"percent_calls_6am_to_6pm\"\n  ),\n  value = c(\n    nrow(daily_total), round(mean(daily_total$total), 2), round(mean(daily_total$total) / 24, 2),\n    hour_label(busiest$hour), round(busiest$mean, 2), hour_label(quietest$hour), round(quietest$mean, 2),\n    round(busiest$mean / quietest$mean, 2), round(one_pm_vs_four_am, 1),\n    round(sum(block_share$percent_of_all_calls[2:3]), 1)\n  )\n)\nwrite_csv(key_numbers, here(\"results\", \"calls_hourly_key_numbers.csv\"))\n\nkable(key_numbers)\n\n\n\n\n\nitem\nvalue\n\n\n\n\ndays\n2119\n\n\ncalls_per_day\n168.01\n\n\ncalls_per_hour_overall\n7\n\n\nbusiest_hour\n4 pm\n\n\nbusiest_hour_calls\n10.5\n\n\nquietest_hour\n5 am\n\n\nquietest_hour_calls\n2.13\n\n\nbusiest_to_quietest_ratio\n4.93\n\n\npercent_days_1pm_busier_than_4am\n98\n\n\npercent_calls_6am_to_6pm\n61.6\n\n\n\n\n\nShow code\nkable(block_share, digits = 1)\n\n\n\n\n\nblock\npercent_of_all_calls\n\n\n\n\n12 am - 5:59 am\n11.9\n\n\n6 am - 11:59 am\n26.3\n\n\n12 pm - 5:59 pm\n35.4\n\n\n6 pm - 11:59 pm\n26.4\n\n\n\n\n\nWhat the typical day looks like\n\nCalls are lowest before dawn, about 2 per hour at 5 am.\nThey rise quickly between 6 am and 9 am.\nFrom 10 am to 4 pm the level is high and fairly flat, between about 9.4 and 10.5 calls per hour. There are two near-equal high points, at 1 pm and 4 pm (both about 10.5), with a small dip at 2 pm and 3 pm.\nAfter 5 pm the number falls slowly to about 7 per hour at 8 pm, stays near that level until 10 pm (with a small rise at 9 pm), and then falls through the night until 5 am.\n\nThe busiest hour has about five times as many calls as the quietest hour. The confidence intervals in the table are narrow (at most about ±0.2 calls), so with almost six years of data the averages are precise. Single days still differ a lot, as the shaded band shows. The band is the spread of single days (p10 to p90), not the confidence interval. The confidence interval is too narrow to see at this scale. About 62% of all calls arrive in the 12 hours from 6 am to 6 pm.\n\nIs the pattern real, or could it be chance?\nIf calls were spread evenly, every hour would get 1/24 of them. A chi-square goodness-of-fit test compares the real hourly totals with that even split.\n\n\nShow code\neven_spread_test &lt;- chisq.test(total_by_hour$total)\neven_spread_test\n\n\n\n    Chi-squared test for given probabilities\n\ndata:  total_by_hour$total\nX-squared = 52990, df = 23, p-value &lt; 2.2e-16\n\n\nShow code\ncat(\"The 1 pm hour had more calls than the 4 am hour on\",\n    round(one_pm_vs_four_am, 1), \"% of days\\n\")\n\n\nThe 1 pm hour had more calls than the 4 am hour on 98 % of days\n\n\nThe test rejects an even spread by a huge margin. Two cautions:\n\nThe test assumes calls are independent. That is not fully true, because one event can lead to several calls. The p-value is therefore too small to take at face value.\nWith more than 350,000 calls, even a tiny difference would be “significant”.\n\nSo the size of the difference is the better evidence: a five-fold gap between the busiest and quietest hour, and 1 pm busier than 4 am on about 98% of all days.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "2. Calls by hour of day"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_02_hourly.html#calls-from-the-public-and-calls-started-by-officers",
+    "href": "calls/analysis/calls_02_hourly.html#calls-from-the-public-and-calls-started-by-officers",
+    "title": "RQ1: How does the number of calls for service vary by hour of day?",
+    "section": "3. Calls from the public and calls started by officers",
+    "text": "3. Calls from the public and calls started by officers\nAbout a quarter of calls are started by officers (security checks, traffic stops and so on). Their timing depends on when officers are on patrol, not on when people need help. I look at the two groups separately.\n\n\nShow code\nmean_by_hour &lt;- function(some_calls) {\n  hourly_counts(some_calls, first_date, last_date) |&gt;\n    filter(!date %in% dst_days) |&gt;\n    group_by(hour) |&gt;\n    summarise(mean = mean(n))\n}\n\nsource_profile &lt;- bind_rows(\n  Public = mean_by_hour(filter(calls, source_group == \"Public\")),\n  Officer = mean_by_hour(filter(calls, source_group == \"Officer\")),\n  .id = \"source_group\"\n)\n\nsource_wide &lt;- source_profile |&gt;\n  pivot_wider(names_from = source_group, values_from = mean) |&gt;\n  mutate(officer_percent = 100 * Officer / (Public + Officer))\n\nsource_wide |&gt;\n  mutate(hour = hour_label(hour)) |&gt;\n  write_csv(here(\"results\", \"calls_hourly_by_source.csv\"))\n\nsource_wide |&gt;\n  mutate(hour = hour_label(hour)) |&gt;\n  kable(digits = 2)\n\n\n\n\n\nhour\nPublic\nOfficer\nofficer_percent\n\n\n\n\n12 am\n4.01\n1.11\n21.63\n\n\n1 am\n3.19\n1.01\n24.09\n\n\n2 am\n2.67\n0.86\n24.32\n\n\n3 am\n2.06\n0.66\n24.17\n\n\n4 am\n1.90\n0.47\n19.83\n\n\n5 am\n1.88\n0.25\n11.96\n\n\n6 am\n2.56\n0.61\n19.16\n\n\n7 am\n3.76\n1.92\n33.77\n\n\n8 am\n5.42\n1.97\n26.70\n\n\n9 am\n6.43\n2.35\n26.74\n\n\n10 am\n6.88\n2.49\n26.55\n\n\n11 am\n7.17\n2.54\n26.17\n\n\n12 pm\n7.30\n2.94\n28.74\n\n\n1 pm\n7.41\n3.06\n29.21\n\n\n2 pm\n7.13\n2.60\n26.69\n\n\n3 pm\n7.37\n2.17\n22.78\n\n\n4 pm\n7.56\n2.92\n27.86\n\n\n5 pm\n7.02\n1.94\n21.65\n\n\n6 pm\n6.60\n1.67\n20.18\n\n\n7 pm\n6.00\n1.72\n22.27\n\n\n8 pm\n5.84\n1.31\n18.34\n\n\n9 pm\n5.56\n1.89\n25.35\n\n\n10 pm\n5.60\n1.74\n23.68\n\n\n11 pm\n4.93\n1.49\n23.23\n\n\n\n\n\n\n\nShow code\nsource_names &lt;- c(Public = \"From the public\", Officer = \"Started by officers\")\n\nfig_source &lt;- ggplot(source_profile, aes(x = hour, y = mean, colour = source_group)) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 1.8) +\n  annotate(\"text\", x = 18.4, y = source_wide$Public[source_wide$hour == 18] + 0.45,\n           label = source_names[[\"Public\"]], hjust = 0, size = 3.4, colour = INK) +\n  annotate(\"text\", x = 17.4, y = source_wide$Officer[source_wide$hour == 17] + 0.5,\n           label = source_names[[\"Officer\"]], hjust = 0, size = 3.4, colour = INK) +\n  scale_colour_manual(values = REPORT_COLORS[c(\"Public\", \"Officer\")], labels = source_names,\n                      breaks = c(\"Public\", \"Officer\")) +\n  scale_x_hours() +\n  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +\n  labs(title = \"Who starts the call, by hour of day\", y = \"Average calls per hour\") +\n  theme_report()\n\nggsave(here(\"figures\", \"calls_hourly_by_source.png\"), fig_source, width = 8, height = 4.4, dpi = 200)\nfig_source\n\n\n\n\n\n\n\n\nFigure 2: Average calls per hour, split by who started the call.\n\n\n\n\n\n\nPublic calls follow the same shape as the overall curve: lowest at 4-5 am (about 1.9 per hour), a broad plateau from late morning to 5 pm (about 7 to 7.6 per hour), then a slow decline. The public plateau is flatter than the overall one.\nOfficer-initiated calls almost stop at 5 am (about 0.25 per hour), jump at 7 am, and are highest around 1 pm (about 3 per hour). They also show bumps at 4 pm and 9 pm and dips at 3 pm and 8 pm.\n\nThis means the two high points at 1 pm and 4 pm in the overall curve come mostly from officer activity. I do not know the reason from this data alone. One possible explanation is patrol shift schedules, but the table has no shift information, so this is only a guess.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "2. Calls by hour of day"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_02_hourly.html#weekdays-and-weekends",
+    "href": "calls/analysis/calls_02_hourly.html#weekdays-and-weekends",
+    "title": "RQ1: How does the number of calls for service vary by hour of day?",
+    "section": "4. Weekdays and weekends",
+    "text": "4. Weekdays and weekends\n\n\nShow code\ncounts_by_day &lt;- counts |&gt;\n  mutate(\n    weekday = wday(date, label = TRUE, abbr = TRUE, week_start = 1, locale = \"C\"),\n    day_type = if_else(wday(date, week_start = 1) &gt;= 6, \"Weekend\", \"Weekday\")\n  )\n\nday_type_profile &lt;- counts_by_day |&gt;\n  group_by(day_type, hour) |&gt;\n  summarise(mean = mean(n), .groups = \"drop\")\n\ncounts_by_day |&gt;\n  group_by(day_type, date) |&gt;\n  summarise(total = sum(n), .groups = \"drop\") |&gt;\n  group_by(day_type) |&gt;\n  summarise(days = n(), calls_per_day = mean(total)) |&gt;\n  kable(digits = 1)\n\n\n\n\n\nday_type\ndays\ncalls_per_day\n\n\n\n\nWeekday\n1521\n173.6\n\n\nWeekend\n598\n153.8\n\n\n\n\n\nShow code\nday_type_wide &lt;- day_type_profile |&gt;\n  pivot_wider(names_from = day_type, values_from = mean)\n\nday_type_wide |&gt;\n  mutate(hour = hour_label(hour)) |&gt;\n  write_csv(here(\"results\", \"calls_hourly_weekday_weekend.csv\"))\n\nday_type_wide |&gt;\n  mutate(hour = hour_label(hour)) |&gt;\n  kable(digits = 2)\n\n\n\n\n\nhour\nWeekday\nWeekend\n\n\n\n\n12 am\n4.42\n6.89\n\n\n1 am\n3.71\n5.48\n\n\n2 am\n3.19\n4.40\n\n\n3 am\n2.56\n3.11\n\n\n4 am\n2.29\n2.57\n\n\n5 am\n2.20\n1.96\n\n\n6 am\n3.45\n2.45\n\n\n7 am\n6.28\n4.15\n\n\n8 am\n8.23\n5.28\n\n\n9 am\n9.57\n6.77\n\n\n10 am\n10.00\n7.77\n\n\n11 am\n10.48\n7.79\n\n\n12 pm\n11.10\n8.05\n\n\n1 pm\n11.15\n8.72\n\n\n2 pm\n10.23\n8.45\n\n\n3 pm\n9.97\n8.47\n\n\n4 pm\n11.44\n8.12\n\n\n5 pm\n9.53\n7.51\n\n\n6 pm\n8.43\n7.86\n\n\n7 pm\n7.52\n8.24\n\n\n8 pm\n6.96\n7.64\n\n\n9 pm\n7.39\n7.64\n\n\n10 pm\n7.22\n7.67\n\n\n11 pm\n6.26\n6.85\n\n\n\n\n\n\n\nShow code\nfig_day_type &lt;- ggplot(day_type_profile, aes(x = hour, y = mean, colour = day_type)) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 1.8) +\n  annotate(\"text\", x = 10.6, y = day_type_wide$Weekday[day_type_wide$hour == 11] + 0.6,\n           label = \"Weekdays\", hjust = 1, size = 3.4, colour = INK) +\n  annotate(\"text\", x = 11.4, y = day_type_wide$Weekend[day_type_wide$hour == 11] - 0.7,\n           label = \"Weekends\", hjust = 0, size = 3.4, colour = INK) +\n  scale_colour_manual(values = REPORT_COLORS[c(\"Weekday\", \"Weekend\")],\n                      labels = c(Weekday = \"Weekdays (Mon-Fri)\", Weekend = \"Weekends (Sat-Sun)\")) +\n  scale_x_hours() +\n  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +\n  labs(title = \"Weekdays are busier by day, weekends by night\",\n       y = \"Average calls per hour\") +\n  theme_report()\n\nggsave(here(\"figures\", \"calls_hourly_weekday_weekend.png\"), fig_day_type, width = 8, height = 4.4, dpi = 200)\nfig_day_type\n\n\n\n\n\n\n\n\nFigure 3: Average calls per hour on weekdays and on weekends.\n\n\n\n\n\n\n\nShow code\nheat &lt;- counts_by_day |&gt;\n  group_by(weekday, hour) |&gt;\n  summarise(mean = mean(n), .groups = \"drop\")\n\nfig_heat &lt;- ggplot(heat, aes(x = hour, y = fct_rev(weekday), fill = mean)) +\n  geom_tile() +\n  scale_fill_gradientn(colours = c(\"#f3f8fe\", BLUE_RAMP), limits = c(0, NA), name = \"Calls per hour\") +\n  scale_x_continuous(\n    name = \"Hour of day (Berkeley time)\", breaks = seq(0, 21, by = 3),\n    labels = hour_label(seq(0, 21, by = 3)), expand = c(0, 0)\n  ) +\n  scale_y_discrete(expand = c(0, 0)) +\n  labs(title = \"Average calls per hour, by day of week\", y = NULL) +\n  theme_report() +\n  theme(panel.grid = element_blank(), legend.position = \"right\", legend.title = element_text())\n\nggsave(here(\"figures\", \"calls_hourly_heatmap.png\"), fig_heat, width = 9, height = 3.4, dpi = 200)\nfig_heat\n\n\n\n\n\n\n\n\nFigure 4: Average calls per hour for each day of the week.\n\n\n\n\n\n\nWeekdays have more calls overall: about 174 per day, against about 154 on weekend days.\nOn weekdays the daytime is clearly busier: about 11 calls per hour at midday, against about 8 on weekends.\nOn weekends the night is busier, from 7 pm until about 4 am. The gap is largest after midnight: about 7 calls at midnight on weekends, against about 4.4 on weekdays. The heat map shows that these are the early hours of Saturday and Sunday, that is, Friday night and Saturday night.\nWeekend mornings start later. At 8 am weekends have about 5 calls, weekdays about 8.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "2. Calls by hour of day"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_02_hourly.html#is-the-pattern-the-same-every-year",
+    "href": "calls/analysis/calls_02_hourly.html#is-the-pattern-the-same-every-year",
+    "title": "RQ1: How does the number of calls for service vary by hour of day?",
+    "section": "5. Is the pattern the same every year?",
+    "text": "5. Is the pattern the same every year?\n\n\nShow code\nyear_profile &lt;- counts |&gt;\n  mutate(year = year(date)) |&gt;\n  group_by(year, hour) |&gt;\n  summarise(mean = mean(n), .groups = \"drop\")\n\nyear_days &lt;- counts |&gt;\n  mutate(year = year(date)) |&gt;\n  group_by(year, date) |&gt;\n  summarise(total = sum(n), .groups = \"drop\") |&gt;\n  group_by(year) |&gt;\n  summarise(days = n(), calls_per_day = mean(total))\n\nyear_summary &lt;- year_profile |&gt;\n  group_by(year) |&gt;\n  summarise(\n    busiest_hour = hour_label(hour[which.max(mean)]),\n    busiest_hour_calls = max(mean),\n    quietest_hour = hour_label(hour[which.min(mean)]),\n    quietest_hour_calls = min(mean)\n  ) |&gt;\n  left_join(year_days, by = \"year\") |&gt;\n  relocate(days, calls_per_day, .after = year)\n\nwrite_csv(year_summary, here(\"results\", \"calls_hourly_by_year.csv\"))\nkable(year_summary, digits = 1)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nyear\ndays\ncalls_per_day\nbusiest_hour\nbusiest_hour_calls\nquietest_hour\nquietest_hour_calls\n\n\n\n\n2021\n363\n167.6\n1 pm\n11.0\n5 am\n1.8\n\n\n2022\n363\n169.7\n1 pm\n10.8\n5 am\n2.0\n\n\n2023\n363\n174.0\n12 pm\n11.0\n5 am\n2.3\n\n\n2024\n364\n167.7\n4 pm\n10.3\n5 am\n2.2\n\n\n2025\n363\n164.4\n4 pm\n10.7\n5 am\n2.2\n\n\n2026\n303\n164.1\n4 pm\n10.9\n5 am\n2.2\n\n\n\n\n\n\n\nShow code\nlast_year &lt;- max(year_profile$year)\nyear_labels &lt;- year_profile |&gt;\n  distinct(year) |&gt;\n  mutate(label = if_else(year == last_year, paste(year, \"(Jan-Oct)\"), as.character(year)))\n\nfig_year &lt;- year_profile |&gt;\n  mutate(year = factor(year, levels = year_labels$year, labels = year_labels$label)) |&gt;\n  ggplot(aes(x = hour, y = mean, colour = year)) +\n  geom_line(linewidth = 0.8) +\n  scale_colour_manual(values = BLUE_RAMP) +\n  scale_x_hours() +\n  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +\n  labs(title = \"The daily pattern is nearly the same in every year\", y = \"Average calls per hour\") +\n  theme_report()\n\nggsave(here(\"figures\", \"calls_hourly_by_year.png\"), fig_year, width = 8, height = 4.4, dpi = 200)\nfig_year\n\n\n\n\n\n\n\n\nFigure 5: Average calls per hour in each year from 2021 to 2026.\n\n\n\n\n\nThe six curves lie almost on top of each other. In every year the quietest hour is 5 am and the busiest hour is between noon and 4 pm. The total per day changes little, between about 164 and 174 calls.\nTwo small changes over time: the busiest hour was noon or 1 pm in 2021-2023 and 4 pm in 2024-2026, and the 9 am and 10 am hours were a little quieter in 2024-2026 (about one call per hour fewer).",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "2. Calls by hour of day"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_02_hourly.html#answer-to-rq1",
+    "href": "calls/analysis/calls_02_hourly.html#answer-to-rq1",
+    "title": "RQ1: How does the number of calls for service vary by hour of day?",
+    "section": "Answer to RQ1",
+    "text": "Answer to RQ1\nThe number of calls for service in Berkeley follows a strong and stable daily cycle.\n\nLowest before dawn. About 2 calls per hour at 5 am.\nFast rise in the morning. From about 3 calls at 6 am to about 9 at 9 am.\nHigh plateau from 10 am to 4 pm. About 9.4 to 10.5 calls per hour, four to five times the 5 am level. About 62% of all calls arrive between 6 am and 6 pm.\nSlow decline in the evening. Still more than 6 calls per hour at 11 pm.\n\nThe pattern holds for calls from the public alone, in each of the six years, and on both weekdays and weekends. Weekends shift it later: fewer calls in the morning and more in the evening and after midnight.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "2. Calls by hour of day"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_02_hourly.html#limits",
+    "href": "calls/analysis/calls_02_hourly.html#limits",
+    "title": "RQ1: How does the number of calls for service vary by hour of day?",
+    "section": "Limits",
+    "text": "Limits\n\nA call for service is a request for police service. It is not a crime count. The results describe police workload by hour, not when crime happens.\nCreateDatetime is when the call was entered in the dispatch system. For reports made later (for example an online theft report) this is not the time of the event.\nAbout a quarter of calls are started by officers. Their timing reflects patrol activity. I show public calls separately for that reason.\nThe data starts in January 2021. I cannot say whether the pattern was the same before that.\nI average over the whole year. I did not look at seasons, although later sunsets in summer could move the evening part of the curve.\nI compared 1 pm with 4 am only as one clear example of a busy hour and a quiet hour.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "2. Calls by hour of day"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Berkeley Police Data",
+    "section": "",
+    "text": "Binder\nThis site presents our analysis of data from the Berkeley Police Transparency Hub.",
+    "crumbs": [
+      "Main Narrative"
+    ]
+  },
+  {
+    "objectID": "index.html#calls-for-service-xiaoyang-yan",
+    "href": "index.html#calls-for-service-xiaoyang-yan",
+    "title": "Berkeley Police Data",
+    "section": "Calls for Service (Xiaoyang Yan)",
+    "text": "Calls for Service (Xiaoyang Yan)\n\nGetting the data ready\nRQ1: How does the number of calls for service vary by hour of day?\nRQ2: How do the most common call types differ between day and night?\nRQ2 robustness checks: public calls and the definition of night",
+    "crumbs": [
+      "Main Narrative"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_01_clean.html",
+    "href": "calls/analysis/calls_01_clean.html",
+    "title": "Calls for Service: getting the data ready",
+    "section": "",
+    "text": "This notebook takes the raw Calls for Service table from the Berkeley Police Transparency Hub and turns it into the clean table used by the next three notebooks:\nEach row of the table is one call for service: a request for police service. It can come from the public (phone, 911, online report) or be started by an officer (for example a traffic stop). A call is not the same thing as a crime. Many calls are alarms, welfare checks or parking problems.\nShow code\nlibrary(tidyverse)\nlibrary(here)\nlibrary(knitr)\n\nsource(here(\"R\", \"calls.R\"))\n\nraw_path &lt;- here(\"data\", \"raw\", \"calls_for_service_raw.csv.gz\")\nclean_path &lt;- here(\"data\", \"processed\", \"calls_clean.csv.gz\")\ndir.create(here(\"data\", \"processed\"), showWarnings = FALSE)\ndir.create(here(\"results\"), showWarnings = FALSE)",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "1. Getting the data ready"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_01_clean.html#load-the-raw-snapshot",
+    "href": "calls/analysis/calls_01_clean.html#load-the-raw-snapshot",
+    "title": "Calls for Service: getting the data ready",
+    "section": "1. Load the raw snapshot",
+    "text": "1. Load the raw snapshot\nThe file in data/raw is a snapshot downloaded on December 1, 2026 with scripts/download_calls.R. BPD adds new calls every day, so I keep a fixed snapshot in the repository. That way everyone who runs the notebooks gets the same numbers.\n\n\nShow code\nraw &lt;- read_csv(raw_path, col_types = cols(.default = col_character()))\ncat(format(nrow(raw), big.mark = \",\"), \"rows,\", ncol(raw), \"columns\\n\")\n\n\n361,972 rows, 12 columns\n\n\nShow code\nkable(head(raw, 5))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIncident_Number\nCreateDatetime\nCall_Type\nSource\nProgress\nPriority\nDispositions\nBlock_Address\nCity\nZIP_Code\nNonBerkeley_Address\nObjectId\n\n\n\n\n2026-00052919\n1795833334000\nCFS W911 - Wireless 911\n911 Call\nIn Progress\nLevel 2\nMDT Narrative Only\n2700 DURANT AVE\nBERKELEY\n94704\nNA\n1\n\n\n2026-00053118\n1795970085000\nCFS W911 - Wireless 911\n911 Call\nIn Progress\nLevel 2\nMDT Narrative Only\n1500 ALLSTON WAY\nBERKELEY\n94703\nNA\n2\n\n\n2026-00052916\n1795832280000\nCFS SUSPER - Susp. Person\nTelephone\nIn Progress\nLevel 2\nMDT Narrative Only\n1300 HEARST AVE\nBERKELEY\n94702\nNA\n3\n\n\n2026-00052917\n1795831324000\nCFS A911 - Ascertain 911\n911 Call\nIn Progress\nLevel 1\nMDT Narrative Only\n2100 VINE ST\nBERKELEY\n94709\nNA\n4\n\n\n2026-00052914\n1795830606000\nCFS 415 - Disturbance\nTelephone\nIn Progress\nLevel 2\nPrimary Case (Case or Cold Theft)\n1000 GILMAN ST\nBERKELEY\n94710\nNA\n5\n\n\n\n\n\nThe columns I use:\n\n\n\n\n\n\n\nColumn\nMeaning\n\n\n\n\nIncident_Number\nID of the call\n\n\nCreateDatetime\nWhen the call was created (milliseconds since 1970, in UTC)\n\n\nCall_Type\nWhat the call was about, for example CFS 415E - Noise Disturbance\n\n\nSource\nHow the call started: telephone, 911, online, or by an officer\n\n\n\nI also keep Priority in the clean table but do not use it. The other columns (address, ZIP code, disposition) are not needed for my two questions.\n\n\nShow code\nraw |&gt;\n  summarise(across(everything(), \\(column) sum(is.na(column)))) |&gt;\n  pivot_longer(everything(), names_to = \"column\", values_to = \"missing values\") |&gt;\n  mutate(percent = round(100 * `missing values` / nrow(raw), 2)) |&gt;\n  kable()\n\n\n\n\n\ncolumn\nmissing values\npercent\n\n\n\n\nIncident_Number\n0\n0.00\n\n\nCreateDatetime\n82\n0.02\n\n\nCall_Type\n0\n0.00\n\n\nSource\n40\n0.01\n\n\nProgress\n41\n0.01\n\n\nPriority\n0\n0.00\n\n\nDispositions\n265\n0.07\n\n\nBlock_Address\n0\n0.00\n\n\nCity\n0\n0.00\n\n\nZIP_Code\n1096\n0.30\n\n\nNonBerkeley_Address\n359856\n99.42\n\n\nObjectId\n0\n0.00",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "1. Getting the data ready"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_01_clean.html#time-zone",
+    "href": "calls/analysis/calls_01_clean.html#time-zone",
+    "title": "Calls for Service: getting the data ready",
+    "section": "2. Time zone",
+    "text": "2. Time zone\nThis step matters most for my questions, because both are about the hour of day. CreateDatetime is stored in UTC. Berkeley is 8 hours behind UTC in winter and 7 hours behind in summer. If I skipped the conversion, every call would be shifted by 7 to 8 hours.\nTwo checks that the conversion is right:\n\nThe first call in the table should fall at a sensible local time. If the table starts at the beginning of a year, I expect it just after midnight on January 1 in Berkeley time.\nThe quietest hour should be in the middle of the night, not at lunch time.\n\n\n\nShow code\nlocal_time &lt;- to_pacific(raw$CreateDatetime)\nutc_time &lt;- with_tz(local_time, \"UTC\")\n\nquietest_hour &lt;- function(time) {\n  hours &lt;- hour(time[!is.na(time)])\n  as.integer(names(which.min(table(hours))))\n}\n\ncat(\"First call, read as UTC:     \", format(min(utc_time, na.rm = TRUE), \"%Y-%m-%d %H:%M:%S %Z\"), \"\\n\")\n\n\nFirst call, read as UTC:      2021-01-01 08:03:50 UTC \n\n\nShow code\ncat(\"First call, Berkeley time:   \", format(min(local_time, na.rm = TRUE), \"%Y-%m-%d %H:%M:%S %Z\"), \"\\n\")\n\n\nFirst call, Berkeley time:    2021-01-01 00:03:50 PST \n\n\nShow code\ncat(\"Quietest hour, read as UTC:  \", hour_label(quietest_hour(utc_time)), \"\\n\")\n\n\nQuietest hour, read as UTC:   12 pm \n\n\nShow code\ncat(\"Quietest hour, Berkeley time:\", hour_label(quietest_hour(local_time)), \"\\n\")\n\n\nQuietest hour, Berkeley time: 5 am \n\n\nBoth checks pass. In Berkeley time the first call is a few minutes after midnight on January 1, 2021, and the quietest hour is before dawn. Read as UTC, the quietest hour would be around noon, which is not believable.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "1. Getting the data ready"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_01_clean.html#which-days-to-keep",
+    "href": "calls/analysis/calls_01_clean.html#which-days-to-keep",
+    "title": "Calls for Service: getting the data ready",
+    "section": "3. Which days to keep",
+    "text": "3. Which days to keep\nI only want complete days. If the last day of the snapshot stops in the morning, its night hours would look too quiet.\n\n\nShow code\ncat(\"Last call in the snapshot (Berkeley time):\",\n    format(max(local_time, na.rm = TRUE), \"%Y-%m-%d %H:%M:%S\"), \"\\n\")\n\n\nLast call in the snapshot (Berkeley time): 2026-11-30 04:40:16 \n\n\nShow code\ncat(\"Rows with no timestamp:\", sum(is.na(local_time)), \"\\n\")\n\n\nRows with no timestamp: 82 \n\n\nShow code\ntibble(date = as_date(local_time)) |&gt;\n  filter(!is.na(date)) |&gt;\n  count(date, name = \"calls\") |&gt;\n  slice_tail(n = 10) |&gt;\n  kable()\n\n\n\n\n\ndate\ncalls\n\n\n\n\n2026-11-21\n151\n\n\n2026-11-22\n116\n\n\n2026-11-23\n153\n\n\n2026-11-24\n193\n\n\n2026-11-25\n161\n\n\n2026-11-26\n84\n\n\n2026-11-27\n116\n\n\n2026-11-28\n146\n\n\n2026-11-29\n110\n\n\n2026-11-30\n16\n\n\n\n\n\n\n\nShow code\nmonthly &lt;- tibble(month = floor_date(as_date(local_time), \"month\")) |&gt;\n  filter(!is.na(month), month &lt;= as.Date(\"2026-10-01\")) |&gt;\n  count(month, name = \"calls\")\n\ncat(\"Complete months:\", nrow(monthly), \"\\n\")\n\n\nComplete months: 70 \n\n\nShow code\ncat(\"Calls per month: lowest\", min(monthly$calls), \"and highest\", max(monthly$calls), \"\\n\")\n\n\nCalls per month: lowest 4348 and highest 5754 \n\n\nThe snapshot ends part-way through November 30, so the last complete day is November 29. I do not know how quickly BPD finishes entering the calls of the most recent days, so to stay on the safe side I keep whole months only: January 1, 2021 to October 31, 2026 (70 months). This is a cautious choice, not a necessary one. Monthly totals in that range are steady (between about 4,300 and 5,800 calls), so I see no sign of missing months.\n\n\nShow code\nfirst_date &lt;- \"2021-01-01\"\nlast_date &lt;- \"2026-10-31\"\n\ncalls &lt;- clean_calls(raw, first_date, last_date)\nn_days &lt;- as.integer(as.Date(last_date) - as.Date(first_date)) + 1\n\ncat(format(nrow(calls), big.mark = \",\"), \"calls on\", format(n_days, big.mark = \",\"), \"days:\",\n    round(nrow(calls) / n_days, 1), \"per day\\n\")\n\n\n357,483 calls on 2,130 days: 167.8 per day\n\n\nShow code\nkable(head(calls, 5))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nincident\ncreated_utc\ndate\nhour\ncall_code\ncall_label\nsource\nsource_group\npriority\n\n\n\n\n2021-00000005\n2021-01-01 08:03:50\n2021-01-01\n0\nBMCVIO\nBMC Violation\n911 Call\nPublic\nLevel 4\n\n\n2021-00000009\n2021-01-01 08:04:33\n2021-01-01\n0\n415E\nNoise Disturbance\nTelephone\nPublic\nLevel 4\n\n\n2021-00000002\n2021-01-01 08:10:02\n2021-01-01\n0\n23103\nReckless Vehicle\nTelephone\nPublic\nLevel 2\n\n\n2021-00000006\n2021-01-01 08:10:56\n2021-01-01\n0\nBMCVIO\nBMC Violation\nTelephone\nPublic\nLevel 4\n\n\n2021-00000001\n2021-01-01 08:12:11\n2021-01-01\n0\nBMCVIO\nBMC Violation\nTelephone\nPublic\nLevel 4",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "1. Getting the data ready"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_01_clean.html#who-started-the-call",
+    "href": "calls/analysis/calls_01_clean.html#who-started-the-call",
+    "title": "Calls for Service: getting the data ready",
+    "section": "4. Who started the call",
+    "text": "4. Who started the call\nAbout one call in four is started by an officer, not by a member of the public. These calls show when police are active, which is a different thing from when the public asks for help. I keep a source_group column so that later notebooks can look at the two groups separately.\n\n\nShow code\ncalls |&gt;\n  mutate(source = replace_na(source, \"(missing)\")) |&gt;\n  count(source_group, source, name = \"calls\") |&gt;\n  arrange(source_group, desc(calls)) |&gt;\n  kable(format.args = list(big.mark = \",\"))\n\n\n\n\n\nsource_group\nsource\ncalls\n\n\n\n\nOfficer\nOfficer Initiated\n88,618\n\n\nOfficer\nOn View\n22\n\n\nOfficer\nTraffic Stop\n2\n\n\nPublic\nTelephone\n176,360\n\n\nPublic\n911 Call\n82,905\n\n\nPublic\nOnLine\n9,399\n\n\nPublic\nCHP Transfer\n15\n\n\nPublic\nCellular\n5\n\n\nPublic\nAlarm\n1\n\n\nPublic\nCHP\n1\n\n\nPublic\nVoice over Internet Protocol\n1\n\n\nUnknown\nOther\n115\n\n\nUnknown\n(missing)\n39\n\n\n\n\n\n\n\nShow code\ngroup_share &lt;- calls |&gt;\n  count(source_group, name = \"calls\") |&gt;\n  mutate(percent = round(100 * calls / sum(calls), 1))\n\nkable(group_share, format.args = list(big.mark = \",\"))\n\n\n\n\n\nsource_group\ncalls\npercent\n\n\n\n\nOfficer\n88,642\n24.8\n\n\nPublic\n268,687\n75.2\n\n\nUnknown\n154\n0.0",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "1. Getting the data ready"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_01_clean.html#call-types",
+    "href": "calls/analysis/calls_01_clean.html#call-types",
+    "title": "Calls for Service: getting the data ready",
+    "section": "5. Call types",
+    "text": "5. Call types\nThe raw call type looks like CFS 415E - Noise Disturbance. I split it into a code (415E) and a readable label (Noise Disturbance). A few rare values have no - separator; for those the whole text is used as the label. Two labels appear under two different codes each. Because the analysis uses the label, those are counted together.\n\n\nShow code\ncodes_per_label &lt;- calls |&gt;\n  distinct(call_label, call_code) |&gt;\n  count(call_label, name = \"codes\")\n\ncat(\"Different call types:\", n_distinct(calls$call_label), \"\\n\")\n\n\nDifferent call types: 135 \n\n\nShow code\ncat(\"Labels shared by more than one code:\", sum(codes_per_label$codes &gt; 1), \"\\n\")\n\n\nLabels shared by more than one code: 2 \n\n\nShow code\ncalls |&gt;\n  count(call_label, name = \"calls\", sort = TRUE) |&gt;\n  mutate(percent = round(100 * calls / sum(calls), 1)) |&gt;\n  slice_head(n = 15) |&gt;\n  kable(format.args = list(big.mark = \",\"))\n\n\n\n\n\ncall_label\ncalls\npercent\n\n\n\n\nSecurity Check\n36,097\n10.1\n\n\nDisturbance\n31,464\n8.8\n\n\nTraffic Stop\n23,242\n6.5\n\n\nAudible Alarm\n21,939\n6.1\n\n\nWelfare Check\n17,152\n4.8\n\n\nWireless 911\n16,324\n4.6\n\n\nTheft\n13,871\n3.9\n\n\nNoise Disturbance\n13,617\n3.8\n\n\nParking Violation\n11,720\n3.3\n\n\nAdvice\n11,530\n3.2\n\n\nSusp. Circ.\n10,780\n3.0\n\n\nAid to Citizen\n9,408\n2.6\n\n\nTrespassing\n8,607\n2.4\n\n\nSusp. Person\n7,853\n2.2\n\n\nAuto Burglary\n6,976\n2.0",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "1. Getting the data ready"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_01_clean.html#save",
+    "href": "calls/analysis/calls_01_clean.html#save",
+    "title": "Calls for Service: getting the data ready",
+    "section": "6. Save",
+    "text": "6. Save\nThe clean table goes to data/processed/calls_clean.csv.gz. The other notebooks start from this file, so they do not have to repeat the steps above.\n\n\nShow code\nwrite_csv(calls, clean_path)\n\npercent_of &lt;- function(group) group_share$percent[group_share$source_group == group]\n\nsummary_table &lt;- tibble(\n  item = c(\n    \"snapshot_rows\", \"rows_without_timestamp\", \"first_date\", \"last_date\", \"days\",\n    \"calls_kept\", \"calls_per_day\", \"call_types\", \"percent_public\", \"percent_officer\"\n  ),\n  value = as.character(c(\n    nrow(raw), sum(is.na(local_time)), first_date, last_date, n_days,\n    nrow(calls), round(nrow(calls) / n_days, 1), n_distinct(calls$call_label),\n    percent_of(\"Public\"), percent_of(\"Officer\")\n  ))\n)\nwrite_csv(summary_table, here(\"results\", \"calls_cleaning_summary.csv\"))\nkable(summary_table)\n\n\n\n\n\nitem\nvalue\n\n\n\n\nsnapshot_rows\n361972\n\n\nrows_without_timestamp\n82\n\n\nfirst_date\n2021-01-01\n\n\nlast_date\n2026-10-31\n\n\ndays\n2130\n\n\ncalls_kept\n357483\n\n\ncalls_per_day\n167.8\n\n\ncall_types\n135\n\n\npercent_public\n75.2\n\n\npercent_officer\n24.8",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "1. Getting the data ready"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_01_clean.html#summary-of-cleaning-decisions",
+    "href": "calls/analysis/calls_01_clean.html#summary-of-cleaning-decisions",
+    "title": "Calls for Service: getting the data ready",
+    "section": "Summary of cleaning decisions",
+    "text": "Summary of cleaning decisions\n\nTimes are converted from UTC to Berkeley time (America/Los_Angeles), which also takes care of daylight saving time.\nRows with no timestamp are dropped (a tiny share of the table).\nOnly complete months are kept: January 2021 to October 2026.\nCalls are grouped by who started them: Public, Officer or Unknown.\nCall types are split into a code and a readable label. I do not merge types by hand, so “Disturbance” and “Noise Disturbance” stay separate.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "1. Getting the data ready"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_03_day_night.html",
+    "href": "calls/analysis/calls_03_day_night.html",
+    "title": "RQ2: How do the most common call types differ between day and night?",
+    "section": "",
+    "text": "This notebook uses the clean table made in calls_01_clean.qmd (January 2021 to October 2026).\nDefinitions\nPlan:\nThe checks for public calls only, for other definitions of night and for the evening and late night are in calls_04_robustness.qmd.\nShow code\nlibrary(tidyverse)\nlibrary(here)\nlibrary(knitr)\n\nsource(here(\"R\", \"calls.R\"))\nsource(here(\"R\", \"plotting.R\"))\n\ndir.create(here(\"figures\"), showWarnings = FALSE)\ndir.create(here(\"results\"), showWarnings = FALSE)\n\ncalls &lt;- load_clean_calls(here(\"data\", \"processed\", \"calls_clean.csv.gz\")) |&gt;\n  mutate(period = label_period(hour, day_start = 6, day_end = 18))\n\ncalls |&gt;\n  count(period, name = \"calls\") |&gt;\n  mutate(percent = 100 * calls / sum(calls)) |&gt;\n  kable(digits = 1, format.args = list(big.mark = \",\"))\n\n\n\n\n\nperiod\ncalls\npercent\n\n\n\n\nDay\n220,252\n61.6\n\n\nNight\n137,231\n38.4",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "3. Call types, day and night"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_03_day_night.html#the-10-most-common-call-types",
+    "href": "calls/analysis/calls_03_day_night.html#the-10-most-common-call-types",
+    "title": "RQ2: How do the most common call types differ between day and night?",
+    "section": "1. The 10 most common call types",
+    "text": "1. The 10 most common call types\n\n\nShow code\ntop_n_types &lt;- 10\n\noverall &lt;- calls |&gt;\n  group_by(call_label) |&gt;\n  summarise(calls = n(), percent_started_by_officers = 100 * mean(source_group == \"Officer\")) |&gt;\n  mutate(percent_of_all_calls = 100 * calls / sum(calls)) |&gt;\n  slice_max(calls, n = top_n_types) |&gt;\n  relocate(percent_of_all_calls, .after = calls)\n\ntop_types &lt;- overall$call_label\n\ncat(\"The top\", top_n_types, \"types cover\", round(sum(overall$percent_of_all_calls), 1), \"% of all calls\\n\")\n\n\nThe top 10 types cover 55.1 % of all calls\n\n\nShow code\nkable(overall, digits = c(0, 0, 1, 0), format.args = list(big.mark = \",\"))\n\n\n\n\n\n\n\n\n\n\n\ncall_label\ncalls\npercent_of_all_calls\npercent_started_by_officers\n\n\n\n\nSecurity Check\n36,097\n10.1\n99\n\n\nDisturbance\n31,464\n8.8\n2\n\n\nTraffic Stop\n23,242\n6.5\n100\n\n\nAudible Alarm\n21,939\n6.1\n0\n\n\nWelfare Check\n17,152\n4.8\n3\n\n\nWireless 911\n16,324\n4.6\n0\n\n\nTheft\n13,871\n3.9\n5\n\n\nNoise Disturbance\n13,617\n3.8\n0\n\n\nParking Violation\n11,720\n3.3\n50\n\n\nAdvice\n11,530\n3.2\n7\n\n\n\n\n\nTwo things to keep in mind when reading this list:\n\nSecurity Check and Traffic Stop are almost always started by officers. About half of Parking Violation calls are too. Their timing shows when officers do these tasks.\nWireless 911 seems to describe how the call arrived (a 911 call from a mobile phone), not what the problem was. BPD does not publish a definition of each call type, so this reading is my own.\nI write call types exactly as they appear in the data. Some are abbreviations, such as Susp. Circ. and Susp. Person (I read these as suspicious circumstances and suspicious person) and PC Violation.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "3. Call types, day and night"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_03_day_night.html#day-share-and-night-share",
+    "href": "calls/analysis/calls_03_day_night.html#day-share-and-night-share",
+    "title": "RQ2: How do the most common call types differ between day and night?",
+    "section": "2. Day share and night share",
+    "text": "2. Day share and night share\ntype_shares() gives the share of each type within the day and within the night. diff_pp is the night share minus the day share, in percentage points. ratio is the night share divided by the day share.\nshare_diff_ci() gives a 95% bootstrap confidence interval for each difference. As in RQ1 I resample whole days (2,000 times, seed 159).\n\n\nShow code\nshares &lt;- type_shares(calls, top_types)\nintervals &lt;- share_diff_ci(calls, top_types, n_boot = 2000, seed = 159)\n\ncomparison &lt;- shares |&gt;\n  left_join(select(intervals, call_label, low, high), by = \"call_label\") |&gt;\n  mutate(ratio = night_pct / day_pct)\n\nwrite_csv(comparison, here(\"results\", \"calls_types_day_night.csv\"))\nkable(comparison, digits = 2, format.args = list(big.mark = \",\"))\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncall_label\nday_n\nnight_n\nday_pct\nnight_pct\ndiff_pp\nlow\nhigh\nratio\n\n\n\n\nSecurity Check\n24,643\n11,454\n11.19\n8.35\n-2.84\n-3.13\n-2.54\n0.75\n\n\nDisturbance\n18,974\n12,490\n8.61\n9.10\n0.49\n0.28\n0.69\n1.06\n\n\nTraffic Stop\n11,994\n11,248\n5.45\n8.20\n2.75\n2.41\n3.10\n1.51\n\n\nAudible Alarm\n10,266\n11,673\n4.66\n8.51\n3.85\n3.64\n4.05\n1.82\n\n\nWelfare Check\n11,140\n6,012\n5.06\n4.38\n-0.68\n-0.82\n-0.52\n0.87\n\n\nWireless 911\n9,765\n6,559\n4.43\n4.78\n0.35\n0.20\n0.49\n1.08\n\n\nTheft\n10,152\n3,719\n4.61\n2.71\n-1.90\n-2.03\n-1.77\n0.59\n\n\nNoise Disturbance\n1,868\n11,749\n0.85\n8.56\n7.71\n7.46\n7.97\n10.09\n\n\nParking Violation\n9,543\n2,177\n4.33\n1.59\n-2.75\n-2.87\n-2.62\n0.37\n\n\nAdvice\n8,404\n3,126\n3.82\n2.28\n-1.54\n-1.67\n-1.42\n0.60\n\n\nAll other types\n103,503\n57,024\n46.99\n41.55\n-5.44\n-5.89\n-5.01\n0.88\n\n\n\n\n\n\n\nShow code\nplot_data &lt;- comparison |&gt;\n  filter(call_label != OTHER_TYPES) |&gt;\n  mutate(\n    call_label = fct_reorder(call_label, diff_pp),\n    leans = if_else(diff_pp &gt; 0, \"Night\", \"Day\")\n  )\n\nshare_points &lt;- plot_data |&gt;\n  select(call_label, Day = day_pct, Night = night_pct) |&gt;\n  pivot_longer(c(Day, Night), names_to = \"period\", values_to = \"percent\")\n\nfig_share &lt;- ggplot(plot_data, aes(y = call_label)) +\n  geom_segment(aes(x = day_pct, xend = night_pct, yend = call_label), colour = \"#c3c2b7\", linewidth = 1) +\n  geom_point(data = share_points, aes(x = percent, colour = period), size = 3) +\n  scale_colour_manual(\n    values = REPORT_COLORS[c(\"Day\", \"Night\")],\n    labels = c(Day = \"Day (6 am - 6 pm)\", Night = \"Night (6 pm - 6 am)\")\n  ) +\n  scale_x_continuous(limits = c(0, 13), breaks = seq(0, 12, by = 2)) +\n  labs(title = \"The 10 most common call types: share of calls in the day and at night\",\n       x = \"Percent of calls in that period\", y = NULL) +\n  theme_report() +\n  theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = GRID, linewidth = 0.4))\n\nggsave(here(\"figures\", \"calls_types_day_night.png\"), fig_share, width = 8, height = 4.6, dpi = 200)\nfig_share\n\n\n\n\n\n\n\n\nFigure 1: Share of day calls and share of night calls for the 10 most common call types.\n\n\n\n\n\n\n\nShow code\nfig_diff &lt;- ggplot(plot_data, aes(y = call_label)) +\n  geom_col(aes(x = diff_pp, fill = leans), width = 0.55) +\n  geom_errorbar(aes(xmin = low, xmax = high), width = 0.25, colour = INK, orientation = \"y\") +\n  geom_vline(xintercept = 0, colour = INK_SOFT) +\n  geom_text(\n    aes(x = if_else(diff_pp &gt; 0, high + 0.3, low - 0.3), label = sprintf(\"%+.1f\", diff_pp),\n        hjust = if_else(diff_pp &gt; 0, 0, 1)),\n    size = 3.4, colour = INK\n  ) +\n  scale_fill_manual(\n    values = REPORT_COLORS[c(\"Day\", \"Night\")],\n    labels = c(Day = \"Larger share in the day\", Night = \"Larger share at night\")\n  ) +\n  scale_x_continuous(limits = c(-5, 10), breaks = seq(-4, 10, by = 2)) +\n  labs(title = \"Night share minus day share, with 95% interval\",\n       x = \"Difference (percentage points)\", y = NULL) +\n  theme_report() +\n  theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = GRID, linewidth = 0.4))\n\nggsave(here(\"figures\", \"calls_types_difference.png\"), fig_diff, width = 8, height = 4.6, dpi = 200)\nfig_diff\n\n\n\n\n\n\n\n\nFigure 2: Night share minus day share for the 10 most common call types. The black bars are 95% bootstrap intervals.\n\n\n\n\n\nWhat changes between day and night\n\nNoise Disturbance changes the most. It is under 1% of daytime calls and about 8.6% of night calls, roughly ten times the share.\nAudible Alarm and Traffic Stop also take a clearly larger share at night (about +3.8 and +2.8 points). Traffic stops are started by officers, so this shows when officers make stops.\nSecurity Check, Parking Violation, Theft and Advice take a larger share in the day (between about -1.5 and -2.8 points).\nDisturbance, Wireless 911 and Welfare Check change little (less than 1 point each).\n\nNone of the ten intervals includes zero. The intervals only describe random variation from one day to the next. They do not cover slower changes from year to year, which I check next. Some differences are also small in practical terms, such as +0.5 points for Disturbance.\n\nShares and actual numbers\nA share can fall at night simply because other types (noise, alarms) take up more of the night. To see what happens in actual numbers, the table shows the average number of calls per calendar day in the 12 day hours and in the 12 night hours.\n\n\nShow code\nn_days &lt;- n_distinct(calls$date)\n\nper_day &lt;- shares |&gt;\n  transmute(\n    call_label,\n    day_calls_per_day = day_n / n_days,\n    night_calls_per_day = night_n / n_days,\n    night_to_day = night_calls_per_day / day_calls_per_day\n  )\n\nwrite_csv(per_day, here(\"results\", \"calls_types_per_day.csv\"))\nkable(per_day, digits = 2)\n\n\n\n\n\n\n\n\n\n\n\ncall_label\nday_calls_per_day\nnight_calls_per_day\nnight_to_day\n\n\n\n\nSecurity Check\n11.57\n5.38\n0.46\n\n\nDisturbance\n8.91\n5.86\n0.66\n\n\nTraffic Stop\n5.63\n5.28\n0.94\n\n\nAudible Alarm\n4.82\n5.48\n1.14\n\n\nWelfare Check\n5.23\n2.82\n0.54\n\n\nWireless 911\n4.58\n3.08\n0.67\n\n\nTheft\n4.77\n1.75\n0.37\n\n\nNoise Disturbance\n0.88\n5.52\n6.29\n\n\nParking Violation\n4.48\n1.02\n0.23\n\n\nAdvice\n3.95\n1.47\n0.37\n\n\nAll other types\n48.59\n26.77\n0.55\n\n\n\n\n\nIn actual numbers, only Noise Disturbance (about 0.9 calls per day in the day hours, 5.5 in the night hours) and Audible Alarm (4.8 and 5.5) have more calls at night. Traffic Stop is almost level (5.6 and 5.3). Every other type has fewer calls at night. Theft, for example, drops from about 4.8 to 1.7 calls per day, so its lower night share is a real drop and not only an effect of the other types growing.\n\n\nIs the difference the same in every year?\n\n\nShow code\nby_year &lt;- calls |&gt;\n  mutate(year = year(date)) |&gt;\n  group_split(year) |&gt;\n  map(\\(one_year) {\n    type_shares(one_year, top_types) |&gt;\n      transmute(call_label, year = one_year$year[1], diff_pp)\n  }) |&gt;\n  bind_rows() |&gt;\n  pivot_wider(names_from = year, values_from = diff_pp)\n\nyear_columns &lt;- as.matrix(by_year[, -1])\nby_year &lt;- by_year |&gt;\n  mutate(same_direction_every_year = apply(sign(year_columns), 1, \\(signs) n_distinct(signs) == 1))\n\nwrite_csv(by_year, here(\"results\", \"calls_types_by_year.csv\"))\nkable(by_year, digits = 2)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ncall_label\n2021\n2022\n2023\n2024\n2025\n2026\nsame_direction_every_year\n\n\n\n\nSecurity Check\n-5.40\n-4.00\n-2.61\n-0.88\n-1.82\n-2.38\nTRUE\n\n\nDisturbance\n0.47\n0.68\n0.75\n0.14\n-0.08\n1.12\nFALSE\n\n\nTraffic Stop\n3.36\n3.90\n1.41\n2.81\n3.56\n1.06\nTRUE\n\n\nAudible Alarm\n3.93\n3.64\n4.39\n4.14\n3.83\n2.96\nTRUE\n\n\nWelfare Check\n-0.36\n-0.33\n-0.68\n-1.15\n-0.98\n-0.57\nTRUE\n\n\nWireless 911\n-0.12\n0.47\n0.16\n0.55\n0.51\n0.56\nFALSE\n\n\nTheft\n-1.91\n-1.69\n-1.77\n-1.89\n-1.86\n-2.41\nTRUE\n\n\nNoise Disturbance\n8.79\n8.31\n7.30\n6.40\n7.16\n8.59\nTRUE\n\n\nParking Violation\n-2.04\n-2.87\n-3.32\n-2.67\n-2.65\n-2.99\nTRUE\n\n\nAdvice\n-1.12\n-2.10\n-1.76\n-1.18\n-1.27\n-1.84\nTRUE\n\n\nAll other types\n-5.59\n-6.03\n-3.86\n-6.28\n-6.40\n-4.08\nTRUE\n\n\n\n\n\nThe table shows night share minus day share for each year (2026 is January to October).\n\nEight of the ten types keep the same direction in all six years: Noise Disturbance, Audible Alarm and Traffic Stop are always higher at night; Security Check, Parking Violation, Theft, Advice and Welfare Check are always higher in the day.\nDisturbance and Wireless 911 change sign in one year each. Their differences are small and not stable, so I treat them as “about the same in both periods”.\nThe sizes move from year to year. Security Check goes from -5.4 points in 2021 to -0.9 in 2024, and Traffic Stop from +3.9 in 2022 to +1.1 in 2026. Both are officer-initiated, so this probably reflects changes in police activity. Noise Disturbance stays between +6.4 and +8.8.\n\n\n\nA test of independence\nA chi-square test asks whether call type (the 10 types plus “all other types”) and period (day or night) are independent. Cramér’s V turns the chi-square value into a number between 0 (no link) and 1 (perfect link) that does not grow with the sample size.\n\n\nShow code\ncount_table &lt;- as.matrix(shares[, c(\"day_n\", \"night_n\")])\nrownames(count_table) &lt;- shares$call_label\n\nindependence_test &lt;- chisq.test(count_table)\nindependence_test\n\n\n\n    Pearson's Chi-squared test\n\ndata:  count_table\nX-squared = 20937, df = 10, p-value &lt; 2.2e-16\n\n\nShow code\nv &lt;- cramers_v(count_table)\ncat(\"Cramér's V =\", round(v, 2), \"\\n\")\n\n\nCramér's V = 0.24 \n\n\nShow code\ntibble(\n  item = c(\"chi_square\", \"dof\", \"p_value\", \"cramers_v\"),\n  value = c(\n    round(independence_test$statistic, 1), independence_test$parameter,\n    format.pval(independence_test$p.value), round(v, 4)\n  )\n) |&gt;\n  write_csv(here(\"results\", \"calls_types_chi_square.csv\"))\n\n\nThe test clearly rejects independence. As in RQ1, the p-value should not be read literally: calls are not fully independent of each other and the sample is very large. Cramér’s V of about 0.24 is the more useful number. By the usual rule of thumb (0.1 small, 0.3 medium) the link between call type and period is small to medium. The mix of calls changes at night, but day and night are not two completely different worlds. The value also depends on how the types are grouped (here: ten types plus “all other types”).",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "3. Call types, day and night"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_03_day_night.html#which-types-lean-most-towards-night-or-day",
+    "href": "calls/analysis/calls_03_day_night.html#which-types-lean-most-towards-night-or-day",
+    "title": "RQ2: How do the most common call types differ between day and night?",
+    "section": "3. Which types lean most towards night or day?",
+    "text": "3. Which types lean most towards night or day?\nThe top 10 is a short list. Here I look at every call type with at least 1,000 calls and ask: what percent of this type’s calls happen at night? Over all calls the answer is about 38%. A type far above that leans towards the night, and a type far below it leans towards the day.\n\n\nShow code\nmin_calls &lt;- 1000\nnight_share_all &lt;- 100 * mean(calls$period == \"Night\")\n\nby_type &lt;- calls |&gt;\n  group_by(call_label) |&gt;\n  summarise(calls = n(), night_percent = 100 * mean(period == \"Night\")) |&gt;\n  filter(calls &gt;= min_calls) |&gt;\n  arrange(night_percent)\n\nwrite_csv(by_type, here(\"results\", \"calls_types_night_percent.csv\"))\n\ncat(nrow(by_type), \"call types have at least\", format(min_calls, big.mark = \",\"), \"calls\\n\")\n\n\n49 call types have at least 1,000 calls\n\n\nShow code\ncat(\"Overall,\", round(night_share_all, 1), \"% of calls happen at night\\n\")\n\n\nOverall, 38.4 % of calls happen at night\n\n\nShow code\nextremes &lt;- bind_rows(slice_head(by_type, n = 8), slice_tail(by_type, n = 8))\nkable(extremes, digits = 1, format.args = list(big.mark = \",\"))\n\n\n\n\n\ncall_label\ncalls\nnight_percent\n\n\n\n\nTransportation\n1,796\n8.3\n\n\nAbandoned Vehicle\n3,289\n9.2\n\n\nPC Violation\n3,460\n17.9\n\n\nParking Violation\n11,720\n18.6\n\n\nIdentity Theft\n1,648\n18.8\n\n\nFound Property\n2,648\n20.2\n\n\nLost Property\n1,047\n20.8\n\n\nStolen Vehicle\n6,184\n23.1\n\n\nTraffic Stop\n23,242\n48.4\n\n\nUnknown Injuries\n1,212\n48.4\n\n\nFamily Disturbance\n4,192\n49.9\n\n\nAudible Alarm\n21,939\n53.2\n\n\nSusp. Circ.\n10,780\n53.8\n\n\nSuspicoius Vehicle\n2,354\n72.4\n\n\nNoise Disturbance\n13,617\n86.3\n\n\nLoud Report\n1,225\n86.7\n\n\n\n\n\n\n\nShow code\nfig_lean &lt;- extremes |&gt;\n  mutate(\n    type_label = paste0(call_label, \" (\", format(calls, big.mark = \",\", trim = TRUE), \")\"),\n    type_label = fct_reorder(type_label, night_percent),\n    leans = if_else(night_percent &gt; night_share_all, \"Night\", \"Day\")\n  ) |&gt;\n  ggplot(aes(y = type_label, colour = leans)) +\n  geom_segment(aes(x = night_share_all, xend = night_percent, yend = type_label), linewidth = 1) +\n  geom_point(aes(x = night_percent), size = 3) +\n  geom_vline(xintercept = night_share_all, colour = INK_SOFT) +\n  geom_text(\n    aes(x = if_else(leans == \"Night\", night_percent + 2, night_percent - 2),\n        label = paste0(round(night_percent), \"%\"), hjust = if_else(leans == \"Night\", 0, 1)),\n    size = 3.4, colour = INK\n  ) +\n  annotate(\"text\", x = night_share_all + 1.5, y = 4.5, hjust = 0, size = 3.4, colour = INK_SOFT,\n           lineheight = 0.95, label = paste0(\"All calls:\\n\", round(night_share_all), \"% at night\")) +\n  scale_colour_manual(values = REPORT_COLORS[c(\"Day\", \"Night\")], guide = \"none\") +\n  scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, by = 20)) +\n  labs(title = \"The 8 most day-leaning and 8 most night-leaning call types\",\n       x = \"Percent of this type's calls made at night (6 pm - 6 am)\", y = NULL) +\n  theme_report() +\n  theme(panel.grid.major.y = element_blank(), panel.grid.major.x = element_line(colour = GRID, linewidth = 0.4))\n\nggsave(here(\"figures\", \"calls_types_night_percent.png\"), fig_lean, width = 8, height = 5.6, dpi = 200)\nfig_lean\n\n\n\n\n\n\n\n\nFigure 3: Percent of calls made at night, for the 8 most day-leaning and 8 most night-leaning call types with at least 1,000 calls.\n\n\n\n\n\nNames are as BPD writes them, including the spelling “Suspicoius Vehicle”. The number in brackets is the number of calls of that type.\n\nNight-leaning types are mostly about noise and things that look suspicious: Loud Report and Noise Disturbance (about 86-87% at night), then “Suspicoius Vehicle” (72%), Susp. Circ. and Audible Alarm (both about 53-54%). Family Disturbance, Unknown Injuries and Traffic Stop are close to half (48-50%). Traffic Stop is officer-initiated.\nThe data has two suspicious-vehicle types with different codes: “Suspicoius Vehicle” (code 1196, 72% at night) and Susp. Vehicle (code SUSVEH, 45% at night). I do not know how BPD decides between them, so I keep them apart and do not read much into the 72%.\nDay-leaning types are mostly routine tasks and reports: Transportation, Abandoned Vehicle, PC Violation, Parking Violation, Identity Theft, Found Property, Lost Property and Stolen Vehicle. Less than a quarter of each of these happen at night.\n\nSeveral day-leaning types are reports of something found out later (a stolen car, identity theft, lost property). The time of the call is when the person reported it, which is usually in the daytime. It does not show when the event happened.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "3. Call types, day and night"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_03_day_night.html#answer-to-rq2",
+    "href": "calls/analysis/calls_03_day_night.html#answer-to-rq2",
+    "title": "RQ2: How do the most common call types differ between day and night?",
+    "section": "Answer to RQ2",
+    "text": "Answer to RQ2\nThe most common call types are not the same in the day and at night.\n\nNight has far more noise and alarm calls. Noise Disturbance goes from under 1% of daytime calls to about 8.6% of night calls, and Audible Alarm from 4.7% to 8.5% (13% between midnight and 6 am). These are the only two of the ten types with more calls at night in actual numbers. Both results hold in every year and for public calls alone (see calls_04_robustness.qmd).\nTheft and Advice are daytime types. Their share and their actual number both fall at night, in every year and for public calls alone.\nOfficer-initiated types follow police activity. Traffic Stop takes a larger share at night (5.4% to 8.2%), Security Check and Parking Violation a larger share in the day. These show when officers do these tasks, and their size changes a lot from year to year.\nDisturbance and Wireless 911 do not depend on the clock. Their differences are under half a point and change sign between years.\nOverall the link between call type and period is small to medium (Cramér’s V about 0.24). The direction of each difference stays the same under three definitions of night (checked in calls_04_robustness.qmd).",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "3. Call types, day and night"
+    ]
+  },
+  {
+    "objectID": "calls/analysis/calls_03_day_night.html#limits",
+    "href": "calls/analysis/calls_03_day_night.html#limits",
+    "title": "RQ2: How do the most common call types differ between day and night?",
+    "section": "Limits",
+    "text": "Limits\n\nA call type is the label given by dispatch when the call comes in. It can be wrong or incomplete, and it is not a confirmed crime.\nThe time is when the call was created. For reports made after the fact (theft, stolen vehicle, identity theft), people tend to report in the daytime even if the event happened at night.\nOfficer-initiated types (Security Check, Traffic Stop) reflect when officers do those tasks. calls_04_robustness.qmd removes them.\nI mostly compare shares. A type with a higher share at night can still have fewer calls at night in actual numbers, because the night has fewer calls overall. Section 2 gives the actual numbers for the top 10.\nThe bootstrap intervals describe day-to-day variation only. The yearly table shows that some differences also drift over the years.",
+    "crumbs": [
+      "Main Narrative",
+      "Calls for Service (Xiaoyang Yan)",
+      "3. Call types, day and night"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/01_data_audit.html",
+    "href": "crime/analysis/01_data_audit.html",
+    "title": "Crime 1: Data provenance, units, and audit",
+    "section": "",
+    "text": "This notebook is the first executable stage. It reads the fixed official snapshot, validates case-level identifiers and category mappings, and writes the case-level intermediate data used by both research questions.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "1. Data audit"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/01_data_audit.html#source-and-observation-unit",
+    "href": "crime/analysis/01_data_audit.html#source-and-observation-unit",
+    "title": "Crime 1: Data provenance, units, and audit",
+    "section": "Source and observation unit",
+    "text": "Source and observation unit\nThe source is Berkeley PD Cases 2016 to Current, downloaded on December 9, 2026. A raw row can represent one statute attached to a case. The unit of analysis is one Case Number, with date/type/location agreement required before collapse. Missing identifiers, invalid dates, conflicting case attributes, and unmapped incident labels stop the pipeline rather than being silently dropped.\nThe full metadata, lossless snapshot and category decisions are preserved in data/. Naive occurrence timestamps are treated as local Berkeley calendar dates. No timezone shift is applied. SHA-256 verification is run by the Makefile before execution.\n\nsource(\"scripts/01_clean.R\")",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "1. Data audit"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/01_data_audit.html#selection-flow",
+    "href": "crime/analysis/01_data_audit.html#selection-flow",
+    "title": "Crime 1: Data provenance, units, and audit",
+    "section": "Selection flow",
+    "text": "Selection flow\nCounts below explicitly distinguish statute rows from cases. The temporal analysis includes the 27 incident labels listed in the mapping. The spatial question uses a narrower, eight-label theft/burglary/vehicle-theft subset.\n\nshow_table(\"tables/audit_flow.csv\", 0)\n\n\n\n\n\n\n\n\n\n\nstep\nn\nunit\nnotes\n\n\n\n\nraw_statute_rows\n152001\nrows\nRows may represent separate statutes for the same case.\n\n\nunique_cases_all_dates\n110998\ncases\nOne row per case; within-case identifying fields checked for agreement.\n\n\nmain_window_all_cases\n102364\ncases\n2016-01-01 through 2025-12-31; records in all months do not prove complete reporting.\n\n\nselected_crime_main_window\n91345\ncases\nIncluded according to the versioned category mapping.\n\n\nspatial_category_cases_main_window\n58909\ncases\nFour selected property-crime groups; not all possible property offences.\n\n\nspatial_cases_with_reported_zip\n58909\ncases\nAll non-missing reported ZIP labels retained; no municipal-boundary claim.\n\n\nspatial_cases_missing_zip\n0\ncases\nExcluded from spatial denominators only, retained in temporal analysis.\n\n\ncases_in_2026_audit_only\n8634\ncases\nExcluded from all period comparisons; latest year may be incomplete.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "1. Data audit"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/01_data_audit.html#coverage-and-missingness",
+    "href": "crime/analysis/01_data_audit.html#coverage-and-missingness",
+    "title": "Crime 1: Data provenance, units, and audit",
+    "section": "Coverage and missingness",
+    "text": "Coverage and missingness\nThe principal window is 2016 through 2025. The partial 2026 data remain in this audit only. A record-free calendar month triggers an error. Months with records are not proof of complete reporting.\n\nshow_table(\"tables/audit_year.csv\", 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nyear\nall_cases\nselected_crime_cases\nspatial_category_cases\nmonths_with_records\nfirst_date\nlast_date\nmissing_zip_cases\nmissing_block_cases\nraw_statute_rows\nstatute_rows_per_case\nmain_analysis_year\n\n\n\n\n2016\n10542\n9446\n5438\n12\n2016-01-01\n2016-12-31\n0\n199\n14346\n1.361\nTRUE\n\n\n2017\n11382\n10123\n6075\n12\n2017-01-01\n2017-12-31\n0\n219\n15439\n1.356\nTRUE\n\n\n2018\n9208\n8378\n5398\n12\n2018-01-01\n2018-12-31\n0\n160\n12326\n1.339\nTRUE\n\n\n2019\n10530\n9610\n6338\n12\n2019-01-01\n2019-12-31\n0\n152\n14535\n1.380\nTRUE\n\n\n2020\n9281\n8443\n5622\n12\n2020-01-01\n2020-12-31\n0\n116\n12730\n1.372\nTRUE\n\n\n2021\n9214\n8327\n5676\n12\n2021-01-01\n2021-12-31\n0\n148\n12533\n1.360\nTRUE\n\n\n2022\n10940\n9692\n6439\n12\n2022-01-01\n2022-12-31\n0\n222\n15225\n1.392\nTRUE\n\n\n2023\n11662\n10366\n6989\n12\n2023-01-01\n2023-12-31\n0\n154\n16111\n1.381\nTRUE\n\n\n2024\n10335\n9030\n6064\n12\n2024-01-01\n2024-12-31\n0\n269\n13674\n1.323\nTRUE\n\n\n2025\n9270\n7930\n4870\n12\n2025-01-01\n2025-12-31\n0\n302\n12960\n1.398\nTRUE\n\n\n2026\n8634\n7319\n4514\n12\n2026-01-01\n2026-12-07\n0\n257\n12122\n1.404\nFALSE",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "1. Data audit"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/01_data_audit.html#category-decisions",
+    "href": "crime/analysis/01_data_audit.html#category-decisions",
+    "title": "Crime 1: Data provenance, units, and audit",
+    "section": "Category decisions",
+    "text": "Category decisions\nThe three crime families are analytical groupings, not official UCR/NIBRS definitions. Generic disturbances, missing-person and recovery records, administrative events, and unspecified traffic/municipal violations are excluded. The original incident labels and rationales are retained so a reader can change and rerun the definition.\n\nknitr::kable(read_csv(\"data/category_mapping.csv\", show_col_types = FALSE), caption = \"Explicit inclusion and grouping decisions\")\n\n\nExplicit inclusion and grouping decisions\n\n\n\n\n\n\n\n\n\n\nincident_type\ninclude_crime\ncrime_family\ninclude_spatial\nspatial_group\nrationale\n\n\n\n\n2nd Response\nFALSE\nExcluded\nFALSE\nNA\nAmbiguous response label; no specific crime identified.\n\n\nAlcohol Related Offense\nTRUE\nOther selected offenses\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nArson\nTRUE\nProperty-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nAssault/Battery Felony\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nAssault/Battery Misdemeanor\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nBrandishing a weapon\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nBurglary Auto\nTRUE\nProperty-related\nTRUE\nVehicle break-ins\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nBurglary Commercial\nTRUE\nProperty-related\nTRUE\nBuilding burglary\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nBurglary Residential\nTRUE\nProperty-related\nTRUE\nBuilding burglary\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nChild Abuse\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nCity Incident Documentation\nFALSE\nExcluded\nFALSE\nNA\nAdministrative documentation label.\n\n\nDeath Investigation\nFALSE\nExcluded\nFALSE\nNA\nInvestigation does not by itself identify a crime.\n\n\nDisturbance\nFALSE\nExcluded\nFALSE\nNA\nBroad call/event label without a specific criminal offense.\n\n\nDisturbance - Noise\nFALSE\nExcluded\nFALSE\nNA\nBroad disturbance label; offense status is not established.\n\n\nDomestic violence\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nDriving under the influence\nFALSE\nExcluded\nFALSE\nNA\nTraffic enforcement category outside this selected-crime scope.\n\n\nFraud/Forgery\nTRUE\nProperty-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nGun/Weapon\nTRUE\nOther selected offenses\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nHomicide\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nIdentity Theft\nTRUE\nProperty-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nKidnapping\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nMissing Adult\nFALSE\nExcluded\nFALSE\nNA\nMissing-person record, not a specified crime.\n\n\nMissing Junvenile\nFALSE\nExcluded\nFALSE\nNA\nMissing-person record, not a specified crime; source spelling retained.\n\n\nMunicipal Code Offense\nFALSE\nExcluded\nFALSE\nNA\nUnspecified municipal-code violation; excluded from selected-crime definition.\n\n\nNarcotics Violation\nTRUE\nOther selected offenses\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nOutside Agency Report\nFALSE\nExcluded\nFALSE\nNA\nOutside-agency documentation; unclear occurrence jurisdiction.\n\n\nProperty Control\nFALSE\nExcluded\nFALSE\nNA\nAdministrative property record.\n\n\nProstitution, gambling, etc.\nTRUE\nOther selected offenses\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nRobbery\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nRunaway Juvenile (601 W&I)\nFALSE\nExcluded\nFALSE\nNA\nStatus/event record, not a selected crime category.\n\n\nSexual Assault Felony\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nSexual Assault Juvenile\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nSexual Assault Misdemeanor\nTRUE\nViolence-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nTheft Felony (over $950)\nTRUE\nProperty-related\nTRUE\nOther theft\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nTheft Misdemeanor (Under $950)\nTRUE\nProperty-related\nTRUE\nOther theft\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nTheft from Auto\nTRUE\nProperty-related\nTRUE\nVehicle break-ins\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nTheft from Person\nTRUE\nProperty-related\nTRUE\nOther theft\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nVandalism\nTRUE\nProperty-related\nFALSE\nNA\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.\n\n\nVehicle Code Violation\nFALSE\nExcluded\nFALSE\nNA\nUnspecified traffic/code violation outside selected scope.\n\n\nVehicle Recovered\nFALSE\nExcluded\nFALSE\nNA\nRecovery event, not a new theft incident.\n\n\nVehicle Stolen\nTRUE\nProperty-related\nTRUE\nVehicle theft\nAnalytical grouping based on the published incident label; not a UCR/NIBRS or legal classification.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "1. Data audit"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/01_data_audit.html#geography",
+    "href": "crime/analysis/01_data_audit.html#geography",
+    "title": "Crime 1: Data provenance, units, and audit",
+    "section": "Geography",
+    "text": "Geography\nEvery nonmissing reported ZIP label is retained in the primary spatial analysis. All source City labels read BERKELEY; this does not independently verify the ZIP or municipal boundary. Block-address missingness is reported but does not exclude a record with a usable ZIP. No exact address is inferred, geocoded, or displayed.\n\nread_csv(\"tables/geographic_audit.csv\", show_col_types = FALSE) |&gt;\n  filter(main_analysis_year) |&gt;\n  group_by(zip) |&gt;\n  summarise(all_cases = sum(all_cases), selected_spatial_cases = sum(spatial_category_cases), .groups = \"drop\") |&gt;\n  arrange(desc(selected_spatial_cases)) |&gt;\n  knitr::kable()\n\n\n\n\nzip\nall_cases\nselected_spatial_cases\n\n\n\n\n94704\n28012\n15005\n\n\n94710\n19008\n12300\n\n\n94703\n18328\n9759\n\n\n94702\n13886\n7292\n\n\n94705\n9009\n5656\n\n\n94709\n6441\n3982\n\n\n94707\n3598\n2255\n\n\n94708\n3233\n2177\n\n\n94706\n723\n402\n\n\n94618\n60\n48\n\n\n94720\n30\n20\n\n\n94609\n33\n12\n\n\n94701\n1\n1\n\n\n94608\n1\n0\n\n\n94612\n1\n0",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "1. Data audit"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/01_data_audit.html#limits-of-this-audit",
+    "href": "crime/analysis/01_data_audit.html#limits-of-this-audit",
+    "title": "Crime 1: Data provenance, units, and audit",
+    "section": "Limits of this audit",
+    "text": "Limits of this audit\nThe City’s data page explicitly cautions against comparisons over time and does not guarantee completeness or accuracy. This audit establishes internal consistency in one snapshot; it cannot establish unchanged reporting, enforcement, or offense definitions. The downstream analysis is therefore a descriptive comparison of selected records, not a validated series of historical crime incidence.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "1. Data audit"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/03_spatial_patterns.html",
+    "href": "crime/analysis/03_spatial_patterns.html",
+    "title": "Crime 3: Reported ZIP concentration and hotspot persistence",
+    "section": "",
+    "text": "Where are selected theft, burglary and vehicle-theft cases concentrated across reported ZIP labels, and do areas that were prominent in 2016-2019 remain prominent later? The eight mapped incident types form four groups: vehicle break-ins, vehicle theft, building burglary and other theft. This subset is narrower than all property-related records in the temporal analysis.\n\nsource(\"RQ2_space/crime_rq2.R\")",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "3. Spatial patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/03_spatial_patterns.html#research-question-and-selected-categories",
+    "href": "crime/analysis/03_spatial_patterns.html#research-question-and-selected-categories",
+    "title": "Crime 3: Reported ZIP concentration and hotspot persistence",
+    "section": "",
+    "text": "Where are selected theft, burglary and vehicle-theft cases concentrated across reported ZIP labels, and do areas that were prominent in 2016-2019 remain prominent later? The eight mapped incident types form four groups: vehicle break-ins, vehicle theft, building burglary and other theft. This subset is narrower than all property-related records in the temporal analysis.\n\nsource(\"RQ2_space/crime_rq2.R\")",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "3. Spatial patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/03_spatial_patterns.html#concentration-across-labels",
+    "href": "crime/analysis/03_spatial_patterns.html#concentration-across-labels",
+    "title": "Crime 3: Reported ZIP concentration and hotspot persistence",
+    "section": "Concentration across labels",
+    "text": "Concentration across labels\nAll nonmissing ZIP labels are retained, including low-frequency or unusual labels. These labels are not validated municipal polygons. Counts are not area densities or per-capita risks. Shares refer only to selected cases with usable ZIP labels.\n\n\n\nSelected case shares by ZIP and period.\n\n\n\nshow_table(\"tables/zip_period.csv\", 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nperiod\nzip\nn\nmonthly_mean\nshare\nrank\nbaseline_hotspot\nmonths\n\n\n\n\n2016-2019\n94704\n6485\n135.104\n0.279\n1\nTRUE\n48\n\n\n2016-2019\n94710\n5334\n111.125\n0.229\n2\nTRUE\n48\n\n\n2016-2019\n94703\n3294\n68.625\n0.142\n3\nTRUE\n48\n\n\n2016-2019\n94702\n2537\n52.854\n0.109\n4\nFALSE\n48\n\n\n2016-2019\n94705\n2046\n42.625\n0.088\n5\nFALSE\n48\n\n\n2016-2019\n94709\n1654\n34.458\n0.071\n6\nFALSE\n48\n\n\n2016-2019\n94707\n861\n17.938\n0.037\n7\nFALSE\n48\n\n\n2016-2019\n94708\n852\n17.750\n0.037\n8\nFALSE\n48\n\n\n2016-2019\n94706\n158\n3.292\n0.007\n9\nFALSE\n48\n\n\n2016-2019\n94618\n13\n0.271\n0.001\n10\nFALSE\n48\n\n\n2016-2019\n94720\n8\n0.167\n0.000\n11\nFALSE\n48\n\n\n2016-2019\n94609\n6\n0.125\n0.000\n12\nFALSE\n48\n\n\n2016-2019\n94701\n1\n0.021\n0.000\n13\nFALSE\n48\n\n\n2016-2019\n94608\n0\n0.000\n0.000\n14\nFALSE\n48\n\n\n2016-2019\n94612\n0\n0.000\n0.000\n15\nFALSE\n48\n\n\n2020-2021\n94704\n2500\n104.167\n0.221\n1\nTRUE\n24\n\n\n2020-2021\n94703\n2269\n94.542\n0.201\n2\nTRUE\n24\n\n\n2020-2021\n94710\n2150\n89.583\n0.190\n3\nTRUE\n24\n\n\n2020-2021\n94702\n1492\n62.167\n0.132\n4\nFALSE\n24\n\n\n2020-2021\n94705\n1018\n42.417\n0.090\n5\nFALSE\n24\n\n\n2020-2021\n94709\n795\n33.125\n0.070\n6\nFALSE\n24\n\n\n2020-2021\n94707\n493\n20.542\n0.044\n7\nFALSE\n24\n\n\n2020-2021\n94708\n458\n19.083\n0.041\n8\nFALSE\n24\n\n\n2020-2021\n94706\n111\n4.625\n0.010\n9\nFALSE\n24\n\n\n2020-2021\n94618\n6\n0.250\n0.001\n10\nFALSE\n24\n\n\n2020-2021\n94609\n3\n0.125\n0.000\n11\nFALSE\n24\n\n\n2020-2021\n94720\n3\n0.125\n0.000\n12\nFALSE\n24\n\n\n2020-2021\n94608\n0\n0.000\n0.000\n13\nFALSE\n24\n\n\n2020-2021\n94612\n0\n0.000\n0.000\n14\nFALSE\n24\n\n\n2020-2021\n94701\n0\n0.000\n0.000\n15\nFALSE\n24\n\n\n2022-2025\n94704\n6020\n125.417\n0.247\n1\nTRUE\n48\n\n\n2022-2025\n94710\n4816\n100.333\n0.198\n2\nTRUE\n48\n\n\n2022-2025\n94703\n4196\n87.417\n0.172\n3\nTRUE\n48\n\n\n2022-2025\n94702\n3263\n67.979\n0.134\n4\nFALSE\n48\n\n\n2022-2025\n94705\n2592\n54.000\n0.106\n5\nFALSE\n48\n\n\n2022-2025\n94709\n1533\n31.938\n0.063\n6\nFALSE\n48\n\n\n2022-2025\n94707\n901\n18.771\n0.037\n7\nFALSE\n48\n\n\n2022-2025\n94708\n867\n18.062\n0.036\n8\nFALSE\n48\n\n\n2022-2025\n94706\n133\n2.771\n0.005\n9\nFALSE\n48\n\n\n2022-2025\n94618\n29\n0.604\n0.001\n10\nFALSE\n48\n\n\n2022-2025\n94720\n9\n0.188\n0.000\n11\nFALSE\n48\n\n\n2022-2025\n94609\n3\n0.062\n0.000\n12\nFALSE\n48\n\n\n2022-2025\n94608\n0\n0.000\n0.000\n13\nFALSE\n48\n\n\n2022-2025\n94612\n0\n0.000\n0.000\n14\nFALSE\n48\n\n\n2022-2025\n94701\n0\n0.000\n0.000\n15\nFALSE\n48",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "3. Spatial patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/03_spatial_patterns.html#category-differences",
+    "href": "crime/analysis/03_spatial_patterns.html#category-differences",
+    "title": "Crime 3: Reported ZIP concentration and hotspot persistence",
+    "section": "Category differences",
+    "text": "Category differences\nThe table below lets the reader compare spatial distributions of vehicle break-ins, vehicle theft, building burglary and other theft. Each type has its own denominator, and rare ZIP/type cells should not be overinterpreted. The displayed table shows the latest-period top three per type; the complete table is saved in tables/zip_by_type.csv.\n\nread_csv(\"tables/zip_by_type.csv\", show_col_types = FALSE) |&gt;\n  filter(period == \"2022-2025\", rank &lt;= 3) |&gt;\n  select(spatial_group, zip, n, share, rank) |&gt;\n  knitr::kable(digits = 3)\n\n\n\n\nspatial_group\nzip\nn\nshare\nrank\n\n\n\n\nBuilding burglary\n94704\n1060\n0.284\n1\n\n\nBuilding burglary\n94710\n842\n0.226\n2\n\n\nBuilding burglary\n94703\n486\n0.130\n3\n\n\nOther theft\n94704\n2742\n0.275\n1\n\n\nOther theft\n94710\n2202\n0.221\n2\n\n\nOther theft\n94703\n1690\n0.169\n3\n\n\nVehicle break-ins\n94704\n1534\n0.225\n1\n\n\nVehicle break-ins\n94703\n1224\n0.179\n2\n\n\nVehicle break-ins\n94710\n1082\n0.159\n3\n\n\nVehicle theft\n94703\n796\n0.208\n1\n\n\nVehicle theft\n94710\n690\n0.180\n2\n\n\nVehicle theft\n94704\n684\n0.179\n3",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "3. Spatial patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/03_spatial_patterns.html#persistence-without-selecting-on-future-outcomes",
+    "href": "crime/analysis/03_spatial_patterns.html#persistence-without-selecting-on-future-outcomes",
+    "title": "Crime 3: Reported ZIP concentration and hotspot persistence",
+    "section": "Persistence without selecting on future outcomes",
+    "text": "Persistence without selecting on future outcomes\nThe top-three ZIP labels are selected using only 2016-2019 counts, with ZIP label ascending as a deterministic tie-breaker. That list is frozen before evaluating later-period shares and ranks. High persistence is an empirical possibility, not a built-in condition of the selection rule.\n\n\n\nAnnual ZIP shares.\n\n\n\n\n\nLater performance of the fixed baseline hotspots.\n\n\n\nshow_table(\"tables/baseline_hotspots.csv\", 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nperiod\nzip\nn\nmonthly_mean\nshare\nrank\nbaseline_hotspot\nmonths\n\n\n\n\n2016-2019\n94704\n6485\n135.104\n0.279\n1\nTRUE\n48\n\n\n2016-2019\n94710\n5334\n111.125\n0.229\n2\nTRUE\n48\n\n\n2016-2019\n94703\n3294\n68.625\n0.142\n3\nTRUE\n48\n\n\n2020-2021\n94704\n2500\n104.167\n0.221\n1\nTRUE\n24\n\n\n2020-2021\n94710\n2150\n89.583\n0.190\n3\nTRUE\n24\n\n\n2020-2021\n94703\n2269\n94.542\n0.201\n2\nTRUE\n24\n\n\n2022-2025\n94704\n6020\n125.417\n0.247\n1\nTRUE\n48\n\n\n2022-2025\n94710\n4816\n100.333\n0.198\n2\nTRUE\n48\n\n\n2022-2025\n94703\n4196\n87.417\n0.172\n3\nTRUE\n48\n\n\n\n\nshow_table(\"tables/baseline_hotspot_combined.csv\", 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\nperiod\nn\nmonths\ndenominator_cases\nmonthly_mean\nshare\nbaseline_zips\n\n\n\n\n2016-2019\n15113\n48\n23249\n314.854\n0.650\n94704;94710;94703\n\n\n2020-2021\n6919\n24\n11298\n288.292\n0.612\n94704;94710;94703\n\n\n2022-2025\n15032\n48\n24362\n313.167\n0.617\n94704;94710;94703",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "3. Spatial patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/03_spatial_patterns.html#sensitivity-to-low-volume-labels",
+    "href": "crime/analysis/03_spatial_patterns.html#sensitivity-to-low-volume-labels",
+    "title": "Crime 3: Reported ZIP concentration and hotspot persistence",
+    "section": "Sensitivity to low-volume labels",
+    "text": "Sensitivity to low-volume labels\nThe denominator sensitivity retains only the eight ZIP labels with the largest baseline counts, while keeping the same fixed top-three labels. It asks whether small-volume labels materially change the concentration estimate. It does not establish ZIP accuracy or municipal jurisdiction.\n\n\n\nDenominator sensitivity.\n\n\n\nshow_table(\"tables/spatial_sensitivity.csv\", 3)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nperiod\nbaseline_top3_cases\ndenominator_cases\nmonths\nscope\ncandidate_zip_count\nbaseline_top3_share\nbaseline_top3_monthly_mean\ncandidate_zips\nall_reported_zip_cases\nall_reported_zip_top3_share\nexcluded_cases\nexcluded_share\nshare_difference_pp\n\n\n\n\n2016-2019\n15113\n23249\n48\nall_reported_zips\n15\n0.650\n314.854\n94608;94609;94612;94618;94701;94702;94703;94704;94705;94706;94707;94708;94709;94710;94720\n23249\n0.650\n0\n0.000\n0.000\n\n\n2020-2021\n6919\n11298\n24\nall_reported_zips\n15\n0.612\n288.292\n94608;94609;94612;94618;94701;94702;94703;94704;94705;94706;94707;94708;94709;94710;94720\n11298\n0.612\n0\n0.000\n0.000\n\n\n2022-2025\n15032\n24362\n48\nall_reported_zips\n15\n0.617\n313.167\n94608;94609;94612;94618;94701;94702;94703;94704;94705;94706;94707;94708;94709;94710;94720\n24362\n0.617\n0\n0.000\n0.000\n\n\n2016-2019\n15113\n23063\n48\nbaseline_top8_zips\n8\n0.655\n314.854\n94704;94710;94703;94702;94705;94709;94707;94708\n23249\n0.650\n186\n0.008\n0.524\n\n\n2020-2021\n6919\n11175\n24\nbaseline_top8_zips\n8\n0.619\n288.292\n94704;94710;94703;94702;94705;94709;94707;94708\n11298\n0.612\n123\n0.011\n0.674\n\n\n2022-2025\n15032\n24188\n48\nbaseline_top8_zips\n8\n0.621\n313.167\n94704;94710;94703;94702;94705;94709;94707;94708\n24362\n0.617\n174\n0.007\n0.444",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "3. Spatial patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/03_spatial_patterns.html#saved-report-inputs",
+    "href": "crime/analysis/03_spatial_patterns.html#saved-report-inputs",
+    "title": "Crime 3: Reported ZIP concentration and hotspot persistence",
+    "section": "Saved report inputs",
+    "text": "Saved report inputs\nThe following final step writes compact narrative inputs from the already-computed result tables and records the execution environment. The main report reads those saved values and figures.\n\nsource(\"scripts/04_report_values.R\")\nwriteLines(capture.output(sessionInfo()), \"tables/session_info.txt\")",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "3. Spatial patterns"
+    ]
+  },
+  {
+    "objectID": "crime/analysis/03_spatial_patterns.html#limitations",
+    "href": "crime/analysis/03_spatial_patterns.html#limitations",
+    "title": "Crime 3: Reported ZIP concentration and hotspot persistence",
+    "section": "Limitations",
+    "text": "Limitations\nA frequent ZIP label can reflect its size, commercial activity, parking, traffic and reporting as well as underlying offending. Without a denominator for people or exposure, the results are concentration measures. The records cannot support precise street-level locations, neighborhood boundary claims or causal explanations for persistence.",
+    "crumbs": [
+      "Main Narrative",
+      "Crime (Yanghong Liu)",
+      "3. Spatial patterns"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq1_stop_reason_by_race.html",
+    "href": "stops/notebooks/rq1_stop_reason_by_race.html",
+    "title": "RQ1: How do stop reasons differ by the perceived race or ethnicity of the person stopped?",
+    "section": "",
+    "text": "Data: Berkeley PD Stop Data (2024 - Current), Jan 2024 – May 2026, prepared by scripts/process_rq1_data.py. Counts are per person stopped, since perceived race is recorded for each person. Race groups with fewer than 200 people (Multiracial, Pacific Islander, Native American) are combined into “Other”.\nimport os\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom scipy.stats import chi2_contingency\n\nos.makedirs(\"../figures\", exist_ok=True)\n\ncounts = pd.read_csv(\"../data/processed/rq1_reason_by_race_counts.csv\", index_col=0)\nprops = pd.read_csv(\"../data/processed/rq1_reason_by_race_props.csv\", index_col=0)\nprops = props.sort_values(\"Traffic violation\")\ncounts = counts.loc[props.index]",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "1. Stop reason by perceived race"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq1_stop_reason_by_race.html#counts-and-percentages",
+    "href": "stops/notebooks/rq1_stop_reason_by_race.html#counts-and-percentages",
+    "title": "RQ1: How do stop reasons differ by the perceived race or ethnicity of the person stopped?",
+    "section": "Counts and percentages",
+    "text": "Counts and percentages\n\ncounts\n\n\n\n\n\n\n\n\nTraffic violation\nReasonable suspicion\nProbable cause\nOther/not recorded\n\n\nPerceivedEthnicity\n\n\n\n\n\n\n\n\nBlack/African American\n1762\n1133\n161\n281\n\n\nOther\n145\n67\n9\n20\n\n\nWhite\n2331\n823\n98\n275\n\n\nHispanic/Latine(x)\n1649\n360\n45\n68\n\n\nMiddle Eastern or South Asian\n746\n58\n19\n23\n\n\nAsian\n761\n62\n11\n24\n\n\n\n\n\n\n\n\n(props * 100).round(1)\n\n\n\n\n\n\n\n\nTraffic violation\nReasonable suspicion\nProbable cause\nOther/not recorded\n\n\nPerceivedEthnicity\n\n\n\n\n\n\n\n\nBlack/African American\n52.8\n34.0\n4.8\n8.4\n\n\nOther\n60.2\n27.8\n3.7\n8.3\n\n\nWhite\n66.1\n23.3\n2.8\n7.8\n\n\nHispanic/Latine(x)\n77.7\n17.0\n2.1\n3.2\n\n\nMiddle Eastern or South Asian\n88.2\n6.9\n2.2\n2.7\n\n\nAsian\n88.7\n7.2\n1.3\n2.8",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "1. Stop reason by perceived race"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq1_stop_reason_by_race.html#make-bar-chart",
+    "href": "stops/notebooks/rq1_stop_reason_by_race.html#make-bar-chart",
+    "title": "RQ1: How do stop reasons differ by the perceived race or ethnicity of the person stopped?",
+    "section": "Make bar chart",
+    "text": "Make bar chart\n\nax = props.plot(kind=\"barh\", stacked=True, figsize=(9, 5), colormap=\"tab20c\")\nax.set_xlabel(\"Share of people stopped\")\nax.set_ylabel(\"Perceived race/ethnicity\")\nax.set_title(\"Reason for stop by perceived race/ethnicity (BPD, 2024–2026)\")\nax.legend(title=\"Stop reason\", bbox_to_anchor=(1.02, 1), loc=\"upper left\")\nplt.tight_layout()\nplt.savefig(\"../figures/rq1_reason_by_race.png\", dpi=150)\nplt.show()",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "1. Stop reason by perceived race"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq1_stop_reason_by_race.html#chi-square-test-of-independence",
+    "href": "stops/notebooks/rq1_stop_reason_by_race.html#chi-square-test-of-independence",
+    "title": "RQ1: How do stop reasons differ by the perceived race or ethnicity of the person stopped?",
+    "section": "Chi-square test of independence",
+    "text": "Chi-square test of independence\nH0: stop reason is independent of perceived race/ethnicity.\nWith ~11,000 people almost any difference is “significant”, so the p-value alone doesn’t say how big the differences are. We use the percentages above and the standardized residuals below for that, and check that every expected count is at least 5.\n\nchi2, p, dof, expected = chi2_contingency(counts)\nn = counts.values.sum()\n\nprint(f\"chi-square = {chi2:.1f}, df = {dof}, p = {p:.2g}\")\nprint(f\"Smallest expected count = {expected.min():.1f}\")\n\nchi-square = 807.6, df = 15, p = 2e-162\nSmallest expected count = 7.6",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "1. Stop reason by perceived race"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq1_stop_reason_by_race.html#standardized-residuals",
+    "href": "stops/notebooks/rq1_stop_reason_by_race.html#standardized-residuals",
+    "title": "RQ1: How do stop reasons differ by the perceived race or ethnicity of the person stopped?",
+    "section": "Standardized residuals",
+    "text": "Standardized residuals\n(observed − expected) / √expected. Positive = more stops of that reason than independence predicts; |residual| &gt; 2 is notable.\n\nresiduals = (counts - expected) / np.sqrt(expected)\nresiduals.round(1)\n\n\n\n\n\n\n\n\nTraffic violation\nReasonable suspicion\nProbable cause\nOther/not recorded\n\n\nPerceivedEthnicity\n\n\n\n\n\n\n\n\nBlack/African American\n-10.4\n13.3\n5.5\n4.8\n\n\nOther\n-1.4\n1.6\n0.5\n1.2\n\n\nWhite\n-1.1\n0.5\n-1.2\n3.5\n\n\nHispanic/Latine(x)\n5.6\n-5.7\n-2.6\n-5.7\n\n\nMiddle Eastern or South Asian\n7.3\n-9.8\n-1.5\n-4.2\n\n\nAsian\n7.5\n-9.6\n-3.1\n-4.1\n\n\n\n\n\n\n\n\nfig, ax = plt.subplots(figsize=(9, 4.5))\nlim = np.abs(residuals.values).max()\nim = ax.imshow(residuals, cmap=\"RdBu_r\", vmin=-lim, vmax=lim, aspect=\"auto\")\nax.set_xticks(range(residuals.shape[1]))\nax.set_xticklabels(residuals.columns, rotation=0)\nax.set_yticks(range(residuals.shape[0]))\nax.set_yticklabels(residuals.index)\nfor i in range(residuals.shape[0]):\n    for j in range(residuals.shape[1]):\n        value = residuals.iloc[i, j]\n        color = \"white\" if abs(value) &gt; lim / 2 else \"black\"\n        ax.text(j, i, f\"{value:.1f}\", ha=\"center\", va=\"center\", fontsize=10, color=color)\nax.set_title(\"Standardized residuals: stop reason by perceived race/ethnicity\")\nax.set_xlabel(\"Stop reason\")\nfig.colorbar(im, ax=ax, label=\"Residual\")\nplt.tight_layout()\nplt.savefig(\"../figures/rq1_residuals.png\", dpi=150)\nplt.show()",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "1. Stop reason by perceived race"
+    ]
+  },
+  {
+    "objectID": "stops/notebooks/rq1_stop_reason_by_race.html#save-results-for-the-report",
+    "href": "stops/notebooks/rq1_stop_reason_by_race.html#save-results-for-the-report",
+    "title": "RQ1: How do stop reasons differ by the perceived race or ethnicity of the person stopped?",
+    "section": "Save results for the report",
+    "text": "Save results for the report\n\nresiduals.to_csv(\"../data/processed/rq1_std_residuals.csv\")\n\ntest_results = pd.DataFrame({\n    \"statistic\": [\"chi_square\", \"df\", \"p_value\", \"n_people\"],\n    \"value\": [chi2, dof, p, n],\n})\ntest_results.to_csv(\"../data/processed/rq1_chi_square_results.csv\", index=False)\ntest_results\n\n\n\n\n\n\n\n\nstatistic\nvalue\n\n\n\n\n0\nchi_square\n8.075951e+02\n\n\n1\ndf\n1.500000e+01\n\n\n2\np_value\n2.031949e-162\n\n\n3\nn_people\n1.093100e+04",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "1. Stop reason by perceived race"
+    ]
+  },
+  {
+    "objectID": "main narrative/main.html#overview",
+    "href": "main narrative/main.html#overview",
+    "title": "Main Narrative",
+    "section": "Overview",
+    "text": "Overview\nThis section analyzes the Berkeley Police Department’s Stop Data (2024 – Current) from the BPD Transparency Hub. It covers 10,931 people involved in 10,650 stops between January 1, 2024 and May 26, 2026. We ask two main research questions:\n\nRQ1: How do the reasons for a stop differ by the perceived race or ethnicity of the person stopped?\nRQ2: At what times of day and on which days of the week do most stops happen?",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "Stop data report"
+    ]
+  },
+  {
+    "objectID": "main narrative/main.html#the-data-and-how-it-was-collected",
+    "href": "main narrative/main.html#the-data-and-how-it-was-collected",
+    "title": "Main Narrative",
+    "section": "The data and how it was collected",
+    "text": "The data and how it was collected\n\nRows are people, not stops. A stop with three people produces three rows sharing one LEA_Record_ID. We count people for RQ1, because race is recorded per person, and stops for RQ2, because a stop happens at one time no matter how many people are involved (one_row_per_stop()).\nRace is perceived, not self-reported. PerceivedEthnicity is the officer’s perception of the person, which is the relevant quantity when studying officer decisions but may differ from how people identify themselves.\nThere is no single “reason for stop” column. The reason is spread across three fields, and each person has at most one of them filled in. We combine them into one variable (derive_stop_reason()):\n\n\n\n\nField filled in\nStop reason\nPeople\n\n\n\n\nTrafficViolationType\nTraffic violation\n7,394\n\n\nBasisOfSuspicion\nReasonable suspicion\n2,503\n\n\nProbableCause\nProbable cause\n343\n\n\nnone of the three\nOther / not recorded\n691\n\n\n\nThe “Other / not recorded” group is mostly pedestrian stops ending in warrant arrests or psychiatric holds, so it likely covers reasons such as known warrants, probation/parole checks, or welfare-related contacts.",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "Stop data report"
+    ]
+  },
+  {
+    "objectID": "main narrative/main.html#rq7-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped",
+    "href": "main narrative/main.html#rq7-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped",
+    "title": "Main Narrative",
+    "section": "RQ7: How do stop reasons differ by the perceived race or ethnicity of the person stopped?",
+    "text": "RQ7: How do stop reasons differ by the perceived race or ethnicity of the person stopped?\nGroups with fewer than 200 people (Multiracial, Pacific Islander, Native American; 241 people in total) are combined into “Other” so that every cell of the table is large enough for a chi-square test.\n\n\n\nShare of each stop reason within each perceived race/ethnicity group.\n\n\n\n\n\n\n\n\n\n\n\n\nPerceived race/ethnicity\nTraffic violation\nReasonable suspicion\nProbable cause\nOther / not recorded\n\n\n\n\nAsian\n88.7%\n7.2%\n1.3%\n2.8%\n\n\nMiddle Eastern or South Asian\n88.2%\n6.9%\n2.2%\n2.7%\n\n\nHispanic/Latine\n77.7%\n17.0%\n2.1%\n3.2%\n\n\nWhite\n66.1%\n23.3%\n2.8%\n7.8%\n\n\nOther\n60.2%\n27.8%\n3.7%\n8.3%\n\n\nBlack/African American\n52.8%\n34.0%\n4.8%\n8.4%\n\n\n\nThe mix of stop reasons differs clearly across groups. Almost nine in ten Asian and Middle Eastern/South Asian people stopped were stopped for a traffic violation. For Black people stopped, about half of stops were for traffic violations and about one in three was based on reasonable suspicion, roughly five times the rate for Asian or Middle Eastern/South Asian people.\nA chi-square test of independence rejects the hypothesis that stop reason and perceived race are independent (χ² = 807.6, df = 15, p &lt; 0.001). With almost 11,000 people, even small differences would be significant, so the size of the differences is better judged from the percentages above and the standardized residuals below, which show which cells are higher (red) or lower (blue) than independence would predict. Values beyond ±2 are notable.\n\n\n\nStandardized residuals from the chi-square test.\n\n\n\nBlack/African American: far more reasonable-suspicion stops than expected (+13.3), more probable-cause (+5.5) and other stops (+4.8), and fewer traffic stops (−10.4).\nAsian and Middle Eastern/South Asian: the opposite pattern — more traffic stops (+7.5 and +7.3) and far fewer reasonable-suspicion stops (−9.6 and −9.8).\nHispanic/Latine: more traffic stops (+5.6), fewer suspicion-based and other stops.\nWhite: close to expected, except more “Other / not recorded” stops (+3.5).",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "Stop data report"
+    ]
+  },
+  {
+    "objectID": "main narrative/main.html#rq8-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen",
+    "href": "main narrative/main.html#rq8-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen",
+    "title": "Main Narrative",
+    "section": "RQ8: At what times of day and days of the week do most stops happen?",
+    "text": "RQ8: At what times of day and days of the week do most stops happen?\nEach stop is counted once (10,650 stops). Stop times are assumed to be in local Pacific time.\n\n\n\nNumber of stops by day of week and hour of day.\n\n\n\n\n\nTotal stops by hour of day (left) and by day of week (right).\n\n\n\n\n\nDay\nStops\nShare\n\n\n\n\nMonday\n1,509\n14.2%\n\n\nTuesday\n1,811\n17.0%\n\n\nWednesday\n1,915\n18.0%\n\n\nThursday\n1,680\n15.8%\n\n\nFriday\n1,394\n13.1%\n\n\nSaturday\n1,267\n11.9%\n\n\nSunday\n1,074\n10.1%\n\n\n\n\nTime of day: stops are rare in the early morning, with the fewest at 5 a.m. (68 stops), and rise sharply from 7 a.m. The busiest hour is 1 p.m. (694 stops), and activity stays high into the late evening (about 550–600 stops per hour from 9 p.m. to midnight).\nDay of week: Tuesday through Thursday are the busiest days, led by Wednesday (18.0% of stops). Weekends are the quietest, with Sunday lowest (10.1%).\n\n\n\n\nAverage stops per hour on weekdays vs. weekends.\n\n\nWeekdays and weekends follow different daily rhythms:\n\nWeekdays have peaks at 8–9 a.m., around 1 p.m., and at 5 p.m., matching commute and daytime hours.\nWeekends stay low through the morning and midday, then rise in the evening; from 7 p.m. onward weekend activity matches or exceeds weekdays, and between midnight and 3 a.m. weekend nights have clearly more stops (about 70 vs. 46 stops at midnight).",
+    "crumbs": [
+      "Main Narrative",
+      "Stops (Sheldon Yuan)",
+      "Stop data report"
+    ]
+  },
+  {
+    "objectID": "collision/final_report_collision_analysis.html",
+    "href": "collision/final_report_collision_analysis.html",
+    "title": "Final Project Report: Collision Analysis",
+    "section": "",
+    "text": "Traffic safety is an important issue in Berkeley, especially because the city has many students, commuters, cyclists, and pedestrians. While traffic collisions can happen at any time, I was interested in whether they follow certain patterns throughout the week and across different months and years.\nOne reason I chose this topic is that looking at the total number of collisions alone may not tell the whole story. For example, a higher number of collisions on weekdays does not necessarily mean that driving on weekdays is more dangerous. It could simply be because more people are traveling to work or school. Similarly, changes in collision numbers across different years may be related to changes in traffic volume, reporting practices, or other external factors.\nFor this project, I use the Berkeley Police Department Collision Data from 2011 to 2025 to investigate two research questions:\n\nHow does the number of traffic collisions vary by day of the week in Berkeley?\nHow do traffic collision patterns vary by month and year?\n\nI use R to clean and organize the data and ggplot2 to visualize the results. Instead of replicating the statistics from the BPD Annual Report, I focus on exploring temporal patterns and comparing collision counts across different time periods.\nThrough this analysis, I hope to better understand how traffic collision patterns change over time. I also want to consider the limitations of using reported collision counts, since the data does not directly measure how many vehicles are on the road or explain why certain patterns occur.",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Collision report"
+    ]
+  },
+  {
+    "objectID": "collision/final_report_collision_analysis.html#data-source",
+    "href": "collision/final_report_collision_analysis.html#data-source",
+    "title": "Final Project Report: Collision Analysis",
+    "section": "Data Source",
+    "text": "Data Source\nThe dataset used in this analysis is the Collision Data (2011 to Current) from the Berkeley Police Department Transparency Hub. I downloaded the dataset on December 9, 2026. The original dataset contains 16,639 observations and 19 variables, including collision dates, times, locations, and injury information.\nFor my research questions, I mainly focus on the Date variable because it allows me to examine how the number of reported collisions changes across weekdays, months, and years.",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Collision report"
+    ]
+  },
+  {
+    "objectID": "collision/final_report_collision_analysis.html#data-cleaning",
+    "href": "collision/final_report_collision_analysis.html#data-cleaning",
+    "title": "Final Project Report: Collision Analysis",
+    "section": "Data Cleaning",
+    "text": "Data Cleaning\nBefore starting the analysis, I used R to check the dataset and identify missing values. I found that 101 records had missing dates, so I excluded these records because I could not determine when those collisions occurred.\nI also noticed that although the dataset is labeled as covering 2011 to the present, it contains two records dated before 2011. I decided to focus on 2011 through 2025 and exclude 2026 because the year was not complete at the time of analysis.\nAnother issue I noticed was that the original Day.of.Week variable did not match the weekdays calculated directly from the Date column. To avoid relying on an unclear weekday coding system, I calculated the weekdays again using R’s weekdays() function.\nI think these steps are important because even a small issue with date formatting or weekday coding could lead to incorrect conclusions about which days have more collisions.\nAfter data cleaning, 725 records were excluded from the original dataset, including 101 records with missing dates, 2 records dated before 2011, and 622 records from 2026. The final dataset contains 15,914 collision records from January 1, 2011, to December 31, 2025.",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Collision report"
+    ]
+  },
+  {
+    "objectID": "collision/final_report_collision_analysis.html#results",
+    "href": "collision/final_report_collision_analysis.html#results",
+    "title": "Final Project Report: Collision Analysis",
+    "section": "Results",
+    "text": "Results\nTo answer my first research question, I grouped the collision records by day of the week and calculated the total number of reported collisions for each day from 2011 to 2025.\n\n\n\nTraffic collisions by day of the week in Berkeley\n\n\nThe results show that Friday had the highest number of reported collisions, with 2,620 incidents, while Sunday had the lowest, with 1,660 incidents. Tuesday and Wednesday also had relatively high collision counts, with 2,474 and 2,465 incidents. Overall, weekdays had more reported collisions than weekends.",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Collision report"
+    ]
+  },
+  {
+    "objectID": "collision/final_report_collision_analysis.html#discussion",
+    "href": "collision/final_report_collision_analysis.html#discussion",
+    "title": "Final Project Report: Collision Analysis",
+    "section": "Discussion",
+    "text": "Discussion\nOne possible explanation for this pattern is that traffic volume may be higher on weekdays because people are traveling to work or school. Friday may also have more traffic because of commuting and weekend activities. However, these are possible explanations rather than conclusions that can be directly supported by this dataset.\nAnother important point is that a higher collision count does not necessarily mean a higher risk of being involved in a collision. Without information about the total number of vehicles traveling on each day, I cannot calculate the collision rate per vehicle.\nThis makes me realize that simply comparing the number of collisions can be useful for identifying patterns, but it does not fully explain why these differences exist.\nAnother limitation is that the number of calendar days for each weekday may differ slightly over the study period. Comparing average collisions per weekday instead of total counts could provide a more standardized comparison. However, this difference is small given the 15-year study period.",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Collision report"
+    ]
+  },
+  {
+    "objectID": "collision/final_report_collision_analysis.html#yearly-trends",
+    "href": "collision/final_report_collision_analysis.html#yearly-trends",
+    "title": "Final Project Report: Collision Analysis",
+    "section": "Yearly Trends",
+    "text": "Yearly Trends\nTo examine how traffic collisions changed over time, I first calculated the total number of reported collisions for each year from 2011 to 2025.\n\n\n\nAnnual traffic collisions in Berkeley\n\n\nThe results show that the number of reported collisions increased during several years before reaching its highest point in 2017, with 1,423 collisions. After 2017, the number generally declined, with a particularly large decrease in 2020, when only 587 collisions were recorded. The number increased again in 2021 and 2022, but remained below the levels observed in earlier years.\nOne possible explanation for the decrease in 2020 is the COVID-19 pandemic, since travel patterns may have changed during that period. However, I cannot confirm this explanation using collision data alone. Changes in traffic volume, reporting practices, or other factors may also have influenced the results.",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Collision report"
+    ]
+  },
+  {
+    "objectID": "collision/final_report_collision_analysis.html#monthly-patterns",
+    "href": "collision/final_report_collision_analysis.html#monthly-patterns",
+    "title": "Final Project Report: Collision Analysis",
+    "section": "Monthly Patterns",
+    "text": "Monthly Patterns\nNext, I compared the total number of collisions across different months to see whether there were any seasonal patterns.\n\n\n\nMonthly traffic collisions in Berkeley\n\n\nOctober had the highest total number of reported collisions, with 1,500 incidents, while February had the lowest total, with 1,218 incidents. September and November also had relatively high collision counts.\nHowever, I realized that comparing monthly totals may not be completely fair because months have different numbers of days. For example, February has fewer days than October, so it may naturally have fewer collisions.\nTo address this issue, I calculated the average number of reported collisions per calendar day for each month across 2011 to 2025.\n\n\n\nAverage daily traffic collisions by month\n\n\nAfter adjusting for the number of days, September had the highest average, with approximately 3.29 collisions per day, followed by October with approximately 3.23. January had the lowest average, with approximately 2.64 collisions per day.\nI found this comparison interesting because October had the highest total number of collisions, but September had the highest daily average. This shows how choosing a different way to measure the data can change how we interpret the results.",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Collision report"
+    ]
+  },
+  {
+    "objectID": "collision/final_report_collision_analysis.html#year-month-heatmap",
+    "href": "collision/final_report_collision_analysis.html#year-month-heatmap",
+    "title": "Final Project Report: Collision Analysis",
+    "section": "Year-Month Heatmap",
+    "text": "Year-Month Heatmap\nFinally, I created a heatmap to compare collision counts across both years and months.\n\n\n\nTraffic collisions by month and year\n\n\nThe heatmap shows that collision counts were generally higher in several years before 2019, especially around 2015 to 2018. In contrast, 2020 and 2021 had lower collision counts across many months.\nThis visualization is useful because the yearly line chart mainly shows long-term changes, while the heatmap allows me to examine whether those changes occurred consistently throughout the year.\nOverall, the results suggest that traffic collisions in Berkeley vary across both months and years. However, these patterns should be interpreted carefully because the dataset only contains reported collisions and does not directly measure traffic volume or explain the causes of these changes.",
+    "crumbs": [
+      "Main Narrative",
+      "Collisions (Jiayi Wu)",
+      "Collision report"
+    ]
+  }
+]
