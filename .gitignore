@@ -20,3 +20,8 @@ __pycache__/
 
 /.quarto/
 **/*.quarto_ipynb
+
+# Additional Python/editor outputs
+*.pyc
+.pytest_cache/
+.vscode/
