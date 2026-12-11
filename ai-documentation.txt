@@ -1,5 +1,17 @@
 AI Documentation — STAT 159 Project 3, Team 17
 
+Yanghong Liu — Crime module
+Tool: OpenAI Codex
+
+I used Codex to discuss our project plan and improve our approach based on those discussions. Codex also helped write and debug the data-cleaning and analysis code. I used it to write tests and interpret the results of the checks.
+
+Jiayi Wu - Collision Analysis
+Tool：Chatgpt-gpt6.2
+I used ChatGPT as a supporting tool during this project, mainly for debugging R code and organizing my project files. When I encountered errors, I used it to help understand the error messages and find possible solutions. I also asked for suggestions on how to organized my files.
+
+Additionally, I used ChatGPT to clarify some R functions, check my testing code, and troubleshoot Git and Quarto issues. I used it to help organize and improve parts of my written report.
+
+
 Xiaoyang Yan — Calls for Service (RQ1 and RQ2)
 
 My role
