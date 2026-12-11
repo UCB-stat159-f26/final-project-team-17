@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checked_numeric_cells": 1665,
+  "files": [
+    "period_total.csv",
+    "period_family.csv",
+    "period_incident_type.csv",
+    "temporal_sensitivity.csv",
+    "zip_period.csv",
+    "baseline_hotspots.csv",
+    "baseline_hotspot_combined.csv",
+    "spatial_sensitivity.csv",
+    "zip_year.csv",
+    "zip_by_type.csv"
+  ],
+  "tolerance": 1e-10
+}

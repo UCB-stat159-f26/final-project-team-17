@@ -1,0 +1,11 @@
+item,value
+days,2119
+calls_per_day,168.01
+calls_per_hour_overall,7
+busiest_hour,4 pm
+busiest_hour_calls,10.5
+quietest_hour,5 am
+quietest_hour_calls,2.13
+busiest_to_quietest_ratio,4.93
+percent_days_1pm_busier_than_4am,98
+percent_calls_6am_to_6pm,61.6

@@ -1,0 +1,476 @@
+---
+title: "RQ1: How does the number of calls for service vary by hour of day?"
+author: "Xiaoyang Yan"
+---
+
+This notebook uses the clean table made in `calls_01_clean.qmd`
+(January 2021 to October 2026) and looks at how many calls Berkeley police
+receive in each hour of the day.
+
+Plan:
+
+1. Count calls for every day and every hour.
+2. Average over days to get the "typical day".
+3. Check whether the pattern is the same for calls from the public and
+   calls started by officers, for weekdays and weekends, and for each year.
+
+Throughout, "9 am" means the hour from 9:00 to 9:59 in Berkeley time.
+
+```{r}
+#| label: setup
+#| message: false
+library(tidyverse)
+library(here)
+library(knitr)
+
+source(here("R", "calls.R"))
+source(here("R", "plotting.R"))
+
+dir.create(here("figures"), showWarnings = FALSE)
+dir.create(here("results"), showWarnings = FALSE)
+
+calls <- load_clean_calls(here("data", "processed", "calls_clean.csv.gz"))
+first_date <- min(calls$date)
+last_date <- max(calls$date)
+
+cat(format(nrow(calls), big.mark = ","), "calls from", format(first_date), "to", format(last_date), "\n")
+```
+
+## 1. Calls per day and hour
+
+`hourly_counts()` makes one row for every day and every hour. Hours with no
+calls are kept as zeros. This is important: at 4 am there are many days with
+zero calls, and leaving them out would make the 4 am average too high.
+
+Eleven days in the study period are not 24 hours long because the clocks change
+(daylight saving time). On those days one hour is missing or happens twice,
+so I leave them out of this notebook.
+
+```{r}
+#| label: hourly-counts
+dst_days <- dst_transition_dates(first_date, last_date)
+cat("Days left out:", paste(dst_days, collapse = ", "), "\n")
+
+counts <- hourly_counts(calls, first_date, last_date) |>
+  filter(!date %in% dst_days)
+
+cat(format(n_distinct(counts$date), big.mark = ","), "days x 24 hours,",
+    format(sum(counts$n), big.mark = ","), "calls\n")
+kable(head(counts, 5))
+```
+
+## 2. The typical day
+
+For each hour I take the average over all days. To show how sure I am
+about each average I use a **bootstrap**: I draw days at random (with
+replacement) 2,000 times and recompute the average each time. The middle 95%
+of those averages is the confidence interval. I resample whole days because
+calls on the same day are related to each other.
+
+The `p10` and `p90` columns show how much single days differ: on 10% of days
+the count was at or below `p10`, and on 10% of days it was at or above
+`p90`.
+
+```{r}
+#| label: profile
+spread <- counts |>
+  group_by(hour) |>
+  summarise(p10 = quantile(n, 0.10), p90 = quantile(n, 0.90))
+
+profile <- bootstrap_hourly_ci(counts, n_boot = 2000, seed = 159) |>
+  left_join(spread, by = "hour")
+
+profile |>
+  mutate(hour = hour_label(hour)) |>
+  write_csv(here("results", "calls_hourly_profile.csv"))
+
+profile |>
+  mutate(hour = hour_label(hour)) |>
+  kable(digits = 2)
+```
+
+```{r}
+#| label: fig-overall
+#| fig-cap: "Average number of calls in each hour of the day. The band shows the middle 80% of days."
+#| fig-width: 8
+#| fig-height: 4.4
+busiest <- profile |> slice_max(mean, n = 1)
+quietest <- profile |> slice_min(mean, n = 1)
+
+fig_overall <- ggplot(profile, aes(x = hour, y = mean)) +
+  geom_ribbon(aes(ymin = p10, ymax = p90, fill = "Middle 80% of days"), alpha = 0.15) +
+  geom_line(aes(colour = "Average"), linewidth = 1) +
+  geom_point(colour = SINGLE_COLOR, size = 1.8) +
+  annotate(
+    "text", x = busiest$hour, y = busiest$mean + 2.3, size = 3.4, colour = INK, lineheight = 0.95,
+    label = paste0("Busiest: ", hour_label(busiest$hour), "\n", round(busiest$mean, 1), " calls")
+  ) +
+  annotate(
+    "text", x = quietest$hour - 0.4, y = quietest$mean - 0.9, size = 3.4, colour = INK,
+    hjust = 1, lineheight = 0.95,
+    label = paste0("Quietest: ", hour_label(quietest$hour), "\n", round(quietest$mean, 1), " calls")
+  ) +
+  scale_colour_manual(values = c(Average = SINGLE_COLOR)) +
+  scale_fill_manual(values = c("Middle 80% of days" = SINGLE_COLOR)) +
+  scale_x_hours() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
+  labs(title = "Calls for service by hour of day, Berkeley, 2021-2026", y = "Calls per hour") +
+  theme_report()
+
+ggsave(here("figures", "calls_hourly_overall.png"), fig_overall, width = 8, height = 4.4, dpi = 200)
+fig_overall
+```
+
+```{r}
+#| label: key-numbers
+total_by_hour <- counts |>
+  group_by(hour) |>
+  summarise(total = sum(n))
+
+block_share <- total_by_hour |>
+  mutate(block = case_when(
+    hour < 6 ~ "12 am - 5:59 am",
+    hour < 12 ~ "6 am - 11:59 am",
+    hour < 18 ~ "12 pm - 5:59 pm",
+    .default = "6 pm - 11:59 pm"
+  )) |>
+  group_by(block) |>
+  summarise(first_hour = min(hour), calls = sum(total)) |>
+  arrange(first_hour) |>
+  mutate(percent_of_all_calls = 100 * calls / sum(calls)) |>
+  select(block, percent_of_all_calls)
+
+daily_total <- counts |>
+  group_by(date) |>
+  summarise(total = sum(n))
+
+one_pm_vs_four_am <- counts |>
+  filter(hour %in% c(4, 13)) |>
+  pivot_wider(names_from = hour, values_from = n, names_prefix = "hour_") |>
+  summarise(percent = 100 * mean(hour_13 > hour_4)) |>
+  pull(percent)
+
+key_numbers <- tibble(
+  item = c(
+    "days", "calls_per_day", "calls_per_hour_overall",
+    "busiest_hour", "busiest_hour_calls", "quietest_hour", "quietest_hour_calls",
+    "busiest_to_quietest_ratio", "percent_days_1pm_busier_than_4am", "percent_calls_6am_to_6pm"
+  ),
+  value = c(
+    nrow(daily_total), round(mean(daily_total$total), 2), round(mean(daily_total$total) / 24, 2),
+    hour_label(busiest$hour), round(busiest$mean, 2), hour_label(quietest$hour), round(quietest$mean, 2),
+    round(busiest$mean / quietest$mean, 2), round(one_pm_vs_four_am, 1),
+    round(sum(block_share$percent_of_all_calls[2:3]), 1)
+  )
+)
+write_csv(key_numbers, here("results", "calls_hourly_key_numbers.csv"))
+
+kable(key_numbers)
+kable(block_share, digits = 1)
+```
+
+**What the typical day looks like**
+
+* Calls are lowest before dawn, about 2 per hour at 5 am.
+* They rise quickly between 6 am and 9 am.
+* From 10 am to 4 pm the level is high and fairly flat, between about 9.4
+  and 10.5 calls per hour. There are two near-equal high points, at 1 pm and
+  4 pm (both about 10.5), with a small dip at 2 pm and 3 pm.
+* After 5 pm the number falls slowly to about 7 per hour at 8 pm, stays
+  near that level until 10 pm (with a small rise at 9 pm), and then falls
+  through the night until 5 am.
+
+The busiest hour has about five times as many calls as the quietest hour.
+The confidence intervals in the table are narrow (at most about ±0.2 calls),
+so with almost six years of data the averages are precise. Single days still
+differ a lot, as the shaded band shows. The band is the spread of single
+days (`p10` to `p90`), not the confidence interval. The confidence interval
+is too narrow to see at this scale. About 62% of all calls arrive in the 12
+hours from 6 am to 6 pm.
+
+### Is the pattern real, or could it be chance?
+
+If calls were spread evenly, every hour would get 1/24 of them. A chi-square
+goodness-of-fit test compares the real hourly totals with that even split.
+
+```{r}
+#| label: chi-square
+even_spread_test <- chisq.test(total_by_hour$total)
+even_spread_test
+
+cat("The 1 pm hour had more calls than the 4 am hour on",
+    round(one_pm_vs_four_am, 1), "% of days\n")
+```
+
+The test rejects an even spread by a huge margin. Two cautions:
+
+* The test assumes calls are independent. That is not fully true, because
+  one event can lead to several calls. The p-value is therefore too small to
+  take at face value.
+* With more than 350,000 calls, even a tiny difference would be
+  "significant".
+
+So the size of the difference is the better evidence: a five-fold gap
+between the busiest and quietest hour, and 1 pm busier than 4 am on about
+98% of all days.
+
+## 3. Calls from the public and calls started by officers
+
+About a quarter of calls are started by officers (security checks, traffic
+stops and so on). Their timing depends on when officers are on patrol, not
+on when people need help. I look at the two groups separately.
+
+```{r}
+#| label: by-source
+mean_by_hour <- function(some_calls) {
+  hourly_counts(some_calls, first_date, last_date) |>
+    filter(!date %in% dst_days) |>
+    group_by(hour) |>
+    summarise(mean = mean(n))
+}
+
+source_profile <- bind_rows(
+  Public = mean_by_hour(filter(calls, source_group == "Public")),
+  Officer = mean_by_hour(filter(calls, source_group == "Officer")),
+  .id = "source_group"
+)
+
+source_wide <- source_profile |>
+  pivot_wider(names_from = source_group, values_from = mean) |>
+  mutate(officer_percent = 100 * Officer / (Public + Officer))
+
+source_wide |>
+  mutate(hour = hour_label(hour)) |>
+  write_csv(here("results", "calls_hourly_by_source.csv"))
+
+source_wide |>
+  mutate(hour = hour_label(hour)) |>
+  kable(digits = 2)
+```
+
+```{r}
+#| label: fig-by-source
+#| fig-cap: "Average calls per hour, split by who started the call."
+#| fig-width: 8
+#| fig-height: 4.4
+source_names <- c(Public = "From the public", Officer = "Started by officers")
+
+fig_source <- ggplot(source_profile, aes(x = hour, y = mean, colour = source_group)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 1.8) +
+  annotate("text", x = 18.4, y = source_wide$Public[source_wide$hour == 18] + 0.45,
+           label = source_names[["Public"]], hjust = 0, size = 3.4, colour = INK) +
+  annotate("text", x = 17.4, y = source_wide$Officer[source_wide$hour == 17] + 0.5,
+           label = source_names[["Officer"]], hjust = 0, size = 3.4, colour = INK) +
+  scale_colour_manual(values = REPORT_COLORS[c("Public", "Officer")], labels = source_names,
+                      breaks = c("Public", "Officer")) +
+  scale_x_hours() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
+  labs(title = "Who starts the call, by hour of day", y = "Average calls per hour") +
+  theme_report()
+
+ggsave(here("figures", "calls_hourly_by_source.png"), fig_source, width = 8, height = 4.4, dpi = 200)
+fig_source
+```
+
+* **Public calls** follow the same shape as the overall curve: lowest at
+  4-5 am (about 1.9 per hour), a broad plateau from late morning to 5 pm
+  (about 7 to 7.6 per hour), then a slow decline. The public plateau is
+  flatter than the overall one.
+* **Officer-initiated calls** almost stop at 5 am (about 0.25 per hour),
+  jump at 7 am, and are highest around 1 pm (about 3 per hour). They also
+  show bumps at 4 pm and 9 pm and dips at 3 pm and 8 pm.
+
+This means the two high points at 1 pm and 4 pm in the overall curve come
+mostly from officer activity. I do not know the reason from this data
+alone. One possible explanation is patrol shift schedules, but the table has
+no shift information, so this is only a guess.
+
+## 4. Weekdays and weekends
+
+```{r}
+#| label: weekday-weekend
+counts_by_day <- counts |>
+  mutate(
+    weekday = wday(date, label = TRUE, abbr = TRUE, week_start = 1, locale = "C"),
+    day_type = if_else(wday(date, week_start = 1) >= 6, "Weekend", "Weekday")
+  )
+
+day_type_profile <- counts_by_day |>
+  group_by(day_type, hour) |>
+  summarise(mean = mean(n), .groups = "drop")
+
+counts_by_day |>
+  group_by(day_type, date) |>
+  summarise(total = sum(n), .groups = "drop") |>
+  group_by(day_type) |>
+  summarise(days = n(), calls_per_day = mean(total)) |>
+  kable(digits = 1)
+
+day_type_wide <- day_type_profile |>
+  pivot_wider(names_from = day_type, values_from = mean)
+
+day_type_wide |>
+  mutate(hour = hour_label(hour)) |>
+  write_csv(here("results", "calls_hourly_weekday_weekend.csv"))
+
+day_type_wide |>
+  mutate(hour = hour_label(hour)) |>
+  kable(digits = 2)
+```
+
+```{r}
+#| label: fig-weekday-weekend
+#| fig-cap: "Average calls per hour on weekdays and on weekends."
+#| fig-width: 8
+#| fig-height: 4.4
+fig_day_type <- ggplot(day_type_profile, aes(x = hour, y = mean, colour = day_type)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 1.8) +
+  annotate("text", x = 10.6, y = day_type_wide$Weekday[day_type_wide$hour == 11] + 0.6,
+           label = "Weekdays", hjust = 1, size = 3.4, colour = INK) +
+  annotate("text", x = 11.4, y = day_type_wide$Weekend[day_type_wide$hour == 11] - 0.7,
+           label = "Weekends", hjust = 0, size = 3.4, colour = INK) +
+  scale_colour_manual(values = REPORT_COLORS[c("Weekday", "Weekend")],
+                      labels = c(Weekday = "Weekdays (Mon-Fri)", Weekend = "Weekends (Sat-Sun)")) +
+  scale_x_hours() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
+  labs(title = "Weekdays are busier by day, weekends by night",
+       y = "Average calls per hour") +
+  theme_report()
+
+ggsave(here("figures", "calls_hourly_weekday_weekend.png"), fig_day_type, width = 8, height = 4.4, dpi = 200)
+fig_day_type
+```
+
+```{r}
+#| label: fig-heatmap
+#| fig-cap: "Average calls per hour for each day of the week."
+#| fig-width: 9
+#| fig-height: 3.4
+heat <- counts_by_day |>
+  group_by(weekday, hour) |>
+  summarise(mean = mean(n), .groups = "drop")
+
+fig_heat <- ggplot(heat, aes(x = hour, y = fct_rev(weekday), fill = mean)) +
+  geom_tile() +
+  scale_fill_gradientn(colours = c("#f3f8fe", BLUE_RAMP), limits = c(0, NA), name = "Calls per hour") +
+  scale_x_continuous(
+    name = "Hour of day (Berkeley time)", breaks = seq(0, 21, by = 3),
+    labels = hour_label(seq(0, 21, by = 3)), expand = c(0, 0)
+  ) +
+  scale_y_discrete(expand = c(0, 0)) +
+  labs(title = "Average calls per hour, by day of week", y = NULL) +
+  theme_report() +
+  theme(panel.grid = element_blank(), legend.position = "right", legend.title = element_text())
+
+ggsave(here("figures", "calls_hourly_heatmap.png"), fig_heat, width = 9, height = 3.4, dpi = 200)
+fig_heat
+```
+
+* Weekdays have more calls overall: about 174 per day, against about 154 on
+  weekend days.
+* On **weekdays** the daytime is clearly busier: about 11 calls per hour at
+  midday, against about 8 on weekends.
+* On **weekends** the night is busier, from 7 pm until about 4 am. The gap
+  is largest after midnight: about 7 calls at midnight on weekends, against
+  about 4.4 on weekdays. The heat map shows that these are the early hours
+  of Saturday and Sunday, that is, Friday night and Saturday night.
+* Weekend mornings start later. At 8 am weekends have about 5 calls,
+  weekdays about 8.
+
+## 5. Is the pattern the same every year?
+
+```{r}
+#| label: by-year
+year_profile <- counts |>
+  mutate(year = year(date)) |>
+  group_by(year, hour) |>
+  summarise(mean = mean(n), .groups = "drop")
+
+year_days <- counts |>
+  mutate(year = year(date)) |>
+  group_by(year, date) |>
+  summarise(total = sum(n), .groups = "drop") |>
+  group_by(year) |>
+  summarise(days = n(), calls_per_day = mean(total))
+
+year_summary <- year_profile |>
+  group_by(year) |>
+  summarise(
+    busiest_hour = hour_label(hour[which.max(mean)]),
+    busiest_hour_calls = max(mean),
+    quietest_hour = hour_label(hour[which.min(mean)]),
+    quietest_hour_calls = min(mean)
+  ) |>
+  left_join(year_days, by = "year") |>
+  relocate(days, calls_per_day, .after = year)
+
+write_csv(year_summary, here("results", "calls_hourly_by_year.csv"))
+kable(year_summary, digits = 1)
+```
+
+```{r}
+#| label: fig-by-year
+#| fig-cap: "Average calls per hour in each year from 2021 to 2026."
+#| fig-width: 8
+#| fig-height: 4.4
+last_year <- max(year_profile$year)
+year_labels <- year_profile |>
+  distinct(year) |>
+  mutate(label = if_else(year == last_year, paste(year, "(Jan-Oct)"), as.character(year)))
+
+fig_year <- year_profile |>
+  mutate(year = factor(year, levels = year_labels$year, labels = year_labels$label)) |>
+  ggplot(aes(x = hour, y = mean, colour = year)) +
+  geom_line(linewidth = 0.8) +
+  scale_colour_manual(values = BLUE_RAMP) +
+  scale_x_hours() +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 0.05))) +
+  labs(title = "The daily pattern is nearly the same in every year", y = "Average calls per hour") +
+  theme_report()
+
+ggsave(here("figures", "calls_hourly_by_year.png"), fig_year, width = 8, height = 4.4, dpi = 200)
+fig_year
+```
+
+The six curves lie almost on top of each other. In every year the quietest
+hour is 5 am and the busiest hour is between noon and 4 pm. The total per
+day changes little, between about 164 and 174 calls.
+
+Two small changes over time: the busiest hour was noon or 1 pm in 2021-2023
+and 4 pm in 2024-2026, and the 9 am and 10 am hours were a little quieter in
+2024-2026 (about one call per hour fewer).
+
+## Answer to RQ1
+
+The number of calls for service in Berkeley follows a strong and stable
+daily cycle.
+
+1. **Lowest before dawn.** About 2 calls per hour at 5 am.
+2. **Fast rise in the morning.** From about 3 calls at 6 am to about 9 at 9 am.
+3. **High plateau from 10 am to 4 pm.** About 9.4 to 10.5 calls per hour,
+   four to five times the 5 am level. About 62% of all calls arrive between
+   6 am and 6 pm.
+4. **Slow decline in the evening.** Still more than 6 calls per hour at 11 pm.
+
+The pattern holds for calls from the public alone, in each of the six years,
+and on both weekdays and weekends. Weekends shift it later: fewer calls in
+the morning and more in the evening and after midnight.
+
+## Limits
+
+* A call for service is a request for police service. It is not a crime
+  count. The results describe police workload by hour, not when crime
+  happens.
+* `CreateDatetime` is when the call was entered in the dispatch system. For
+  reports made later (for example an online theft report) this is not the
+  time of the event.
+* About a quarter of calls are started by officers. Their timing reflects
+  patrol activity. I show public calls separately for that reason.
+* The data starts in January 2021. I cannot say whether the pattern was
+  the same before that.
+* I average over the whole year. I did not look at seasons, although
+  later sunsets in summer could move the evening part of the curve.
+* I compared 1 pm with 4 am only as one clear example of a busy hour and a
+  quiet hour.

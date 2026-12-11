@@ -1,0 +1,5 @@
+AI use — Crime module
+Yanghong Liu | December 9, 2026
+Tool: OpenAI Codex
+
+I used Codex to discuss our project plan and improve our approach based on those discussions. Codex also helped write and debug the data-cleaning and analysis code. I used it to write tests and interpret the results of the checks.

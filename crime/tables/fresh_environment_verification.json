@@ -1,0 +1,268 @@
+{
+  "checked_at_utc": "2026-12-09T23:31:03.816936+00:00",
+  "platform": "osx-arm64",
+  "environment_created_from": "crime/environment.yml",
+  "isolated_runtime": true,
+  "initial_generated_files": 0,
+  "make_all_exit_code": 0,
+  "csv_files_compared": 25,
+  "csv_files_byte_identical": 24,
+  "different_csvs": [
+    "monthly_total.csv"
+  ],
+  "csv_sha256": {
+    "spatial_sensitivity.csv": "a88d3bd5ed0eda1ae8a789ae7decc2c913807ee16bb2297c00bcaf59295a0285",
+    "period_family.csv": "ace249bcc636c361df685ca734c9f80d3ee46e09b9396755f175449e97c69334",
+    "period_effects.csv": "cc9a284301e60fad1c41deab6481e537b7d60f92e6ce7fd1ffc9ecc1040a0ddc",
+    "spatial_coverage.csv": "d4f41c40f2b9b21b0035a715d567917422ae770b7ae4c7aea49270c86dae0760",
+    "period_incident_type.csv": "b8ada5056458a5cd0f460446a8f90c121fb6d9143ee786f3cc258005a75f36ef",
+    "category_counts.csv": "bc53d53b11ebca18b52322d2a14b480ec09612cccf82b9242f31c8bc619f2691",
+    "baseline_hotspot_combined.csv": "a0da3b07e5ab64c6e25dee45a50d34fe7061e0d4df97a1eda12674bbdebf0797",
+    "case_multiplicity.csv": "4fe52f365a55e8e851f5252278dc51ba89d046c433ca9ab1066bdb1778262a32",
+    "audit_year.csv": "24e0340490c64ca5669c7906dcf7db5adf2e48e17cc8d4af71b4f649886eccae",
+    "report_values.csv": "8401035e5bc54932944c623b8838f309341919401dc5f3993057d229f92c7859",
+    "zip_by_type.csv": "47cf4e8b0e439d4066853b708c5dc1e968fb6426214042fdcb36c21350fc9aa5",
+    "baseline_hotspots.csv": "2b086db5c5d5c2e2673ed0a6614a4e2c1fb7c88f62ed6ebcd41cea57a3cfb870",
+    "report_type_hotspots.csv": "daa942bd6021254caec3cd326d247298cb782e3455139c40a82aa75f1dae524a",
+    "report_period_summary.csv": "b964b6c79a055caa4238abb212c3680d8e30f6f7740b54368777dafd61168fa7",
+    "monthly_family.csv": "c10fc5ab3b8e160c7b3e1db09be74baafa21af414d5dedb9e1236e71251e9571",
+    "calendar_coverage.csv": "e71c1a17168d4e84ca122d463511b89d151f4fe62ab05a7c7356f57ceab50b1f",
+    "audit_flow.csv": "9c9e1d049c1d0886777b726b45ff19885579256bf8e0cb923c342d1835922cee",
+    "zip_year.csv": "d16b938941c46a63d959ceb26f59f9a52636f6085d1b63d35ebe5ecfdf3b219f",
+    "report_incident_changes.csv": "af2365c1d849427cfbba5fd76665701a1401b9e229a543461079d5b08096e71a",
+    "zip_period.csv": "d8552945571d1c80d81af2e0cb6cb839e395b8dbe06c01f792d82199d469a390",
+    "monthly_total.csv": "549005e5168cff1ee835717913149e631c21078274bfa29732376c4c7c0a0517",
+    "geographic_audit.csv": "e7e54aaf119d546d7831bdef957eaae3f456379cb9ec1b49edee6777d80911f9",
+    "period_total.csv": "9e4b07d2927176f3394d5c4eccb0c66583cecde3f0d034045e59580d83fe3b4b",
+    "temporal_sensitivity.csv": "bdffc4b904b21c20c4ef2a0fe1efb2b6e9e3a65c83e8be259f7caeedbf1b0b4b",
+    "category_year_counts.csv": "2f437541eb38244695dc028bfa884d3fe23cf436ea5efa0b6eb03c8a981604a1"
+  },
+  "png_count": 10,
+  "html_count": 4,
+  "runtime_versions": {
+    "Rscript": "R version 4.5.3 (2026-03-11) \n<validation-dir>/empty-user-library\n<fresh-conda-prefix>/lib/R/library",
+    "quarto": "1.11.9",
+    "python": "Python 3.15.2",
+    "make": "GNU Make 4.4.1\nBuilt for aarch64-apple-darwin20.0.0\nCopyright (C) 1988-2023 Free Software Foundation, Inc.\nLicense GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law."
+  },
+  "independent_verification": {
+    "status": "PASS",
+    "checked_numeric_cells": 1665,
+    "files": [
+      "period_total.csv",
+      "period_family.csv",
+      "period_incident_type.csv",
+      "temporal_sensitivity.csv",
+      "zip_period.csv",
+      "baseline_hotspots.csv",
+      "baseline_hotspot_combined.csv",
+      "spatial_sensitivity.csv",
+      "zip_year.csv",
+      "zip_by_type.csv"
+    ],
+    "tolerance": 1e-10
+  },
+  "scope": "macOS arm64 clean install and full rebuild; not a Linux or Binder validation",
+  "cross_environment_comparison": {
+    "status": "PASS",
+    "csv_files_compared": 25,
+    "csv_files_byte_identical": 24,
+    "compared_cells": 11041,
+    "tolerance": "1E-10",
+    "numeric_format_or_roundoff_differences": [
+      {
+        "file": "monthly_total.csv",
+        "row": 25,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 26,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 27,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 28,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 29,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 46,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 52,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 53,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 55,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 56,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 57,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 58,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 62,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 64,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 76,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 78,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 83,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 84,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 87,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 91,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 95,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 97,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 98,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 101,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "2E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 102,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 103,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "2E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 108,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 112,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      },
+      {
+        "file": "monthly_total.csv",
+        "row": 115,
+        "column": "trailing_12_month_mean",
+        "absolute_difference": "1E-13"
+      }
+    ],
+    "maximum_absolute_difference": "2E-13"
+  },
+  "status": "PASS",
+  "isolated_runtime_checks": {
+    "R_libraries": "fresh conda library and an empty user library only",
+    "executables": "fresh conda Rscript, Python, Quarto, and make",
+    "startup_files": "disabled",
+    "package_activation_hooks": "loaded",
+    "quarto_dom_path": "resolved from activated DENO_DOM_PLUGIN by module Makefile"
+  },
+  "independent_rolling_mean_check": {
+    "rows_checked": 109,
+    "initial_missing_rows_checked": 11,
+    "maximum_absolute_difference": "1.666666666667E-13",
+    "status": "PASS"
+  },
+  "comparison_guard_checks": "PASS: changed integer count and text label both rejected",
+  "normal_make_entrypoint": "PASS: activated conda environment, make all, no executable overrides or manual PATH/DOM correction",
+  "makefile_sha256": "edb60eb94c9e471c69aa11d065f2f15266af7ad8eb16abd5c3c8c2a12742a977",
+  "environment_yml_sha256": "2213bc1e80bb7baa92fed7a8344b9e854bed3bdaba093b7972700cb0500976ca"
+}
