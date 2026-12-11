@@ -12,7 +12,7 @@ I used ChatGPT as a supporting tool during this project, mainly for debugging R 
 Additionally, I used ChatGPT to clarify some R functions, check my testing code, and troubleshoot Git and Quarto issues. I used it to help organize and improve parts of my written report.
 
 
-Xiaoyang Yan — Calls for Service
+Xiaoyang Yan — Calls for Service (RQ1 and RQ2)
 
 My role
 
@@ -44,7 +44,7 @@ The following summarize my original prompts in English.
 4. Improve readability and organization. Use examples of concise, readable code to guide revisions while preserving accuracy. Organize my files in one folder and use brief, descriptive commit messages when committing changes.
 
 
-Sheldon Yuan — Stop Data 
+Sheldon Yuan — Stop Data (RQ7 and RQ8)
 Tools used: Claude Sonnet 5
 
 Prompts and output include:
