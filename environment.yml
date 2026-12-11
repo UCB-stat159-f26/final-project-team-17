@@ -16,6 +16,7 @@ dependencies:
   - r-suncalc
   - r-testthat
   - r-withr
+  - r-svglite
 
   # Python environment
   - python=3.12
