@@ -1,7 +1,14 @@
-"""Process the raw stop data for RQ2: when do stops happen?
+"""Prepare local RQ2 (group RQ6): when do stops happen?
 
-Run from the repo root:
+Run from the ``stops/`` directory, not the repository root:
     python scripts/process_rq2_data.py
+
+Reads ``data/raw/2026-12-10_stop_data_2024_current.csv`` relative to that working
+directory. Keeps one row per ``LEA_Record_ID`` and writes ``rq2_stops.csv`` and
+``rq2_stops_by_day_hour.csv`` under ``data/processed/``. Recorded date/time is
+parsed without timezone conversion. Run this script before the RQ2 analysis
+notebook; execute that notebook from ``stops/notebooks/``. See
+``stops/README.md`` for the full sequence and required Python packages.
 """
 import os
 import sys
