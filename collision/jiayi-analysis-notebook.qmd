@@ -1,0 +1,124 @@
+---
+title: "Collision Analysis Notebook"
+author: "Jiayi Wu"
+format: html
+engine: knitr
+---
+
+# 1. Introduction
+
+This notebook contains the computational workflow for my analysis of Berkeley traffic collision data from 2011 to 2025.
+
+The analysis focuses on two research questions:
+
+- RQ1: How does the number of traffic collisions vary by day of the week?
+- RQ2: How do traffic collision patterns vary by month and year?
+
+# 2. Setup
+
+Load the required R package and reusable data processing functions.
+
+```{r}
+library(ggplot2)
+source("shared/collision_data_processing.R")
+```
+
+# 3. Data Preparation
+
+Read the original collision dataset and examine its structure.
+
+```{r}
+collision <- read.csv("data/collision_data.csv")
+
+dim(collision)
+head(collision)
+```
+
+Check the number of missing dates.
+
+```{r}
+sum(is.na(as.Date(collision$Date, format = "%Y-%m-%d")))
+```
+
+Clean the dataset and keep collision records from 2011 to 2025.
+
+```{r}
+collision_clean <- clean_collision_data(collision)
+
+dim(collision_clean)
+range(collision_clean$Date)
+```
+
+# 4. Function Testing
+
+Run the tests to check whether the four data processing functions produce the expected results.
+
+```{r}
+source("shared/test_collision_processing.R")
+```
+
+# 5. Research Question 1: Weekday Patterns
+
+Run the analysis script to calculate collision counts by weekday and generate the corresponding visualization.
+
+```{r}
+source("RQ1_weekday/collision_rq1.R")
+```
+
+Display the weekday collision counts.
+
+```{r}
+weekday_counts
+```
+
+![Traffic collisions by weekday](RQ1_weekday/weekday_collisions.png)
+
+# 6. Research Question 2: Monthly and Yearly Patterns
+
+Run the second analysis script to calculate yearly collision counts, monthly collision counts, average daily collisions, and year-month collision patterns.
+
+```{r}
+source("RQ2_month_year/collision_rq2.R")
+```
+
+## 6.1 Yearly Collision Counts
+
+```{r}
+yearly_counts
+```
+
+![Annual traffic collisions](RQ2_month_year/yearly_collisions.png)
+
+## 6.2 Monthly Collision Counts
+
+```{r}
+monthly_counts
+```
+
+![Monthly traffic collisions](RQ2_month_year/monthly_collisions.png)
+
+## 6.3 Average Daily Collisions
+
+The daily average adjusts for differences in the number of calendar days across months, including leap years.
+
+![Average daily collisions](RQ2_month_year/monthly_daily_average.png)
+
+## 6.4 Year-Month Heatmap
+
+```{r}
+head(year_month_df)
+```
+
+![Year-month collision heatmap](RQ2_month_year/year_month_heatmap.png)
+
+# 7. Reproducibility
+
+The data processing functions are stored in a separate R script and tested using small datasets with known results.
+
+The analysis scripts generate all five figures and save them in their corresponding research question folders. These figures are reused in the final report without repeating the main computations.
+
+# 8. Session Information
+
+```{r}
+sessionInfo()
+```
