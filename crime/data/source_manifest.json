@@ -1,0 +1,19 @@
+{
+  "title": "Berkeley PD Cases 2016 to Current",
+  "item_id": "2501f4e4924046afa2a2be6a685bc9b2",
+  "owner": "gis_apiservice_pd",
+  "item_url": "https://www.arcgis.com/home/item.html?id=2501f4e4924046afa2a2be6a685bc9b2",
+  "download_url": "https://www.arcgis.com/sharing/rest/content/items/2501f4e4924046afa2a2be6a685bc9b2/data",
+  "source_last_modified_utc": "2026-12-09T14:07:56+00:00",
+  "snapshot_date_local": "2026-12-09",
+  "time_zone": "America/Los_Angeles",
+  "snapshot_file": "data/raw/berkeley_cases_2026-12-09.csv.gz",
+  "raw_csv_sha256": "b15592409913b516dba658b320730ade78fc73a0673ec4dd6c345085272514da",
+  "gzip_sha256": "1a5b6ca32974a2e8519cda7d8f788022d39751262c30adfbc337451563e3edba",
+  "raw_bytes": 22712267,
+  "rows": 152001,
+  "unique_case_numbers": 110998,
+  "occurrence_date_min": "2016-01-01 00:00:00",
+  "occurrence_date_max": "2026-12-07 12:50:00",
+  "note": "Snapshot preserved from the official CSV downloaded in this task on 2026-12-09. Data source may subsequently change. Naive occurrence timestamps in the CSV are interpreted as Berkeley local calendar time; no UTC shift is applied."
+}

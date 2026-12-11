@@ -1,0 +1,9 @@
+step,n,unit,notes
+raw_statute_rows,152001,rows,Rows may represent separate statutes for the same case.
+unique_cases_all_dates,110998,cases,One row per case; within-case identifying fields checked for agreement.
+main_window_all_cases,102364,cases,2016-01-01 through 2025-12-31; records in all months do not prove complete reporting.
+selected_crime_main_window,91345,cases,Included according to the versioned category mapping.
+spatial_category_cases_main_window,58909,cases,Four selected property-crime groups; not all possible property offences.
+spatial_cases_with_reported_zip,58909,cases,All non-missing reported ZIP labels retained; no municipal-boundary claim.
+spatial_cases_missing_zip,0,cases,"Excluded from spatial denominators only, retained in temporal analysis."
+cases_in_2026_audit_only,8634,cases,Excluded from all period comparisons; latest year may be incomplete.

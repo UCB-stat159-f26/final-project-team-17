@@ -1,0 +1,164 @@
+---
+title: "Selected Crime Records in Berkeley"
+subtitle: "Temporal change and persistent ZIP concentration, 2016-2025"
+author: "Yanghong Liu"
+date: "2026-12-09"
+abstract: >
+  This report examines the volume and composition of selected BPD case records
+  and the persistence of spatial concentration in theft, burglary and vehicle-theft
+  records. It uses one fixed public-data snapshot, one observation per case, explicit
+  category mappings, and two sensitivity checks. The conclusions describe the
+  downloaded records; they do not establish historical crime rates or pandemic effects.
+---
+
+```{r}
+#| label: narrative-inputs
+#| include: false
+library(readr)
+vals <- read_csv("tables/report_values.csv", col_types = cols(.default = col_character()))
+v <- function(key) {
+  answer <- vals$value[vals$key == key]
+  stopifnot(length(answer) == 1L)
+  answer
+}
+read_table <- function(name) read_csv(file.path("tables", name), show_col_types = FALSE)
+```
+
+# Main findings
+
+- Selected recorded cases averaged **`r v("mean_baseline")`, `r v("mean_middle")`, and `r v("mean_later")` per month** in 2016-2019, 2020-2021 and 2022-2025, respectively. The later-period monthly mean changed by `r v("change_later")`% relative to the baseline, but this comparison changes with the time window.
+- Composition and volume tell different stories. In 2020-2021, property-related records declined in monthly number while their share of selected records increased.
+- The ZIP labels **`r v("hotspot_zips")`**, selected as the baseline top three, remained the top-three set in both later periods. Their combined share fell from **`r v("hotspot_share_baseline")`% to `r v("hotspot_share_later")`%**, indicating persistence in membership alongside a modest redistribution of records.
+
+# Questions and scope
+
+The first question asks how the volume and composition of selected crime records differ across three periods: 2016-2019, 2020-2021 and 2022-2025. The second asks where theft, burglary and vehicle-theft records are concentrated across reported ZIP labels, and whether the areas prominent in the first period remain prominent later.
+
+The time groups retain the original project's pandemic-era comparison, but they are analytical windows rather than a causal design. The endpoints also avoid including the incomplete 2026 calendar year. Continuous monthly patterns and an alternative set of equal-length windows are used to assess whether a period-level summary hides important variation.
+
+## Changes from the proposal
+
+The proposal asked broadly about changes in reported crime types. The final temporal analysis uses **27 of the 41 published incident labels**, retaining `r v("selected_crime_main_window")` of the `r v("main_window_all_cases")` cases recorded in 2016-2025. This makes the study population explicit. Labels such as Disturbance, 2nd Response and Death Investigation do not, by themselves, identify a particular criminal offense; administrative records, missing-person reports and vehicle recovery also describe different kinds of events. Traffic and municipal-code categories, including driving under the influence, are outside the selected scope. Excluding a label does not establish that its cases involved no crime. The versioned category mapping records these analytical choices, and the reported totals therefore describe selected case records rather than a comprehensive crime count.
+
+The proposed property-crime hotspot question is narrowed further to **eight incident labels** covering vehicle break-ins, vehicle theft, building burglary and other theft. This yields `r v("spatial_category_cases_main_window")` cases and keeps the spatial question focused on the theft and burglary examples in the proposal. Other property-related labels, including fraud, identity theft, vandalism and arson, remain in the temporal analysis but are outside this hotspot comparison. Consequently, the spatial subset has its own denominator.
+
+The proposal's open-ended “2022-present” period becomes **2022-2025**. The snapshot begins in 2016, and 2025 is the last completed calendar year at download; 2026 records are retained in the audit only. Monthly means account for the unequal lengths of the three periods. Choosing full calendar years avoids a partial-year comparison, but does not certify complete reporting or identify a pandemic effect.
+
+Finally, the proposal left the location unit open as “ZIP code / block.” The implemented analysis uses **reported ZIP labels**. The block field mixes address strings and intersections and has some missing values; using these entries as comparable spatial units would require additional standardization and geographic validation. ZIP analysis retains cases with usable ZIPs even when block information is absent. Its conclusions concern concentration across reported labels, with no claim about exact municipal boundaries, block-level hotspot stability or population-adjusted victimization risk.
+
+# Data and analytical decisions
+
+The [Berkeley PD Cases dataset](https://www.arcgis.com/home/item.html?id=2501f4e4924046afa2a2be6a685bc9b2) was downloaded on December 9, 2026. The snapshot contains `r v("raw_statute_rows")` raw rows and `r v("unique_cases_all_dates")` unique case numbers, with occurrence timestamps from January 1, 2016 through December 7, 2026. Case identifiers, full local timestamps, incident types and geographic fields are validated before multiple statute rows are collapsed. A second statute does not create a second case.
+
+The main 2016-2025 window contains `r v("main_window_all_cases")` cases. A versioned mapping includes 27 specific incident labels, yielding **`r v("selected_crime_main_window")` selected cases**. It excludes generic disturbances, administrative and missing-person records, vehicle recovery, and unspecified traffic/municipal violations. Three analytical families organize the included labels: property-related, violence-related and other selected offenses. These are not official UCR/NIBRS groupings, and a recorded allegation is not a legal determination. The narrower spatial question uses eight theft/burglary/vehicle-theft labels, yielding **`r v("spatial_category_cases_main_window")` cases**.
+
+All 120 months in the main window contain records, but record presence does not establish complete reporting. The [City's data notice](https://berkeleyca.gov/safety-health/police/data-crime-calls-service-stops-and-use-force) explicitly cautions against comparisons over time and disclaims accuracy and completeness. Accordingly, the results below describe selected counts in one snapshot under consistent analytical rules. They cannot establish that historical reporting practices were comparable or that actual crime incidence changed by the same amounts.
+
+ZIP labels are retained as recorded, without a geographic boundary claim. None of the selected spatial cases has a missing ZIP. Across the full snapshot, `r v("raw_block_missing")` cases (`r v("raw_block_missing_pct")`%) lack block addresses; these remain usable for ZIP analysis. No exact addresses are inferred or displayed. The full inclusion table, annual audit and category-year counts are available in the accompanying audit notebook and CSV outputs.
+
+# Temporal results
+
+## Case volume and continuous patterns
+
+Period totals span 48, 24 and 48 months, so comparisons use **monthly means**, not the unadjusted totals. The twelve-month trailing average in the figure summarizes longer variation without replacing the underlying monthly counts.
+
+![Selected recorded cases over time. Dashed boundaries bracket the analytical 2020-2021 window, not an estimated intervention.](figures/monthly_total.png){#fig-monthly fig-alt="Monthly selected case counts from 2016 through 2025, with a trailing twelve-month mean and study-period context."}
+
+```{r}
+#| label: period-summary
+#| echo: false
+x <- read_table("report_period_summary.csv")
+names(x) <- c("Period", "Cases", "Calendar months", "Cases per month", "Change from baseline (%)")
+knitr::kable(x, digits = c(0,0,0,1,1), format.args = list(big.mark = ","))
+```
+
+The 2020-2021 monthly mean changed by `r v("change_middle")`% relative to 2016-2019. The 2022-2025 mean is closer to the baseline, at `r v("change_later")`%. These broad averages are compatible with changes within each period, and they should not be summarized as a uniform decade-long movement or as an estimate of what COVID-19 caused.
+
+## Category composition can move differently from counts
+
+Property-related records averaged `r v("property_mean_baseline")` cases per month in the baseline and `r v("property_mean_middle")` in 2020-2021, a change of `r v("property_change_middle")`%. Yet their share increased from `r v("property_share_baseline")`% to `r v("property_share_middle")`%, or `r v("property_share_change_middle")` percentage points. This occurred because the other selected families declined more strongly in relative terms. A growing share therefore does not necessarily mean a growing number of records.
+
+![Monthly mean levels by analytical family.](figures/period_monthly_means.png){#fig-levels fig-alt="Monthly mean counts for each of the three analytical crime families across the study periods."}
+
+![The composition of the same selected-case population.](figures/period_composition.png){#fig-composition fig-alt="Three stacked bars showing family shares of selected recorded cases by period."}
+
+In 2022-2025, property-related and violence-related monthly means were `r v("property_change_later")`% and `r v("violence_change_later")`% higher than baseline, while other selected offenses changed by `r v("other_change_later")`%. The near-baseline total thus combines distinct category patterns. The small 'other' family includes substance and weapon-related labels whose observed frequency may be especially sensitive to enforcement and recording practices; the analysis does not measure those mechanisms.
+
+The largest incident-label changes by absolute monthly difference are shown below. They expose heterogeneity within the broad families. In particular, Burglary Auto and Theft from Auto move in different directions. Without validated historical coding documentation, those movements cannot be assumed to represent separate behavioral changes. The spatial analysis groups these two labels as vehicle break-ins to reduce dependence on their distinction.
+
+```{r}
+#| label: incident-contrasts
+#| echo: false
+x <- head(read_table("report_incident_changes.csv"), 8)
+x <- x[, c("category", "baseline_monthly_mean", "later_monthly_mean", "monthly_difference")]
+names(x) <- c("Incident label", "2016-2019 / month", "2022-2025 / month", "Difference / month")
+knitr::kable(x, digits = 1)
+```
+
+## The later-period comparison is sensitive to the window
+
+An equal-window comparison uses 2018-2019, 2020-2021 and 2022-2023, with 24 months in each period and the same category and counting rules. The middle-period comparison remains negative at `r v("equal_change_middle")`%. However, the later period is now **+`r v("equal_change_later")`%** relative to its baseline, rather than `r v("change_later")`% under the main scheme.
+
+![Sensitivity to which baseline and later years are included.](figures/temporal_sensitivity.png){#fig-sensitivity fig-alt="Relative changes from baseline under main and equal-length time-window definitions."}
+
+This is a substantive qualification: the claim that later records were below the baseline is not stable to a reasonable change in temporal aggregation. Equal durations do not themselves make a window more valid; the check changes both the baseline years and the later years. It shows why the continuous series and exact period definitions must accompany any headline comparison.
+
+# Spatial concentration and persistence
+
+## Where selected theft and burglary records concentrate
+
+The spatial analysis groups eight labels into vehicle break-ins, vehicle theft, building burglary and other theft. It retains the 15 reported ZIP labels observed in the main-window case dataset; 13 contain at least one case in the spatial subset. These categories cover `r v("spatial_cases_with_reported_zip")` cases with usable ZIPs. A ZIP share is the fraction of those selected records, not an area density or a person's probability of victimization.
+
+![Distribution of selected spatial records across reported ZIP labels.](figures/zip_period.png){#fig-zips fig-alt="ZIP shares of selected theft, burglary and vehicle-theft cases in the three study periods."}
+
+The three baseline leaders were `r v("hotspot_zips")`. Their membership is preserved in the later-period top three, although 94703 and 94710 exchange second and third place in 2020-2021. Membership persistence does not mean their individual or combined shares were constant.
+
+## Category-specific locations differ
+
+In 2022-2025, 94704 ranks first for building burglary, other theft and vehicle break-ins, whereas 94703 ranks first for vehicle theft. A single combined hotspot label would conceal this difference. The heatmap uses **within-type shares**, so a darker cell identifies a larger fraction of that type's records, rather than simply a more common offense type.
+
+![Within-type ZIP shares in the latest complete main period.](figures/zip_type_heatmap.png){#fig-type-zips fig-alt="Heatmap comparing ZIP shares within building burglary, other theft, vehicle break-ins and vehicle theft during 2022-2025."}
+
+```{r}
+#| label: type-leaders
+#| echo: false
+x <- read_table("report_type_hotspots.csv")
+x <- x[x$rank == 1, c("spatial_group", "zip", "n", "share_pct")]
+names(x) <- c("Selected type", "Leading ZIP label", "Cases", "Within-type share (%)")
+knitr::kable(x, digits = c(0,0,0,1))
+```
+
+## Following a frozen baseline hotspot list
+
+The three hotspot labels were selected using **only 2016-2019 counts**, with ascending ZIP label as the tie-breaker. Their later outcomes were then evaluated without reselecting the list. Their combined share is `r v("hotspot_share_baseline")`%, `r v("hotspot_share_middle")`% and `r v("hotspot_share_later")`% across the three periods, a baseline-to-later change of `r v("hotspot_share_change_pp")` percentage points.
+
+![The fixed baseline top-three labels remain prominent, with changing shares.](figures/baseline_hotspot_tracking.png){#fig-persistence fig-alt="Period shares for the same three ZIP labels selected from the baseline only."}
+
+The annual-share heatmap in the spatial notebook provides finer time resolution. The main conclusion is persistent prominence with redistribution, not an unchanged spatial pattern. Similar population sizes, land uses, parking, travel, or reporting could contribute to persistence, but those explanations are not measured here.
+
+## Sensitivity to low-volume ZIP labels
+
+A denominator check retains only the eight ZIP labels with the most baseline cases and keeps the same fixed top-three list. This removes at most `r v("spatial_sensitivity_max_excluded_pct")`% of a period's selected spatial cases. The largest difference in the top-three combined share is `r v("spatial_sensitivity_max_pp")` percentage points. Thus, low-volume labels have little effect on the main concentration finding. This check does not validate ZIP accuracy or resolve municipal boundaries.
+
+# What these findings establish, and what remains uncertain
+
+The snapshot supports a reproducible description of selected records: the middle-period monthly mean is lower, broad crime families behave differently, and three reported ZIP labels remain the most prominent locations in the spatial subset. The later-period total comparison is sensitive to the years chosen, while the hotspot concentration result changes little when low-volume ZIPs are removed.
+
+Several limits remain material. First, reporting and classification may change over time; observed category presence cannot certify historical comparability, and the City's own notice advises against temporal comparisons. Second, this is a selected-category analysis of BPD records, not all crimes, all police agencies or all victimization. Third, ZIP labels are coarse and not validated boundaries, and no population, vehicle or pedestrian exposure denominator is available. Fourth, a single snapshot can be revised later, including through delayed reporting. Finally, the design cannot isolate a pandemic effect from other changes.
+
+No p-values or sampling confidence intervals are attached to these descriptive snapshot counts. An uncertainty model would require explicit assumptions about sampling or the record-generating process, including temporal dependence and incomplete reporting. The sensitivity checks instead show how the results respond to two concrete analytical choices; they do not quantify all sources of uncertainty.
+
+# Reproducibility and contribution
+
+The executable audit, temporal and spatial notebooks call documented functions in separate R scripts. The source snapshot is losslessly compressed and checksum-verified; intermediate cases, summary CSVs and figures are regenerated in dependency order. This narrative only reads saved summaries and figures. From the repository root, `make -C crime all` runs the module tests and renders the three analysis notebooks followed by this report and the contribution/reflection page. The module README documents the environment, alternative analysis-only command and output locations.
+
+The member contribution and personal reflection are available in [Yanghong Liu: Contribution and reflection](author_contribution_and_reflection.html).
+
+I used Codex to discuss our project plan and improve our approach based on those discussions. Codex also helped write and debug the data-cleaning and analysis code. I used it to write tests and interpret the results of the checks.
+
+# References
+
+- Berkeley Police Department. [Berkeley PD Cases 2016 to Current](https://www.arcgis.com/home/item.html?id=2501f4e4924046afa2a2be6a685bc9b2). Snapshot downloaded December 9, 2026; item ID and SHA-256 hashes preserved in the data manifest.
+- Berkeley Police Department. [Crime Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/crimes). Source context and data provenance.
+- City of Berkeley. [Data on Crime, Calls for Service, Stops, and Use of Force](https://berkeleyca.gov/safety-health/police/data-crime-calls-service-stops-and-use-force). Accuracy, completeness, temporal-comparison and location limitations.
+- STAT 159/259. [Project 3: Final Project](https://stat159.berkeley.edu/fall-2026/hws/proj03/proj03.html). Course deliverables and reproducible-research expectations.

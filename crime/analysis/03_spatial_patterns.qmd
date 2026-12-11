@@ -1,0 +1,81 @@
+---
+title: "Crime 3: Reported ZIP concentration and hotspot persistence"
+author: "Yanghong Liu"
+---
+
+## Research question and selected categories
+
+Where are selected theft, burglary and vehicle-theft cases concentrated across reported ZIP labels, and do areas that were prominent in 2016-2019 remain prominent later? The eight mapped incident types form four groups: vehicle break-ins, vehicle theft, building burglary and other theft. This subset is narrower than all property-related records in the temporal analysis.
+
+```{r}
+#| label: run-spatial-analysis
+source("RQ2_space/crime_rq2.R")
+```
+
+```{r}
+#| label: display-helpers
+#| include: false
+library(readr)
+library(dplyr)
+show_table <- function(path, digits = 2) {
+  knitr::kable(read_csv(path, show_col_types = FALSE), digits = digits)
+}
+```
+
+## Concentration across labels
+
+All nonmissing ZIP labels are retained, including low-frequency or unusual labels. These labels are not validated municipal polygons. Counts are not area densities or per-capita risks. Shares refer only to selected cases with usable ZIP labels.
+
+![Selected case shares by ZIP and period.](../figures/zip_period.png){fig-alt="Shares of selected theft and burglary cases across reported ZIP labels for each study period."}
+
+```{r}
+show_table("tables/zip_period.csv", 3)
+```
+
+## Category differences
+
+The table below lets the reader compare spatial distributions of vehicle break-ins, vehicle theft, building burglary and other theft. Each type has its own denominator, and rare ZIP/type cells should not be overinterpreted. The displayed table shows the latest-period top three per type; the complete table is saved in `tables/zip_by_type.csv`.
+
+```{r}
+read_csv("tables/zip_by_type.csv", show_col_types = FALSE) |>
+  filter(period == "2022-2025", rank <= 3) |>
+  select(spatial_group, zip, n, share, rank) |>
+  knitr::kable(digits = 3)
+```
+
+## Persistence without selecting on future outcomes
+
+The top-three ZIP labels are selected using **only 2016-2019 counts**, with ZIP label ascending as a deterministic tie-breaker. That list is frozen before evaluating later-period shares and ranks. High persistence is an empirical possibility, not a built-in condition of the selection rule.
+
+![Annual ZIP shares.](../figures/zip_year_heatmap.png){fig-alt="Heatmap of the annual share of selected cases for each reported ZIP label."}
+
+![Later performance of the fixed baseline hotspots.](../figures/baseline_hotspot_tracking.png){fig-alt="Period shares tracking the three ZIP labels selected in the baseline period."}
+
+```{r}
+show_table("tables/baseline_hotspots.csv", 3)
+show_table("tables/baseline_hotspot_combined.csv", 3)
+```
+
+## Sensitivity to low-volume labels
+
+The denominator sensitivity retains only the eight ZIP labels with the largest baseline counts, while keeping the same fixed top-three labels. It asks whether small-volume labels materially change the concentration estimate. It does **not** establish ZIP accuracy or municipal jurisdiction.
+
+![Denominator sensitivity.](../figures/spatial_sensitivity.png){fig-alt="Combined share of the fixed baseline top-three ZIP labels under all-label and baseline-top-eight denominators."}
+
+```{r}
+show_table("tables/spatial_sensitivity.csv", 3)
+```
+
+## Saved report inputs
+
+The following final step writes compact narrative inputs from the already-computed result tables and records the execution environment. The main report reads those saved values and figures.
+
+```{r}
+#| label: save-report-values
+source("scripts/04_report_values.R")
+writeLines(capture.output(sessionInfo()), "tables/session_info.txt")
+```
+
+## Limitations
+
+A frequent ZIP label can reflect its size, commercial activity, parking, traffic and reporting as well as underlying offending. Without a denominator for people or exposure, the results are concentration measures. The records cannot support precise street-level locations, neighborhood boundary claims or causal explanations for persistence.

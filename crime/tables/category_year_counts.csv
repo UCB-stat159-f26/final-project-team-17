@@ -1,0 +1,452 @@
+year,incident_type,case_count,crime_family,include_crime,include_spatial,spatial_group,main_analysis_year
+2016,2nd Response,73,Excluded,FALSE,FALSE,,TRUE
+2017,2nd Response,92,Excluded,FALSE,FALSE,,TRUE
+2018,2nd Response,14,Excluded,FALSE,FALSE,,TRUE
+2019,2nd Response,12,Excluded,FALSE,FALSE,,TRUE
+2020,2nd Response,13,Excluded,FALSE,FALSE,,TRUE
+2021,2nd Response,13,Excluded,FALSE,FALSE,,TRUE
+2022,2nd Response,15,Excluded,FALSE,FALSE,,TRUE
+2023,2nd Response,13,Excluded,FALSE,FALSE,,TRUE
+2024,2nd Response,16,Excluded,FALSE,FALSE,,TRUE
+2025,2nd Response,10,Excluded,FALSE,FALSE,,TRUE
+2026,2nd Response,21,Excluded,FALSE,FALSE,,FALSE
+2016,Alcohol Related Offense,321,Other selected offenses,TRUE,FALSE,,TRUE
+2017,Alcohol Related Offense,298,Other selected offenses,TRUE,FALSE,,TRUE
+2018,Alcohol Related Offense,110,Other selected offenses,TRUE,FALSE,,TRUE
+2019,Alcohol Related Offense,207,Other selected offenses,TRUE,FALSE,,TRUE
+2020,Alcohol Related Offense,115,Other selected offenses,TRUE,FALSE,,TRUE
+2021,Alcohol Related Offense,76,Other selected offenses,TRUE,FALSE,,TRUE
+2022,Alcohol Related Offense,101,Other selected offenses,TRUE,FALSE,,TRUE
+2023,Alcohol Related Offense,73,Other selected offenses,TRUE,FALSE,,TRUE
+2024,Alcohol Related Offense,48,Other selected offenses,TRUE,FALSE,,TRUE
+2025,Alcohol Related Offense,67,Other selected offenses,TRUE,FALSE,,TRUE
+2026,Alcohol Related Offense,63,Other selected offenses,TRUE,FALSE,,FALSE
+2016,Arson,21,Property-related,TRUE,FALSE,,TRUE
+2017,Arson,32,Property-related,TRUE,FALSE,,TRUE
+2018,Arson,34,Property-related,TRUE,FALSE,,TRUE
+2019,Arson,25,Property-related,TRUE,FALSE,,TRUE
+2020,Arson,60,Property-related,TRUE,FALSE,,TRUE
+2021,Arson,82,Property-related,TRUE,FALSE,,TRUE
+2022,Arson,52,Property-related,TRUE,FALSE,,TRUE
+2023,Arson,75,Property-related,TRUE,FALSE,,TRUE
+2024,Arson,46,Property-related,TRUE,FALSE,,TRUE
+2025,Arson,58,Property-related,TRUE,FALSE,,TRUE
+2026,Arson,48,Property-related,TRUE,FALSE,,FALSE
+2016,Assault/Battery Felony,140,Violence-related,TRUE,FALSE,,TRUE
+2017,Assault/Battery Felony,169,Violence-related,TRUE,FALSE,,TRUE
+2018,Assault/Battery Felony,140,Violence-related,TRUE,FALSE,,TRUE
+2019,Assault/Battery Felony,152,Violence-related,TRUE,FALSE,,TRUE
+2020,Assault/Battery Felony,148,Violence-related,TRUE,FALSE,,TRUE
+2021,Assault/Battery Felony,153,Violence-related,TRUE,FALSE,,TRUE
+2022,Assault/Battery Felony,215,Violence-related,TRUE,FALSE,,TRUE
+2023,Assault/Battery Felony,208,Violence-related,TRUE,FALSE,,TRUE
+2024,Assault/Battery Felony,191,Violence-related,TRUE,FALSE,,TRUE
+2025,Assault/Battery Felony,169,Violence-related,TRUE,FALSE,,TRUE
+2026,Assault/Battery Felony,194,Violence-related,TRUE,FALSE,,FALSE
+2016,Assault/Battery Misdemeanor,480,Violence-related,TRUE,FALSE,,TRUE
+2017,Assault/Battery Misdemeanor,506,Violence-related,TRUE,FALSE,,TRUE
+2018,Assault/Battery Misdemeanor,386,Violence-related,TRUE,FALSE,,TRUE
+2019,Assault/Battery Misdemeanor,383,Violence-related,TRUE,FALSE,,TRUE
+2020,Assault/Battery Misdemeanor,343,Violence-related,TRUE,FALSE,,TRUE
+2021,Assault/Battery Misdemeanor,410,Violence-related,TRUE,FALSE,,TRUE
+2022,Assault/Battery Misdemeanor,498,Violence-related,TRUE,FALSE,,TRUE
+2023,Assault/Battery Misdemeanor,576,Violence-related,TRUE,FALSE,,TRUE
+2024,Assault/Battery Misdemeanor,560,Violence-related,TRUE,FALSE,,TRUE
+2025,Assault/Battery Misdemeanor,587,Violence-related,TRUE,FALSE,,TRUE
+2026,Assault/Battery Misdemeanor,513,Violence-related,TRUE,FALSE,,FALSE
+2016,Brandishing a weapon,47,Violence-related,TRUE,FALSE,,TRUE
+2017,Brandishing a weapon,51,Violence-related,TRUE,FALSE,,TRUE
+2018,Brandishing a weapon,66,Violence-related,TRUE,FALSE,,TRUE
+2019,Brandishing a weapon,50,Violence-related,TRUE,FALSE,,TRUE
+2020,Brandishing a weapon,66,Violence-related,TRUE,FALSE,,TRUE
+2021,Brandishing a weapon,88,Violence-related,TRUE,FALSE,,TRUE
+2022,Brandishing a weapon,87,Violence-related,TRUE,FALSE,,TRUE
+2023,Brandishing a weapon,99,Violence-related,TRUE,FALSE,,TRUE
+2024,Brandishing a weapon,92,Violence-related,TRUE,FALSE,,TRUE
+2025,Brandishing a weapon,71,Violence-related,TRUE,FALSE,,TRUE
+2026,Brandishing a weapon,83,Violence-related,TRUE,FALSE,,FALSE
+2016,Burglary Auto,1576,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2017,Burglary Auto,2069,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2018,Burglary Auto,1647,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2019,Burglary Auto,2452,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2020,Burglary Auto,1044,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2021,Burglary Auto,1027,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2022,Burglary Auto,1260,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2023,Burglary Auto,1474,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2024,Burglary Auto,1154,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2025,Burglary Auto,693,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2026,Burglary Auto,472,Property-related,TRUE,TRUE,Vehicle break-ins,FALSE
+2016,Burglary Commercial,210,Property-related,TRUE,TRUE,Building burglary,TRUE
+2017,Burglary Commercial,236,Property-related,TRUE,TRUE,Building burglary,TRUE
+2018,Burglary Commercial,275,Property-related,TRUE,TRUE,Building burglary,TRUE
+2019,Burglary Commercial,308,Property-related,TRUE,TRUE,Building burglary,TRUE
+2020,Burglary Commercial,324,Property-related,TRUE,TRUE,Building burglary,TRUE
+2021,Burglary Commercial,317,Property-related,TRUE,TRUE,Building burglary,TRUE
+2022,Burglary Commercial,436,Property-related,TRUE,TRUE,Building burglary,TRUE
+2023,Burglary Commercial,570,Property-related,TRUE,TRUE,Building burglary,TRUE
+2024,Burglary Commercial,400,Property-related,TRUE,TRUE,Building burglary,TRUE
+2025,Burglary Commercial,276,Property-related,TRUE,TRUE,Building burglary,TRUE
+2026,Burglary Commercial,191,Property-related,TRUE,TRUE,Building burglary,FALSE
+2016,Burglary Residential,595,Property-related,TRUE,TRUE,Building burglary,TRUE
+2017,Burglary Residential,560,Property-related,TRUE,TRUE,Building burglary,TRUE
+2018,Burglary Residential,596,Property-related,TRUE,TRUE,Building burglary,TRUE
+2019,Burglary Residential,478,Property-related,TRUE,TRUE,Building burglary,TRUE
+2020,Burglary Residential,513,Property-related,TRUE,TRUE,Building burglary,TRUE
+2021,Burglary Residential,572,Property-related,TRUE,TRUE,Building burglary,TRUE
+2022,Burglary Residential,629,Property-related,TRUE,TRUE,Building burglary,TRUE
+2023,Burglary Residential,634,Property-related,TRUE,TRUE,Building burglary,TRUE
+2024,Burglary Residential,386,Property-related,TRUE,TRUE,Building burglary,TRUE
+2025,Burglary Residential,397,Property-related,TRUE,TRUE,Building burglary,TRUE
+2026,Burglary Residential,361,Property-related,TRUE,TRUE,Building burglary,FALSE
+2016,Child Abuse,52,Violence-related,TRUE,FALSE,,TRUE
+2017,Child Abuse,65,Violence-related,TRUE,FALSE,,TRUE
+2018,Child Abuse,42,Violence-related,TRUE,FALSE,,TRUE
+2019,Child Abuse,28,Violence-related,TRUE,FALSE,,TRUE
+2020,Child Abuse,25,Violence-related,TRUE,FALSE,,TRUE
+2021,Child Abuse,34,Violence-related,TRUE,FALSE,,TRUE
+2022,Child Abuse,35,Violence-related,TRUE,FALSE,,TRUE
+2023,Child Abuse,30,Violence-related,TRUE,FALSE,,TRUE
+2024,Child Abuse,25,Violence-related,TRUE,FALSE,,TRUE
+2025,Child Abuse,60,Violence-related,TRUE,FALSE,,TRUE
+2026,Child Abuse,63,Violence-related,TRUE,FALSE,,FALSE
+2016,City Incident Documentation,0,Excluded,FALSE,FALSE,,TRUE
+2017,City Incident Documentation,0,Excluded,FALSE,FALSE,,TRUE
+2018,City Incident Documentation,0,Excluded,FALSE,FALSE,,TRUE
+2019,City Incident Documentation,3,Excluded,FALSE,FALSE,,TRUE
+2020,City Incident Documentation,2,Excluded,FALSE,FALSE,,TRUE
+2021,City Incident Documentation,3,Excluded,FALSE,FALSE,,TRUE
+2022,City Incident Documentation,2,Excluded,FALSE,FALSE,,TRUE
+2023,City Incident Documentation,2,Excluded,FALSE,FALSE,,TRUE
+2024,City Incident Documentation,3,Excluded,FALSE,FALSE,,TRUE
+2025,City Incident Documentation,3,Excluded,FALSE,FALSE,,TRUE
+2026,City Incident Documentation,2,Excluded,FALSE,FALSE,,FALSE
+2016,Death Investigation,1,Excluded,FALSE,FALSE,,TRUE
+2017,Death Investigation,0,Excluded,FALSE,FALSE,,TRUE
+2018,Death Investigation,0,Excluded,FALSE,FALSE,,TRUE
+2019,Death Investigation,2,Excluded,FALSE,FALSE,,TRUE
+2020,Death Investigation,0,Excluded,FALSE,FALSE,,TRUE
+2021,Death Investigation,1,Excluded,FALSE,FALSE,,TRUE
+2022,Death Investigation,0,Excluded,FALSE,FALSE,,TRUE
+2023,Death Investigation,0,Excluded,FALSE,FALSE,,TRUE
+2024,Death Investigation,1,Excluded,FALSE,FALSE,,TRUE
+2025,Death Investigation,0,Excluded,FALSE,FALSE,,TRUE
+2026,Death Investigation,2,Excluded,FALSE,FALSE,,FALSE
+2016,Disturbance,714,Excluded,FALSE,FALSE,,TRUE
+2017,Disturbance,780,Excluded,FALSE,FALSE,,TRUE
+2018,Disturbance,582,Excluded,FALSE,FALSE,,TRUE
+2019,Disturbance,694,Excluded,FALSE,FALSE,,TRUE
+2020,Disturbance,644,Excluded,FALSE,FALSE,,TRUE
+2021,Disturbance,646,Excluded,FALSE,FALSE,,TRUE
+2022,Disturbance,947,Excluded,FALSE,FALSE,,TRUE
+2023,Disturbance,956,Excluded,FALSE,FALSE,,TRUE
+2024,Disturbance,915,Excluded,FALSE,FALSE,,TRUE
+2025,Disturbance,985,Excluded,FALSE,FALSE,,TRUE
+2026,Disturbance,875,Excluded,FALSE,FALSE,,FALSE
+2016,Disturbance - Noise,5,Excluded,FALSE,FALSE,,TRUE
+2017,Disturbance - Noise,0,Excluded,FALSE,FALSE,,TRUE
+2018,Disturbance - Noise,4,Excluded,FALSE,FALSE,,TRUE
+2019,Disturbance - Noise,5,Excluded,FALSE,FALSE,,TRUE
+2020,Disturbance - Noise,1,Excluded,FALSE,FALSE,,TRUE
+2021,Disturbance - Noise,4,Excluded,FALSE,FALSE,,TRUE
+2022,Disturbance - Noise,3,Excluded,FALSE,FALSE,,TRUE
+2023,Disturbance - Noise,4,Excluded,FALSE,FALSE,,TRUE
+2024,Disturbance - Noise,4,Excluded,FALSE,FALSE,,TRUE
+2025,Disturbance - Noise,4,Excluded,FALSE,FALSE,,TRUE
+2026,Disturbance - Noise,9,Excluded,FALSE,FALSE,,FALSE
+2016,Domestic violence,245,Violence-related,TRUE,FALSE,,TRUE
+2017,Domestic violence,259,Violence-related,TRUE,FALSE,,TRUE
+2018,Domestic violence,243,Violence-related,TRUE,FALSE,,TRUE
+2019,Domestic violence,269,Violence-related,TRUE,FALSE,,TRUE
+2020,Domestic violence,233,Violence-related,TRUE,FALSE,,TRUE
+2021,Domestic violence,220,Violence-related,TRUE,FALSE,,TRUE
+2022,Domestic violence,249,Violence-related,TRUE,FALSE,,TRUE
+2023,Domestic violence,253,Violence-related,TRUE,FALSE,,TRUE
+2024,Domestic violence,290,Violence-related,TRUE,FALSE,,TRUE
+2025,Domestic violence,310,Violence-related,TRUE,FALSE,,TRUE
+2026,Domestic violence,281,Violence-related,TRUE,FALSE,,FALSE
+2016,Driving under the influence,0,Excluded,FALSE,FALSE,,TRUE
+2017,Driving under the influence,0,Excluded,FALSE,FALSE,,TRUE
+2018,Driving under the influence,0,Excluded,FALSE,FALSE,,TRUE
+2019,Driving under the influence,1,Excluded,FALSE,FALSE,,TRUE
+2020,Driving under the influence,0,Excluded,FALSE,FALSE,,TRUE
+2021,Driving under the influence,0,Excluded,FALSE,FALSE,,TRUE
+2022,Driving under the influence,0,Excluded,FALSE,FALSE,,TRUE
+2023,Driving under the influence,0,Excluded,FALSE,FALSE,,TRUE
+2024,Driving under the influence,0,Excluded,FALSE,FALSE,,TRUE
+2025,Driving under the influence,0,Excluded,FALSE,FALSE,,TRUE
+2026,Driving under the influence,38,Excluded,FALSE,FALSE,,FALSE
+2016,Fraud/Forgery,283,Property-related,TRUE,FALSE,,TRUE
+2017,Fraud/Forgery,229,Property-related,TRUE,FALSE,,TRUE
+2018,Fraud/Forgery,237,Property-related,TRUE,FALSE,,TRUE
+2019,Fraud/Forgery,284,Property-related,TRUE,FALSE,,TRUE
+2020,Fraud/Forgery,181,Property-related,TRUE,FALSE,,TRUE
+2021,Fraud/Forgery,190,Property-related,TRUE,FALSE,,TRUE
+2022,Fraud/Forgery,321,Property-related,TRUE,FALSE,,TRUE
+2023,Fraud/Forgery,329,Property-related,TRUE,FALSE,,TRUE
+2024,Fraud/Forgery,358,Property-related,TRUE,FALSE,,TRUE
+2025,Fraud/Forgery,383,Property-related,TRUE,FALSE,,TRUE
+2026,Fraud/Forgery,325,Property-related,TRUE,FALSE,,FALSE
+2016,Gun/Weapon,77,Other selected offenses,TRUE,FALSE,,TRUE
+2017,Gun/Weapon,78,Other selected offenses,TRUE,FALSE,,TRUE
+2018,Gun/Weapon,50,Other selected offenses,TRUE,FALSE,,TRUE
+2019,Gun/Weapon,77,Other selected offenses,TRUE,FALSE,,TRUE
+2020,Gun/Weapon,60,Other selected offenses,TRUE,FALSE,,TRUE
+2021,Gun/Weapon,90,Other selected offenses,TRUE,FALSE,,TRUE
+2022,Gun/Weapon,92,Other selected offenses,TRUE,FALSE,,TRUE
+2023,Gun/Weapon,67,Other selected offenses,TRUE,FALSE,,TRUE
+2024,Gun/Weapon,70,Other selected offenses,TRUE,FALSE,,TRUE
+2025,Gun/Weapon,61,Other selected offenses,TRUE,FALSE,,TRUE
+2026,Gun/Weapon,26,Other selected offenses,TRUE,FALSE,,FALSE
+2016,Homicide,2,Violence-related,TRUE,FALSE,,TRUE
+2017,Homicide,2,Violence-related,TRUE,FALSE,,TRUE
+2018,Homicide,2,Violence-related,TRUE,FALSE,,TRUE
+2019,Homicide,0,Violence-related,TRUE,FALSE,,TRUE
+2020,Homicide,8,Violence-related,TRUE,FALSE,,TRUE
+2021,Homicide,0,Violence-related,TRUE,FALSE,,TRUE
+2022,Homicide,3,Violence-related,TRUE,FALSE,,TRUE
+2023,Homicide,1,Violence-related,TRUE,FALSE,,TRUE
+2024,Homicide,4,Violence-related,TRUE,FALSE,,TRUE
+2025,Homicide,1,Violence-related,TRUE,FALSE,,TRUE
+2026,Homicide,1,Violence-related,TRUE,FALSE,,FALSE
+2016,Identity Theft,462,Property-related,TRUE,FALSE,,TRUE
+2017,Identity Theft,349,Property-related,TRUE,FALSE,,TRUE
+2018,Identity Theft,293,Property-related,TRUE,FALSE,,TRUE
+2019,Identity Theft,301,Property-related,TRUE,FALSE,,TRUE
+2020,Identity Theft,313,Property-related,TRUE,FALSE,,TRUE
+2021,Identity Theft,196,Property-related,TRUE,FALSE,,TRUE
+2022,Identity Theft,267,Property-related,TRUE,FALSE,,TRUE
+2023,Identity Theft,280,Property-related,TRUE,FALSE,,TRUE
+2024,Identity Theft,196,Property-related,TRUE,FALSE,,TRUE
+2025,Identity Theft,169,Property-related,TRUE,FALSE,,TRUE
+2026,Identity Theft,171,Property-related,TRUE,FALSE,,FALSE
+2016,Kidnapping,8,Violence-related,TRUE,FALSE,,TRUE
+2017,Kidnapping,2,Violence-related,TRUE,FALSE,,TRUE
+2018,Kidnapping,5,Violence-related,TRUE,FALSE,,TRUE
+2019,Kidnapping,5,Violence-related,TRUE,FALSE,,TRUE
+2020,Kidnapping,2,Violence-related,TRUE,FALSE,,TRUE
+2021,Kidnapping,1,Violence-related,TRUE,FALSE,,TRUE
+2022,Kidnapping,6,Violence-related,TRUE,FALSE,,TRUE
+2023,Kidnapping,3,Violence-related,TRUE,FALSE,,TRUE
+2024,Kidnapping,2,Violence-related,TRUE,FALSE,,TRUE
+2025,Kidnapping,3,Violence-related,TRUE,FALSE,,TRUE
+2026,Kidnapping,0,Violence-related,TRUE,FALSE,,FALSE
+2016,Missing Adult,1,Excluded,FALSE,FALSE,,TRUE
+2017,Missing Adult,1,Excluded,FALSE,FALSE,,TRUE
+2018,Missing Adult,0,Excluded,FALSE,FALSE,,TRUE
+2019,Missing Adult,1,Excluded,FALSE,FALSE,,TRUE
+2020,Missing Adult,0,Excluded,FALSE,FALSE,,TRUE
+2021,Missing Adult,0,Excluded,FALSE,FALSE,,TRUE
+2022,Missing Adult,0,Excluded,FALSE,FALSE,,TRUE
+2023,Missing Adult,0,Excluded,FALSE,FALSE,,TRUE
+2024,Missing Adult,0,Excluded,FALSE,FALSE,,TRUE
+2025,Missing Adult,0,Excluded,FALSE,FALSE,,TRUE
+2026,Missing Adult,0,Excluded,FALSE,FALSE,,FALSE
+2016,Missing Junvenile,10,Excluded,FALSE,FALSE,,TRUE
+2017,Missing Junvenile,13,Excluded,FALSE,FALSE,,TRUE
+2018,Missing Junvenile,6,Excluded,FALSE,FALSE,,TRUE
+2019,Missing Junvenile,2,Excluded,FALSE,FALSE,,TRUE
+2020,Missing Junvenile,2,Excluded,FALSE,FALSE,,TRUE
+2021,Missing Junvenile,4,Excluded,FALSE,FALSE,,TRUE
+2022,Missing Junvenile,8,Excluded,FALSE,FALSE,,TRUE
+2023,Missing Junvenile,1,Excluded,FALSE,FALSE,,TRUE
+2024,Missing Junvenile,3,Excluded,FALSE,FALSE,,TRUE
+2025,Missing Junvenile,2,Excluded,FALSE,FALSE,,TRUE
+2026,Missing Junvenile,3,Excluded,FALSE,FALSE,,FALSE
+2016,Municipal Code Offense,11,Excluded,FALSE,FALSE,,TRUE
+2017,Municipal Code Offense,22,Excluded,FALSE,FALSE,,TRUE
+2018,Municipal Code Offense,4,Excluded,FALSE,FALSE,,TRUE
+2019,Municipal Code Offense,4,Excluded,FALSE,FALSE,,TRUE
+2020,Municipal Code Offense,2,Excluded,FALSE,FALSE,,TRUE
+2021,Municipal Code Offense,1,Excluded,FALSE,FALSE,,TRUE
+2022,Municipal Code Offense,2,Excluded,FALSE,FALSE,,TRUE
+2023,Municipal Code Offense,2,Excluded,FALSE,FALSE,,TRUE
+2024,Municipal Code Offense,5,Excluded,FALSE,FALSE,,TRUE
+2025,Municipal Code Offense,2,Excluded,FALSE,FALSE,,TRUE
+2026,Municipal Code Offense,1,Excluded,FALSE,FALSE,,FALSE
+2016,Narcotics Violation,596,Other selected offenses,TRUE,FALSE,,TRUE
+2017,Narcotics Violation,580,Other selected offenses,TRUE,FALSE,,TRUE
+2018,Narcotics Violation,283,Other selected offenses,TRUE,FALSE,,TRUE
+2019,Narcotics Violation,349,Other selected offenses,TRUE,FALSE,,TRUE
+2020,Narcotics Violation,305,Other selected offenses,TRUE,FALSE,,TRUE
+2021,Narcotics Violation,151,Other selected offenses,TRUE,FALSE,,TRUE
+2022,Narcotics Violation,239,Other selected offenses,TRUE,FALSE,,TRUE
+2023,Narcotics Violation,144,Other selected offenses,TRUE,FALSE,,TRUE
+2024,Narcotics Violation,196,Other selected offenses,TRUE,FALSE,,TRUE
+2025,Narcotics Violation,334,Other selected offenses,TRUE,FALSE,,TRUE
+2026,Narcotics Violation,316,Other selected offenses,TRUE,FALSE,,FALSE
+2016,Outside Agency Report,19,Excluded,FALSE,FALSE,,TRUE
+2017,Outside Agency Report,17,Excluded,FALSE,FALSE,,TRUE
+2018,Outside Agency Report,14,Excluded,FALSE,FALSE,,TRUE
+2019,Outside Agency Report,19,Excluded,FALSE,FALSE,,TRUE
+2020,Outside Agency Report,8,Excluded,FALSE,FALSE,,TRUE
+2021,Outside Agency Report,8,Excluded,FALSE,FALSE,,TRUE
+2022,Outside Agency Report,8,Excluded,FALSE,FALSE,,TRUE
+2023,Outside Agency Report,11,Excluded,FALSE,FALSE,,TRUE
+2024,Outside Agency Report,20,Excluded,FALSE,FALSE,,TRUE
+2025,Outside Agency Report,25,Excluded,FALSE,FALSE,,TRUE
+2026,Outside Agency Report,10,Excluded,FALSE,FALSE,,FALSE
+2016,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2017,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2018,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2019,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2020,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2021,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2022,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2023,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2024,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2025,Property Control,0,Excluded,FALSE,FALSE,,TRUE
+2026,Property Control,1,Excluded,FALSE,FALSE,,FALSE
+2016,"Prostitution, gambling, etc.",2,Other selected offenses,TRUE,FALSE,,TRUE
+2017,"Prostitution, gambling, etc.",3,Other selected offenses,TRUE,FALSE,,TRUE
+2018,"Prostitution, gambling, etc.",5,Other selected offenses,TRUE,FALSE,,TRUE
+2019,"Prostitution, gambling, etc.",5,Other selected offenses,TRUE,FALSE,,TRUE
+2020,"Prostitution, gambling, etc.",0,Other selected offenses,TRUE,FALSE,,TRUE
+2021,"Prostitution, gambling, etc.",0,Other selected offenses,TRUE,FALSE,,TRUE
+2022,"Prostitution, gambling, etc.",1,Other selected offenses,TRUE,FALSE,,TRUE
+2023,"Prostitution, gambling, etc.",5,Other selected offenses,TRUE,FALSE,,TRUE
+2024,"Prostitution, gambling, etc.",8,Other selected offenses,TRUE,FALSE,,TRUE
+2025,"Prostitution, gambling, etc.",6,Other selected offenses,TRUE,FALSE,,TRUE
+2026,"Prostitution, gambling, etc.",0,Other selected offenses,TRUE,FALSE,,FALSE
+2016,Robbery,361,Violence-related,TRUE,FALSE,,TRUE
+2017,Robbery,368,Violence-related,TRUE,FALSE,,TRUE
+2018,Robbery,367,Violence-related,TRUE,FALSE,,TRUE
+2019,Robbery,358,Violence-related,TRUE,FALSE,,TRUE
+2020,Robbery,282,Violence-related,TRUE,FALSE,,TRUE
+2021,Robbery,271,Violence-related,TRUE,FALSE,,TRUE
+2022,Robbery,285,Violence-related,TRUE,FALSE,,TRUE
+2023,Robbery,368,Violence-related,TRUE,FALSE,,TRUE
+2024,Robbery,213,Violence-related,TRUE,FALSE,,TRUE
+2025,Robbery,155,Violence-related,TRUE,FALSE,,TRUE
+2026,Robbery,133,Violence-related,TRUE,FALSE,,FALSE
+2016,Runaway Juvenile (601 W&I),14,Excluded,FALSE,FALSE,,TRUE
+2017,Runaway Juvenile (601 W&I),9,Excluded,FALSE,FALSE,,TRUE
+2018,Runaway Juvenile (601 W&I),10,Excluded,FALSE,FALSE,,TRUE
+2019,Runaway Juvenile (601 W&I),4,Excluded,FALSE,FALSE,,TRUE
+2020,Runaway Juvenile (601 W&I),1,Excluded,FALSE,FALSE,,TRUE
+2021,Runaway Juvenile (601 W&I),2,Excluded,FALSE,FALSE,,TRUE
+2022,Runaway Juvenile (601 W&I),10,Excluded,FALSE,FALSE,,TRUE
+2023,Runaway Juvenile (601 W&I),7,Excluded,FALSE,FALSE,,TRUE
+2024,Runaway Juvenile (601 W&I),8,Excluded,FALSE,FALSE,,TRUE
+2025,Runaway Juvenile (601 W&I),8,Excluded,FALSE,FALSE,,TRUE
+2026,Runaway Juvenile (601 W&I),1,Excluded,FALSE,FALSE,,FALSE
+2016,Sexual Assault Felony,55,Violence-related,TRUE,FALSE,,TRUE
+2017,Sexual Assault Felony,75,Violence-related,TRUE,FALSE,,TRUE
+2018,Sexual Assault Felony,57,Violence-related,TRUE,FALSE,,TRUE
+2019,Sexual Assault Felony,86,Violence-related,TRUE,FALSE,,TRUE
+2020,Sexual Assault Felony,49,Violence-related,TRUE,FALSE,,TRUE
+2021,Sexual Assault Felony,54,Violence-related,TRUE,FALSE,,TRUE
+2022,Sexual Assault Felony,70,Violence-related,TRUE,FALSE,,TRUE
+2023,Sexual Assault Felony,97,Violence-related,TRUE,FALSE,,TRUE
+2024,Sexual Assault Felony,71,Violence-related,TRUE,FALSE,,TRUE
+2025,Sexual Assault Felony,102,Violence-related,TRUE,FALSE,,TRUE
+2026,Sexual Assault Felony,63,Violence-related,TRUE,FALSE,,FALSE
+2016,Sexual Assault Juvenile,26,Violence-related,TRUE,FALSE,,TRUE
+2017,Sexual Assault Juvenile,28,Violence-related,TRUE,FALSE,,TRUE
+2018,Sexual Assault Juvenile,29,Violence-related,TRUE,FALSE,,TRUE
+2019,Sexual Assault Juvenile,35,Violence-related,TRUE,FALSE,,TRUE
+2020,Sexual Assault Juvenile,27,Violence-related,TRUE,FALSE,,TRUE
+2021,Sexual Assault Juvenile,36,Violence-related,TRUE,FALSE,,TRUE
+2022,Sexual Assault Juvenile,45,Violence-related,TRUE,FALSE,,TRUE
+2023,Sexual Assault Juvenile,26,Violence-related,TRUE,FALSE,,TRUE
+2024,Sexual Assault Juvenile,17,Violence-related,TRUE,FALSE,,TRUE
+2025,Sexual Assault Juvenile,0,Violence-related,TRUE,FALSE,,TRUE
+2026,Sexual Assault Juvenile,0,Violence-related,TRUE,FALSE,,FALSE
+2016,Sexual Assault Misdemeanor,48,Violence-related,TRUE,FALSE,,TRUE
+2017,Sexual Assault Misdemeanor,51,Violence-related,TRUE,FALSE,,TRUE
+2018,Sexual Assault Misdemeanor,24,Violence-related,TRUE,FALSE,,TRUE
+2019,Sexual Assault Misdemeanor,55,Violence-related,TRUE,FALSE,,TRUE
+2020,Sexual Assault Misdemeanor,29,Violence-related,TRUE,FALSE,,TRUE
+2021,Sexual Assault Misdemeanor,34,Violence-related,TRUE,FALSE,,TRUE
+2022,Sexual Assault Misdemeanor,55,Violence-related,TRUE,FALSE,,TRUE
+2023,Sexual Assault Misdemeanor,57,Violence-related,TRUE,FALSE,,TRUE
+2024,Sexual Assault Misdemeanor,40,Violence-related,TRUE,FALSE,,TRUE
+2025,Sexual Assault Misdemeanor,43,Violence-related,TRUE,FALSE,,TRUE
+2026,Sexual Assault Misdemeanor,40,Violence-related,TRUE,FALSE,,FALSE
+2016,Theft Felony (over $950),412,Property-related,TRUE,TRUE,Other theft,TRUE
+2017,Theft Felony (over $950),507,Property-related,TRUE,TRUE,Other theft,TRUE
+2018,Theft Felony (over $950),492,Property-related,TRUE,TRUE,Other theft,TRUE
+2019,Theft Felony (over $950),639,Property-related,TRUE,TRUE,Other theft,TRUE
+2020,Theft Felony (over $950),745,Property-related,TRUE,TRUE,Other theft,TRUE
+2021,Theft Felony (over $950),755,Property-related,TRUE,TRUE,Other theft,TRUE
+2022,Theft Felony (over $950),976,Property-related,TRUE,TRUE,Other theft,TRUE
+2023,Theft Felony (over $950),807,Property-related,TRUE,TRUE,Other theft,TRUE
+2024,Theft Felony (over $950),660,Property-related,TRUE,TRUE,Other theft,TRUE
+2025,Theft Felony (over $950),544,Property-related,TRUE,TRUE,Other theft,TRUE
+2026,Theft Felony (over $950),638,Property-related,TRUE,TRUE,Other theft,FALSE
+2016,Theft Misdemeanor (Under $950),1699,Property-related,TRUE,TRUE,Other theft,TRUE
+2017,Theft Misdemeanor (Under $950),1753,Property-related,TRUE,TRUE,Other theft,TRUE
+2018,Theft Misdemeanor (Under $950),1590,Property-related,TRUE,TRUE,Other theft,TRUE
+2019,Theft Misdemeanor (Under $950),1622,Property-related,TRUE,TRUE,Other theft,TRUE
+2020,Theft Misdemeanor (Under $950),1628,Property-related,TRUE,TRUE,Other theft,TRUE
+2021,Theft Misdemeanor (Under $950),1373,Property-related,TRUE,TRUE,Other theft,TRUE
+2022,Theft Misdemeanor (Under $950),1530,Property-related,TRUE,TRUE,Other theft,TRUE
+2023,Theft Misdemeanor (Under $950),1569,Property-related,TRUE,TRUE,Other theft,TRUE
+2024,Theft Misdemeanor (Under $950),1832,Property-related,TRUE,TRUE,Other theft,TRUE
+2025,Theft Misdemeanor (Under $950),1904,Property-related,TRUE,TRUE,Other theft,TRUE
+2026,Theft Misdemeanor (Under $950),1797,Property-related,TRUE,TRUE,Other theft,FALSE
+2016,Theft from Auto,247,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2017,Theft from Auto,279,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2018,Theft from Auto,212,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2019,Theft from Auto,275,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2020,Theft from Auto,539,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2021,Theft from Auto,517,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2022,Theft from Auto,709,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2023,Theft from Auto,512,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2024,Theft from Auto,531,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2025,Theft from Auto,493,Property-related,TRUE,TRUE,Vehicle break-ins,TRUE
+2026,Theft from Auto,497,Property-related,TRUE,TRUE,Vehicle break-ins,FALSE
+2016,Theft from Person,46,Property-related,TRUE,TRUE,Other theft,TRUE
+2017,Theft from Person,55,Property-related,TRUE,TRUE,Other theft,TRUE
+2018,Theft from Person,53,Property-related,TRUE,TRUE,Other theft,TRUE
+2019,Theft from Person,61,Property-related,TRUE,TRUE,Other theft,TRUE
+2020,Theft from Person,21,Property-related,TRUE,TRUE,Other theft,TRUE
+2021,Theft from Person,23,Property-related,TRUE,TRUE,Other theft,TRUE
+2022,Theft from Person,43,Property-related,TRUE,TRUE,Other theft,TRUE
+2023,Theft from Person,50,Property-related,TRUE,TRUE,Other theft,TRUE
+2024,Theft from Person,42,Property-related,TRUE,TRUE,Other theft,TRUE
+2025,Theft from Person,27,Property-related,TRUE,TRUE,Other theft,TRUE
+2026,Theft from Person,16,Property-related,TRUE,TRUE,Other theft,FALSE
+2016,Vandalism,782,Property-related,TRUE,FALSE,,TRUE
+2017,Vandalism,903,Property-related,TRUE,FALSE,,TRUE
+2018,Vandalism,607,Property-related,TRUE,FALSE,,TRUE
+2019,Vandalism,603,Property-related,TRUE,FALSE,,TRUE
+2020,Vandalism,575,Property-related,TRUE,FALSE,,TRUE
+2021,Vandalism,565,Property-related,TRUE,FALSE,,TRUE
+2022,Vandalism,632,Property-related,TRUE,FALSE,,TRUE
+2023,Vandalism,686,Property-related,TRUE,FALSE,,TRUE
+2024,Vandalism,539,Property-related,TRUE,FALSE,,TRUE
+2025,Vandalism,481,Property-related,TRUE,FALSE,,TRUE
+2026,Vandalism,485,Property-related,TRUE,FALSE,,FALSE
+2016,Vehicle Code Violation,215,Excluded,FALSE,FALSE,,TRUE
+2017,Vehicle Code Violation,294,Excluded,FALSE,FALSE,,TRUE
+2018,Vehicle Code Violation,150,Excluded,FALSE,FALSE,,TRUE
+2019,Vehicle Code Violation,146,Excluded,FALSE,FALSE,,TRUE
+2020,Vehicle Code Violation,125,Excluded,FALSE,FALSE,,TRUE
+2021,Vehicle Code Violation,161,Excluded,FALSE,FALSE,,TRUE
+2022,Vehicle Code Violation,208,Excluded,FALSE,FALSE,,TRUE
+2023,Vehicle Code Violation,258,Excluded,FALSE,FALSE,,TRUE
+2024,Vehicle Code Violation,291,Excluded,FALSE,FALSE,,TRUE
+2025,Vehicle Code Violation,276,Excluded,FALSE,FALSE,,TRUE
+2026,Vehicle Code Violation,330,Excluded,FALSE,FALSE,,FALSE
+2016,Vehicle Recovered,33,Excluded,FALSE,FALSE,,TRUE
+2017,Vehicle Recovered,31,Excluded,FALSE,FALSE,,TRUE
+2018,Vehicle Recovered,46,Excluded,FALSE,FALSE,,TRUE
+2019,Vehicle Recovered,27,Excluded,FALSE,FALSE,,TRUE
+2020,Vehicle Recovered,40,Excluded,FALSE,FALSE,,TRUE
+2021,Vehicle Recovered,44,Excluded,FALSE,FALSE,,TRUE
+2022,Vehicle Recovered,45,Excluded,FALSE,FALSE,,TRUE
+2023,Vehicle Recovered,42,Excluded,FALSE,FALSE,,TRUE
+2024,Vehicle Recovered,39,Excluded,FALSE,FALSE,,TRUE
+2025,Vehicle Recovered,25,Excluded,FALSE,FALSE,,TRUE
+2026,Vehicle Recovered,22,Excluded,FALSE,FALSE,,FALSE
+2016,Vehicle Stolen,653,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2017,Vehicle Stolen,616,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2018,Vehicle Stolen,533,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2019,Vehicle Stolen,503,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2020,Vehicle Stolen,808,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2021,Vehicle Stolen,1092,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2022,Vehicle Stolen,856,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2023,Vehicle Stolen,1373,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2024,Vehicle Stolen,1059,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2025,Vehicle Stolen,536,Property-related,TRUE,TRUE,Vehicle theft,TRUE
+2026,Vehicle Stolen,542,Property-related,TRUE,TRUE,Vehicle theft,FALSE
