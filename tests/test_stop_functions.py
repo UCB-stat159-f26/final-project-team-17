@@ -52,4 +52,22 @@ def test_stops_by_time():
     assert table.loc["Monday", 13] == 1     
     assert table.loc["Tuesday", 8] == 1     
     assert table.loc["Sunday", 23] == 1    
+
+def test_reason_by_race_table_rows_sum_to_one():
+    df = derive_stop_reason(make_fake_stops())
+    table = reason_by_race_table(df, min_count=1)
+    assert np.allclose(table.sum(axis=1), 1)
+
+
+def test_reason_by_race_table_merges_small_groups():
+    df = derive_stop_reason(make_fake_stops())
+    table = reason_by_race_table(df, normalize=False, min_count=2)
+    assert set(table.index) == {"White", "Other"}
+    assert table.loc["Other"].sum() == 2
+
+
+def test_one_row_per_stop():
+    out = one_row_per_stop(make_fake_stops())
+    assert len(out) == 3
+    assert out["LEA_Record_ID"].is_unique
     
