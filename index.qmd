@@ -30,6 +30,8 @@ execute:
   cache: false
 ---
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-17/HEAD)
+
 ```{r}
 #| label: narrative-saved-results
 #| include: false

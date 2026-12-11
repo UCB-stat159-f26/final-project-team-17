@@ -1,0 +1,90 @@
+---
+title: Author Contributions and Reflections
+format: html
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
+---
+
+## Author Contributions
+
+### Jiayi Wu
+
+
+I was responsible for analyzing the Berkeley Police Department Collision Data. I focused on two research questions: how traffic collision counts vary by day of the week and how collision patterns change across months and years. I used R to clean the data, calculate collision counts, and create five visualizations using ggplot2. I also wrote four reusable functions for data cleaning and collision counting by weekday, month, and year. I created tests to verify their outputs and organized my analysis into a reproducible Quarto notebook. Finally, I documented my methods and findings in a Quarto research report.
+
+I updated environment.yml to include the R and Python packages used by our team and wrote the setup and testing instructions in the README. I also updated the Makefile so that make test runs both the calls for service R tests and the police stops Python tests. I verified that both passed in the shared environment. My remaining responsibilities include bringing everyone’s contributions and reflections into one notebook and testing the full project workflow after the team’s changes are merged.
+
+### Yanghong Liu
+
+
+Yanghong Liu's contribution is the Crime module, covering changes in selected recorded cases over time and the concentration and persistence of theft-related records across reported ZIP labels. The module includes data preparation, analysis, figures, tests, a narrative report, and reproducibility support.
+
+In addition to the crime analysis, I am responsible for writing the team’s main narrative. My role is to bring together the findings from all eight research questions (RQ1–RQ8), select figures from the individual analyses, and explain what the results show across the four datasets.
+
+
+### Xiaoyang Yan
+
+I chose the Calls for Service dataset and wrote two research questions about call volume by hour and how call types differ between day and night. I cleaned the data, built the analysis and robustness check notebooks in R and Quarto, and added helper functions and tests. 
+
+I am also responsible for setting up Binder so readers can open and run our notebooks in a browser. I am also responsible for cleaning up the repository before submission and adding the project’s licensing information to the LICENSE file.
+
+### Sheldon
+
+I was responsible for the Stop Data analysis. I chose the Stop Data (2024 – Current) dataset, and explored its structure. I wrote six documented functions for loading, cleaning, and summarizing the data, along with pytest tests for them, and two processing scripts that save intermediate results for the analysis notebooks. I then analyzed how stop reasons differ by perceived race (using a chi-square test and standardized residuals) and when stops happen by hour and day of week .
+
+I am also responsible for organizing the team’s analysis notebooks and main report into a Quarto website. My role includes setting up the site navigation so readers can move from the main findings to the supporting analyses, and publishing the website on GitHub Pages.
+
+## Personal Reflections
+
+### Jiayi Wu
+
+
+Compared to Project 2, where I mainly tried to reproduce existing results, this project gave me more freedom to explore my own research questions. I learned that choosing how to analyze and present data is just as important as writing the code itself.
+
+One challenge I encountered was understanding the different date variables in the original dataset. I noticed that the weekday values did not directly match the dates, so I recalculated the weekdays in R instead of relying on the existing column. I also learned the importance of testing functions. When I tested my data cleaning function on a dataset with only one column, I found an error and fixed it using `drop = FALSE`.
+
+Another interesting part of this project was comparing monthly collision totals with average daily collisions. October had the highest total number of collisions, but September had the highest daily average. This showed me that different ways of summarizing data can lead to different conclusions.
+
+I also improved my code by replacing manually entered monthly calendar days with automatically calculated values. This helped me understand why hard-coded numbers can make an analysis less reproducible. By separating repeated calculations into reusable functions and testing them individually, I learned how to make my code easier to maintain, verify, and share with others.
+
+If I had more time or access to additional data, I would like to investigate whether traffic volume or road conditions help explain these patterns. Overall, this project helped me become more comfortable working with R, organizing my code, testing functions, and thinking critically about the results.
+
+### Yanghong Liu
+
+
+Whereas my first set of research questions examined changes in Berkeley crime reports during the coronavirus outbreak and whether the hot spots for property crimes remained the same, the final research will retain these two concepts but focus on a more limited set of crime reports.
+
+An essential aspect to consider is which observations should be included. The data file contains 152,001 observations, but only 110,998 different case numbers since one case could have more than one statute. To determine the number of observations, a row-wise approach would yield a different conclusion than counting cases. The cleaning process will check this.
+
+However, the time ratio is also influenced by the denominator. The three periods have 48, 24, and 48 months, so I analyze the ratios based on monthly averages. It is also important for me to distinguish between volume and composition. The average monthly number of property records decreased during 2020-2021, but their percentage of the chosen records increased. This may be because other categories decreased.
+
+The test for windows has altered my response to my initial query. In the primary comparison test, the monthly average in the later period is approximately 1.4% lower than in the baseline period. In contrast, in the alternate comparison test, the monthly average in the later period is roughly 11.5% higher than in the baseline period. Both the baseline and later periods change.
+
+Regarding the question about space, I understand using the baseline top-three ZIP codes as a way to track the same places throughout the period under consideration. The three ZIP codes continue to feature prominently even if the overall proportion is different. However, this does not mean that the people living there have the most personal risk.
+
+The main problem is isolating the effects of any shift in reported cases from changes in actual crime. The same standard for case-cleaning cannot verify that reporting and classification remain constant over time.
+
+If I continued this project, my next steps would focus on documenting the history of reporting and classification before moving on to a more complicated model. This way, I would have a concise record of the decisions regarding categories and denominators, which will influence what the numbers could actually say.
+
+### Xiaoyang Yan
+
+I learned that small data choices matter: leaving times in UTC would shift every hourly result, and percentages are fairer than counts because nights have fewer calls. The hardest part was merging four projects built with different tools into one website. Next time, I would agree on a shared folder layout in the first week and open pull requests earlier.
+
+### Sheldon
+
+The main thing I learned in this project was how to use branches to collaborate. In the last project, my teammate and I didn't communicate well, so we never really used branches collaboratively. This time I learned the details of working on my own branch and merging into main through pull requests. One practical lesson was that it is much cleaner to keep all of my work inside one folder that represents my part of the project. Otherwise, the repository ends up messy, with several folders of the same name (like notebooks/ or data/) containing files from different team members.
+
+I also learned how much of data analysis happens before any statistics. The Stop Data had no single "reason for stop" column, and each row was a person rather than a stop, so I had to decide how to build the variables and what to count for each question before I could analyze anything.
+
+At first I wasn't sure how to organize the files for my part. I originally thought it would be better for the whole team to share one notebooks/ folder, one data/ folder, and so on. After seeing that each of my teammates had put their work into their own folder, I realized that this makes pull requests and merging much easier, because people are much less likely to edit the same files. For the analysis itself, it was confusing that the Transparency Hub has three different stop datasets covering different years, and the project prompt didn't say which one to use.
+
+In terms of what I would do differently, I would agree on the repository structure with my team at the very beginning. I ended up moving all my files into a stops/ folder after the merge to match everyone else's layout, which could have been avoided. I would also commit my changes before switching branches, check file names and paths before running code, and write the tests together with each function instead of afterward.

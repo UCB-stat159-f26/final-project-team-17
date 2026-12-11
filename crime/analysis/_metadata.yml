@@ -1,0 +1,4 @@
+# Run the Crime pages' R code from crime/, where their paths work.
+knitr:
+  opts_knit:
+    root.dir: ".."

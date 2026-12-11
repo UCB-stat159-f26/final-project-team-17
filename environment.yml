@@ -1,9 +1,13 @@
 name: stat159-team17
+
 channels:
   - conda-forge
+
 dependencies:
-  # R and the packages used in R/ and analysis/
+  # R environment
   - r-base=4.5
+
+  # R packages
   - r-tidyverse
   - r-here
   - r-knitr
@@ -12,6 +16,26 @@ dependencies:
   - r-suncalc
   - r-testthat
   - r-withr
-  # Builds the notebooks and the website
+  - r-svglite
+
+  # Python environment
+  - python=3.12
+
+  # Python packages
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - scipy
+  - pytest
+
+  # Jupyter notebooks
+  - jupyter
+  - jupyterlab
+  - ipykernel
+  - nbformat
+  - nbclient
+
+  # Reproducibility tools
   - quarto
   - make

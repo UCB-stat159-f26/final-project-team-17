@@ -29,9 +29,10 @@ No additional date-window restriction is applied; 2026 is a partial year.
 
 Use a Python environment containing `pandas`, `numpy`, `scipy`, `matplotlib`,
 `pytest`, and Jupyter with `nbconvert` and a Python 3 `ipykernel`. These are
-the tools required by the existing scripts, tests, and notebooks. The current
-root `environment.yml` does not declare these Python packages, so confirm they
-are available in the selected environment before running these commands.
+the tools required by the existing scripts, tests, and notebooks. The shared
+root `environment.yml` declares these dependencies. Create or update the team
+environment with `make env`, then activate `stat159-team17` before running
+these commands.
 
 Starting in the repository root, prepare the saved tables and run the existing
 function tests from **`stops/`**:

@@ -1,5 +1,17 @@
 AI Documentation — STAT 159 Project 3, Team 17
 
+Yanghong Liu — Crime module
+Tool: OpenAI Codex
+
+I used Codex to discuss our project plan and improve our approach based on those discussions. Codex also helped write and debug the data-cleaning and analysis code. I used it to write tests and interpret the results of the checks.
+
+Jiayi Wu - Collision Analysis
+Tool：Chatgpt-gpt6.2
+I used ChatGPT as a supporting tool during this project, mainly for debugging R code and organizing my project files. When I encountered errors, I used it to help understand the error messages and find possible solutions. I also asked for suggestions on how to organized my files.
+
+Additionally, I used ChatGPT to clarify some R functions, check my testing code, and troubleshoot Git and Quarto issues. I used it to help organize and improve parts of my written report.
+
+
 Xiaoyang Yan — Calls for Service (RQ1 and RQ2)
 
 My role
@@ -17,7 +29,7 @@ I used Claude Code in the desktop app for an initial look at the data and a draf
 
 How I used AI
 
-* Data and implementation. Claude reviewed the Project 3 instructions, summarized the deliverables, and downloaded the Calls for Service data from Berkeley’s Transparency Hub. It drafted the R functions in `calls/R/`, the tests in `calls/tests/testthat/test-calls.R`, and the code and initial explanations in the three notebooks under `calls/analysis/`. It also drafted initial versions of `environment.yml`, `Makefile`, `_quarto.yml`, `index.qmd`, and `.gitignore`.
+* Data and implementation. Claude reviewed the Project 3 instructions, summarized the deliverables, and downloaded the Calls for Service data from Berkeley’s Transparency Hub. It drafted the R functions in `calls/R/`, the tests in `calls/tests/testthat/test-calls.R`, and the code and initial explanations in the four notebooks under `calls/analysis/`. It also drafted initial versions of `environment.yml`, `Makefile`, `_quarto.yml`, `index.qmd`, and `.gitignore`.
 * Statistical methods. Claude proposed and implemented the day-level bootstrap, chi-square tests, Cramér’s V, and a sensitivity check using sunrise and sunset times.
 * Verification and revision. Claude ran the tests, rendered the notebooks, and compared the reported numbers with the notebook output. It also reproduced the analysis in Python. A second AI agent independently recalculated the results from the raw data. After that review, Claude added tables showing calls per day, results by year, and a breakdown of evening and late-night calls. It also revised conclusions that went beyond what the data supported.
 * Code organization and study. On December 9, Claude simplified the R functions using the tidyverse style guide as a reference and reorganized my project files under `calls/`. It checked that the result tables and figures matched before and after the changes. The Python cross-check and the Chinese study notes are outside the project repository.
@@ -31,6 +43,350 @@ The following summarize my original prompts in English.
 3. Review the work against the course requirements. Check whether my section meets the instructor’s deliverables and supports the course’s learning objectives. Keep the submitted materials in English.
 4. Improve readability and organization. Use examples of concise, readable code to guide revisions while preserving accuracy. Organize my files in one folder and use brief, descriptive commit messages when committing changes.
 
-Other team members
 
-[Each team member adds their own AI-use documentation here.]
+Sheldon Yuan — Stop Data (RQ7 and RQ8)
+Tools used: Claude Sonnet 5
+
+Prompts and output include:
+which dataset should I use? I think stop data is the only one with multiple datasets, is it mentioned anywhere in our project prompt?
+No, the prompt doesn't say. It lists "Stop Data" as one of the five datasets and links to the Transparency Hub's stop data page (.../pages/stop-data), but it never says which version. Either one should satisfy the "Stop Data" requirement.
+
+I'd go with the RIPA dataset (Oct 2020–present), for four reasons:
+
+It fits your question as written. "Perceived race or ethnicity" is RIPA's own field. The legacy data just records "race."
+Your teammates' datasets will likely cover recent years, especially Use of Force, which BPD changed in 2021. If your team compares or combines datasets, overlapping years make that much easier.
+Cleaner data. It has separate columns and more detailed stop reasons, so you spend less time parsing codes and more time on the analysis.
+Probably what the Hub's stop data page features. The prompt links that page, and its current dashboards are likely built on the RIPA data, though I couldn't check that directly.
+
+There's one RIPA quirk to handle: each row is one person stopped. For RQ2 (time of day), deduplicate to one row per stop first. Mention that choice in your write-up.
+
+Two quick checks before you commit to it:
+
+Ask your team which years their datasets cover, so everyone's analyses line up.
+Check your approved proposal form. If you named a specific dataset or link there, stick with it or mention the switch to your GSI.
+
+When you find the RIPA stop dataset on the Hub, send me the link, or download the CSV and paste the df.columns.tolist() output.
+
+but the Ripa one only goes to 2023: 
+https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search
+The search page loads its listings with JavaScript, so I can't see them from here. I'll go with what you're seeing: if the RIPA dataset ends in 2023, then the newest stop data available runs Oct 2020 through 2023. Ending in 2023 is fine. The prompt doesn't require the most recent year, and about three years of stops is plenty. Berkeley's police oversight office had already counted a total of 16,398 individual stops between Oct 2020 and Aug 2023 in this data.
+berkeleyca
+
+So the choice is really about which years you want:
+
+	Legacy	RIPA
+Years	Jan 2015 – Sep 2020	Oct 2020 – 2023
+Race field	officer-recorded race	perceived race (matches your RQ1)
+Stop reasons	5 broad codes, packed into a string	more detailed, own column
+Effort	parse the Dispositions codes	cleaner, but deduplicate persons → stops for RQ2
+
+My recommendation is still RIPA, with one decision first: check which years your teammates' datasets cover. If they're using recent Calls for Service, Use of Force, or Arrests data, RIPA overlaps with them and your project hangs together. If your whole team is working with pre-2020 data, use the legacy set instead.
+
+You could also use both, which makes a stronger project if you have time:
+
+RQ1 on RIPA only, since the race and reason categories don't match across the two systems.
+RQ2 on both combined (2015–2023), because date and time mean the same thing in each. You also get a natural extra question: did stop timing patterns change before and after 2020? COVID and the switch to RIPA both happened around then.
+
+That's more work, so only do it if your deadline allows. Download the RIPA CSV, paste me the df.columns.tolist() output, and I'll write the functions and notebook code to match.
+
+did you see there is also one that goes from 2024 to now, investigate it as well
+Yes, there is one, and it's probably the best choice. I couldn't open the dataset page itself, because the Hub's search results load with JavaScript. But other sources confirm it exists and is used by other teams in your class.
+
+What I found
+It exists and is current. Another Stat 159 team's repo uses a dataset called Berkeley PD Stop Data (2024 - Current), saved as 01_Stop_Data.csv, covering the beginning of 2024 through the current day.
+github
+It's what the Hub's own dashboards and the city's reports use. Berkeley's police oversight office cited the Hub's stop-data visualizations in its 2024 report and found that in 2024, BPD conducted 4,773 stops, averaging approximately 13 stops per day. That's roughly 5,000 stops a year, so 2024 through now gives you about 9,000–10,000 stops.
+berkeleyca
+Other teams are building around it. One team's analysis covers January 2024 through December 2025, combining it with Calls for Service and Crime Data.
+github
+It should still be RIPA-format. State law still requires RIPA reporting, so expect the same structure: one row per person, perceived race, and RIPA reason categories. Another team's questions suggest it also has fields for outcome, residency, and stop duration. I couldn't confirm the column names, though.
+A useful detail for RQ2: one team notes that original police stop timestamps are assumed to represent local time. Check this yourself when you parse times, and state your assumption in the write-up.
+github
+Recommendation: use 2024–Current
+It's the most recent, and it most likely matches the years your teammates' datasets cover. Calls for Service, Crime, and Use of Force all have recent data.
+It's what the Hub's dashboards show, and the prompt points you to those for inspiration.
+It's a manageable size, with no parsing of packed codes like the legacy data.
+
+Optional extension: if the 2020–2023 RIPA file has the same columns, you can stack it on top of this one for RQ2 and get about five years of timing data. Check that the columns match before combining.
+
+One thing to watch: originality
+
+The prompt says your questions should be unrelated to the 2024 BPD Annual Report (Project 2). That report has a stop-data section that likely breaks stops down by race, and possibly by reason. To keep RQ1 clearly your own, go beyond a single-year breakdown:
+
+Test the association formally (chi-square, standardized residuals, Cramér's V).
+Look at whether the race–reason pattern changes over 2024 → 2025 → 2026.
+Or split by stop type, e.g. vehicle vs. pedestrian.
+
+RQ2 (timing) is unlikely to overlap with the annual report.
+
+I can't find the link:
+https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/078f7d987228453ca30cf7a99311d8de/about
+The download link is hidden because the page builds its buttons with JavaScript, and I can't see them from here either. But Hub dataset pages follow a standard pattern, so you can build the CSV link from the ID in your URL (078f7d987228453ca30cf7a99311d8de). I can't test these links from here, so try them in order.
+
+Option 1: the Hub download API.
+
+https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/api/download/v1/items/078f7d987228453ca30cf7a99311d8de/csv?layers=0
+
+Option 2: the older Hub endpoint, if Option 1 fails.
+
+https://hub.arcgis.com/api/v3/datasets/078f7d987228453ca30cf7a99311d8de_0/downloads/data?format=csv&spatialRefId=4326
+
+Test each one by pasting it into a new browser tab. If a CSV downloads, that link works. Then check that pandas can read it too:
+
+python
+import pandas as pd
+df = pd.read_csv("PASTE_LINK_HERE")
+print(df.shape)
+print(df.columns.tolist())
+
+If neither works, find the link on the page itself:
+
+On the dataset page, look for a Download button (a cloud or down-arrow icon) at the top right or in the left sidebar. If the page is narrow, it may be hidden under a ⋯ menu.
+In the panel that opens, find CSV, right-click its Download button, and choose Copy link address.
+If there's no download button, look for "I want to use this" → View API Resources. Copy the GeoService URL, which ends in /FeatureServer/0, and paste it to me. I'll change the script to pull from that instead.
+
+Also check the page title to confirm this is Stop Data (2024 – Current) and not one of the other stop datasets.
+
+Paste back whichever link works, or the error you get, and I'll finish the script.
+
+but the website offers a link to directly download the csv file, should I just pull the file into the data/raw folder
+Yes, that works and is the simplest route. Download the CSV, upload it into data/raw/, and commit it. The prompt says you should aim to store data in your GitHub repo, and at about 10k rows this file is small enough.
+
+Two small things keep it reproducible:
+
+Copy that same link for the script. Right-click the CSV download button and choose Copy link address, then paste it into DATA_URLS in download_data.py. The committed file and the script then point to the same source, and teammates can re-download fresh data with one command. If the link looks temporary, like a long blob: address or one that expires, skip this step and rely on the committed file.
+Record where it came from. Add a few lines to the README, or to a data/README.md:
+## Data sources
+- Stop Data (2024 – Current), Berkeley Police Transparency Hub
+  https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/datasets/078f7d987228453ca30cf7a99311d8de/about
+  Downloaded 2026-12-10 → data/raw/2026-12-10_stop_data_2024_current.csv
+
+jovyan@jupyter-yuanyl-sheldon---0b691963:~/stat159/homeworks/final-project-team-17$ git add tests/test_stop_functions.py
+git commit -m "Add tests for stop data loading, datetime, reason, and time functions"
+git push
+[sheldon-stop-data 4ed6a46] Add tests for stop data loading, datetime, reason, and time functions
+ 1 file changed, 55 insertions(+)
+ create mode 100644 tests/test_stop_functions.py
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 8 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 1.11 KiB | 190.00 KiB/s, done.
+Total 4 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/UCB-stat159-f26/final-project-team-17.git
+   f398349..4ed6a46  sheldon-stop-data -> sheldon-stop-data
+jovyan@jupyter-yuanyl-sheldon---0b691963:~/stat159/homeworks/final-project-team-17$ python scripts/process_rq1_data.py
+Traceback (most recent call last):
+  File "/home/jovyan/stat159/homeworks/final-project-team-17/scripts/process_rq1_data.py", line 17, in <module>
+    df = load_stop_data(RAW_FILE)
+  File "/home/jovyan/stat159/homeworks/final-project-team-17/scripts/../src/stop_functions.py", line 7, in load_stop_data
+    df = pd.read_csv(path)
+  File "/srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/parsers/readers.py", line 1866, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/parsers/readers.py", line 423, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+  File "/srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/parsers/readers.py", line 2721, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/parsers/readers.py", line 2988, in _make_engine
+    self.handles = get_handle(
+                   ~~~~~~~~~~^
+        f,
+        ^^
+    ...<6 lines>...
+        storage_options=self.options.get("storage_options", None),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/common.py", line 954, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'data/raw/Berkeley_PD_Stop_Data_2024-Current.csv'
+jovyan@jupyter-yuanyl-sheldon---0b691963:~/stat159/homeworks/final-project-team-17$
+The tests pushed fine. The script error just means the CSV in data/raw/ has a different name from the one the script expects. Earlier you may have renamed it, for example to 2026-12-10_stop_data_2024_current.csv.
+
+1. See what the file is actually called:
+
+bash
+ls data/raw
+
+2. Update the RAW_FILE line in scripts/process_rq1_data.py to match exactly, for example:
+
+python
+RAW_FILE = "data/raw/2026-12-10_stop_data_2024_current.csv"
+
+Open the script in the JupyterHub editor, or with nano scripts/process_rq1_data.py.
+
+3. Run it again:
+
+bash
+python scripts/process_rq1_data.py
+
+If ls data/raw shows nothing, the CSV isn't in the repo yet. Upload it into data/raw/ through the file browser and try again.
+
+The same filename also appears in the load cell of stop_data.ipynb, so update it there too.
+
+```
+import-im6.q16: unable to open X server `:1.0' @ error/import.c/ImportImageCommand/346.
+import-im6.q16: unable to open X server `:1.0' @ error/import.c/ImportImageCommand/346.
+import-im6.q16: unable to open X server `:1.0' @ error/import.c/ImportImageCommand/346.
+bash: syntax error near unexpected token `"../figures",'
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `('
+bash: time_table.index.name: command not found
+bash: syntax error near unexpected token `('
+bash: syntax error near unexpected token `"Stops:",'
+bash: syntax error near unexpected token `"Date range:",'
+```
+You pasted the notebook's Python code into the terminal, and bash tried to run it as shell commands. Nothing broke. The import lines ran a Linux screenshot tool that happens to be called import, which failed because there's no display. The other lines were syntax errors in bash.
+
+That code belongs in the notebook:
+
+In the JupyterHub file browser, go to notebooks/ and double-click rq2_stop_time.ipynb to open it. (If you haven't created it yet, use File → New → Notebook, choose Python 3, and rename it to rq2_stop_time.ipynb.)
+Paste each code block into its own notebook cell, and set the Markdown blocks to cell type Markdown.
+Run each cell with Shift+Enter, or run them all with Kernel → Restart Kernel and Run All Cells.
+
+The terminal is only for shell commands, such as:
+
+bash
+python scripts/process_rq2_data.py
+git add ...
+git commit -m "..."
+
+Make sure you've run python scripts/process_rq2_data.py in the terminal before running the notebook, because the notebook reads the files that script creates.
+
+Run ls in the repo root to check for stray files named os, pandas, or matplotlib.pyplot. The screenshot tool can sometimes create them. Since it failed, there probably aren't any. If you do see them, delete them with rm.
+
+```
+---------------------------------------------------------------------------
+FileNotFoundError                         Traceback (most recent call last)
+Cell In[1], line 7
+      3 import matplotlib.pyplot as plt
+      4 
+      5 os.makedirs("../figures", exist_ok=True)
+      6 
+----> 7 time_table = pd.read_csv("../data/processed/rq2_stops_by_day_hour.csv", index_col=0)
+      8 time_table.columns = time_table.columns.astype(int)
+      9 time_table.index.name = "day_of_week"
+     10 stops = pd.read_csv("../data/processed/rq2_stops.csv", parse_dates=["stop_datetime"])
+
+File /srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/parsers/readers.py:1866, in read_csv(filepath_or_buffer, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, skip_blank_lines, parse_dates, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, low_memory, memory_map, float_precision, storage_options, dtype_backend)
+   1853 kwds_defaults = _refine_defaults_read(
+   1854     dialect,
+   1855     delimiter,
+   (...)   1862     lineterminator=lineterminator,
+   1863 )
+   1864 kwds.update(kwds_defaults)
+-> 1866 return _read(filepath_or_buffer, kwds)
+
+File /srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/parsers/readers.py:423, in _read(filepath_or_buffer, kwds)
+    420             return result
+    422 # Create the parser.
+--> 423 parser = TextFileReader(filepath_or_buffer, **kwds)
+    425 if chunksize or iterator:
+    426     return parser
+
+File /srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/parsers/readers.py:2721, in TextFileReader.__init__(self, f, engine, **kwds)
+   2718     self.options["has_index_names"] = kwds["has_index_names"]
+   2720 self.handles: IOHandles | None = None
+-> 2721 self._engine = self._make_engine(f, self.engine)
+
+File /srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/parsers/readers.py:2988, in TextFileReader._make_engine(self, f, engine)
+   2983 is_text = engine in ("python", "python-fwf") or (
+   2984     engine == "c"
+   2985     and self.options.get("encoding", "utf-8") not in (None, "utf-8")
+   2986 )
+   2987 mode = "r" if is_text else "rb"
+-> 2988 self.handles = get_handle(
+   2989     f,
+   2990     mode,
+   2991     encoding=self.options.get("encoding", None),
+   2992     compression=self.options.get("compression", None),
+   2993     memory_map=self.options.get("memory_map", False),
+   2994     is_text=is_text,
+   2995     errors=self.options.get("encoding_errors", "strict"),
+   2996     storage_options=self.options.get("storage_options", None),
+   2997 )
+   2998 assert self.handles is not None
+   2999 f = self.handles.handle
+
+File /srv/conda/envs/notebook/lib/python3.14/site-packages/pandas/io/common.py:954, in get_handle(path_or_buf, mode, encoding, compression, memory_map, is_text, errors, storage_options)
+    945         handle = open(
+    946             handle,
+    947             ioargs.mode,
+   (...)    950             newline="",
+    951         )
+    952     else:
+    953         # Binary mode
+--> 954         handle = open(handle, ioargs.mode)
+    955     handles.append(handle)
+    957 # Convert BytesIO or file objects passed with an encoding
+
+FileNotFoundError: [Errno 2] No such file or directory: '../data/processed/rq2_stops_by_day_hour.csv'
+```
+The kernel is fixed now, since Python is running. This error means the processed RQ2 files don't exist yet: you haven't run process_rq2_data.py, the script that creates them.
+
+1. In the terminal, from the repo root, run the script:
+
+bash
+cd ~/stat159/homeworks/final-project-team-17
+python scripts/process_rq2_data.py
+
+You should see:
+
+saved: data/processed/rq2_stops.csv (10650, 5)
+saved: data/processed/rq2_stops_by_day_hour.csv (7, 24)
+Done. RQ2 data saved to: data/processed
+
+If it fails with a FileNotFoundError for the raw CSV, set RAW_FILE in process_rq2_data.py to the same filename you used in process_rq1_data.py. If it says No such file for the script itself, you need to create scripts/process_rq2_data.py first, using the code from my earlier message.
+
+2. Back in the notebook, rerun it with Kernel → Restart Kernel and Run All Cells.
+
+The order is always script first, then notebook. The Makefile will do the same thing automatically later.
+
+how do I put all of these folders into one larger folder called stop data
+You can do it with git mv, which moves the folders and keeps their git history. Name the folder stop_data with an underscore. A space in the name, like stop data, breaks terminal commands and the Makefile.
+
+1. Move the folders
+
+From the repo root:
+
+bash
+cd ~/stat159/homeworks/final-project-team-17
+git status                     # should say "working tree clean"
+
+mkdir stop_data
+git mv data figures notebooks scripts src tests stop_data/
+ls stop_data                   # should list all 6 folders
+
+Leave .gitignore (and README or LICENSE if they exist) at the repo root. Those files belong to the whole project.
+
+2. Check that everything still works
+
+Because all six folders moved together, they keep the same positions relative to each other. The notebooks' ../data/... paths and the scripts' src imports still work without edits. The only change is that you now run commands from inside stop_data/ instead of the repo root:
+
+bash
+cd stop_data
+python scripts/process_rq1_data.py
+python scripts/process_rq2_data.py
+python -m pytest tests/
+
+You should see the saved: lines and 8 passed. Then open both notebooks, now under stop_data/notebooks/, and run Kernel → Restart Kernel and Run All Cells to confirm they still work.
+
+3. Update two comments
+
+The docstrings at the top of both scripts say "Run from the repo root". Change that to:
+
+python
+Run from the stop_data folder:
+    python scripts/process_rq1_data.py
+4. Commit and push
+bash
+cd ~/stat159/homeworks/final-project-team-17
+git add -A
+git status          # should show "renamed: data/... -> stop_data/data/..." etc.
+git commit -m "Move stop data analysis into stop_data/ folder"
+git push
+
+On GitHub you'll then see a single stop_data folder. When your team writes the Makefile, your steps will need to run from inside that folder, for example cd stop_data && python scripts/process_rq1_data.py.
+

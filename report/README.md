@@ -66,4 +66,4 @@ ZIP series follows the same baseline-selected set across periods.
 
 `narrative.css` is loaded from the page's YAML and scopes its rules to the
 report body. Website configuration, navigation and publication are managed
-separately by Xiaoyang.
+separately by the team website maintainer.

@@ -79,7 +79,7 @@ crime/
 
 The repository-root [main narrative](../index.qmd) summarizes the Crime questions as RQ3-4 and reads this module's saved tables. Its presentation figures are rebuilt separately by [report/prepare_figures.R](../report/prepare_figures.R); the original analysis figures remain in `crime/figures/`. See [the main narrative's rebuild instructions](../report/README.md) for that presentation step.
 
-Crime retains its own Makefile, environment and Quarto execution order. The root website configuration currently renders the main narrative and Calls notebooks; it does not run the Crime analysis notebooks. When Crime inputs or analysis code change, run `make -C crime all` before refreshing the main narrative's figures and HTML. Website navigation and publication are coordinated at group level.
+The root `make all` now includes the three Crime analysis notebooks and Crime report in the team website build. Crime also retains its own Makefile and environment for an independent module rebuild, including its tests and verification checks. When Crime inputs or analysis code change, run `make -C crime all` before refreshing the main narrative's presentation figures and HTML. Website navigation and publication are coordinated at group level.
 
 ## Attribution and licenses
 
