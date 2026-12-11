@@ -1,0 +1,145 @@
+---
+title: 'Final Project Report: Collision Analysis'
+author: Jiayi Wu
+format: html
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
+---
+
+# Introduction
+
+Traffic safety is an important issue in Berkeley, especially because the city has many students, commuters, cyclists, and pedestrians. While traffic collisions can happen at any time, I was interested in whether they follow certain patterns throughout the week and across different months and years.
+
+One reason I chose this topic is that looking at the total number of collisions alone may not tell the whole story. For example, a higher number of collisions on weekdays does not necessarily mean that driving on weekdays is more dangerous. It could simply be because more people are traveling to work or school. Similarly, changes in collision numbers across different years may be related to changes in traffic volume, reporting practices, or other external factors.
+
+For this project, I use the Berkeley Police Department Collision Data from 2011 to 2025 to investigate two research questions:
+
+1. **How does the number of traffic collisions vary by day of the week in Berkeley?**
+2. **How do traffic collision patterns vary by month and year?**
+
+I use R to clean and organize the data and ggplot2 to visualize the results. Instead of replicating the statistics from the BPD Annual Report, I focus on exploring temporal patterns and comparing collision counts across different time periods.
+
+Through this analysis, I hope to better understand how traffic collision patterns change over time. I also want to consider the limitations of using reported collision counts, since the data does not directly measure how many vehicles are on the road or explain why certain patterns occur.
+
+
+# Data Source and Data Cleaning
+
+## Data Source
+
+The dataset used in this analysis is the Collision Data (2011 to Current) from the Berkeley Police Department Transparency Hub. I downloaded the dataset on December 9, 2026. The original dataset contains 16,639 observations and 19 variables, including collision dates, times, locations, and injury information.
+
+For my research questions, I mainly focus on the Date variable because it allows me to examine how the number of reported collisions changes across weekdays, months, and years.
+
+## Data Cleaning
+
+Before starting the analysis, I used R to check the dataset and identify missing values. I found that 101 records had missing dates, so I excluded these records because I could not determine when those collisions occurred.
+
+I also noticed that although the dataset is labeled as covering 2011 to the present, it contains two records dated before 2011. I decided to focus on 2011 through 2025 and exclude 2026 because the year was not complete at the time of analysis.
+
+Another issue I noticed was that the original Day.of.Week variable did not match the weekdays calculated directly from the Date column. To avoid relying on an unclear weekday coding system, I calculated the weekdays again using R's weekdays() function.
+
+I think these steps are important because even a small issue with date formatting or weekday coding could lead to incorrect conclusions about which days have more collisions.
+
+After data cleaning, 725 records were excluded from the original dataset, including 101 records with missing dates, 2 records dated before 2011, and 622 records from 2026. The final dataset contains 15,914 collision records from January 1, 2011, to December 31, 2025.
+
+
+# Research Question 1: Traffic Collisions by Day of the Week
+
+## Results
+
+To answer my first research question, I grouped the collision records by day of the week and calculated the total number of reported collisions for each day from 2011 to 2025.
+
+![Traffic collisions by day of the week in Berkeley](RQ1_weekday/weekday_collisions.png)
+
+The results show that Friday had the highest number of reported collisions, with 2,620 incidents, while Sunday had the lowest, with 1,660 incidents. Tuesday and Wednesday also had relatively high collision counts, with 2,474 and 2,465 incidents. Overall, weekdays had more reported collisions than weekends.
+
+## Discussion
+
+One possible explanation for this pattern is that traffic volume may be higher on weekdays because people are traveling to work or school. Friday may also have more traffic because of commuting and weekend activities. However, these are possible explanations rather than conclusions that can be directly supported by this dataset.
+
+Another important point is that a higher collision count does not necessarily mean a higher risk of being involved in a collision. Without information about the total number of vehicles traveling on each day, I cannot calculate the collision rate per vehicle.
+
+This makes me realize that simply comparing the number of collisions can be useful for identifying patterns, but it does not fully explain why these differences exist.
+
+Another limitation is that the number of calendar days for each weekday may differ slightly over the study period. Comparing average collisions per weekday instead of total counts could provide a more standardized comparison. However, this difference is small given the 15-year study period.
+
+
+# Research Question 2: Traffic Collision Patterns by Month and Year
+
+## Yearly Trends
+
+To examine how traffic collisions changed over time, I first calculated the total number of reported collisions for each year from 2011 to 2025.
+
+![Annual traffic collisions in Berkeley](RQ2_month_year/yearly_collisions.png)
+
+The results show that the number of reported collisions increased during several years before reaching its highest point in 2017, with 1,423 collisions. After 2017, the number generally declined, with a particularly large decrease in 2020, when only 587 collisions were recorded. The number increased again in 2021 and 2022, but remained below the levels observed in earlier years.
+
+One possible explanation for the decrease in 2020 is the COVID-19 pandemic, since travel patterns may have changed during that period. However, I cannot confirm this explanation using collision data alone. Changes in traffic volume, reporting practices, or other factors may also have influenced the results.
+
+## Monthly Patterns
+
+Next, I compared the total number of collisions across different months to see whether there were any seasonal patterns.
+
+![Monthly traffic collisions in Berkeley](RQ2_month_year/monthly_collisions.png)
+
+October had the highest total number of reported collisions, with 1,500 incidents, while February had the lowest total, with 1,218 incidents. September and November also had relatively high collision counts.
+
+However, I realized that comparing monthly totals may not be completely fair because months have different numbers of days. For example, February has fewer days than October, so it may naturally have fewer collisions.
+
+To address this issue, I calculated the average number of reported collisions per calendar day for each month across 2011 to 2025.
+
+![Average daily traffic collisions by month](RQ2_month_year/monthly_daily_average.png)
+
+After adjusting for the number of days, September had the highest average, with approximately 3.29 collisions per day, followed by October with approximately 3.23. January had the lowest average, with approximately 2.64 collisions per day.
+
+I found this comparison interesting because October had the highest total number of collisions, but September had the highest daily average. This shows how choosing a different way to measure the data can change how we interpret the results.
+
+## Year-Month Heatmap
+
+Finally, I created a heatmap to compare collision counts across both years and months.
+
+![Traffic collisions by month and year](RQ2_month_year/year_month_heatmap.png)
+
+The heatmap shows that collision counts were generally higher in several years before 2019, especially around 2015 to 2018. In contrast, 2020 and 2021 had lower collision counts across many months.
+
+This visualization is useful because the yearly line chart mainly shows long-term changes, while the heatmap allows me to examine whether those changes occurred consistently throughout the year.
+
+Overall, the results suggest that traffic collisions in Berkeley vary across both months and years. However, these patterns should be interpreted carefully because the dataset only contains reported collisions and does not directly measure traffic volume or explain the causes of these changes.
+
+
+# Limitations
+
+Although this analysis shows several patterns in Berkeley traffic collisions, there are some limitations that should be considered.
+
+First, the dataset only includes collisions recorded by the Berkeley Police Department. Some collisions may not have been reported or included in the dataset. Therefore, the results may not represent every collision that occurred in Berkeley.
+
+Second, the dataset does not directly measure traffic volume. For example, Friday had the highest number of reported collisions, but this does not necessarily mean that driving on Friday is more dangerous. There may simply be more vehicles on the road.
+
+Third, some records had missing dates, and I excluded those records from the analysis. I also focused on 2011 to 2025 to avoid including incomplete years or records outside the main dataset period. Even though every month in this period had recorded collisions, this does not guarantee that all collision records are complete.
+
+Finally, this analysis mainly uses descriptive statistics and visualizations. While it helps identify trends, it cannot determine what caused these patterns. Additional information, such as traffic volume or road conditions, would be useful for further investigation.
+
+# Conclusion
+
+In this project, I explored how reported traffic collisions in Berkeley varied across weekdays, months, and years using BPD Collision Data from 2011 to 2025.
+
+For the first research question, I found that Friday had the highest number of reported collisions, while Sunday had the lowest. This suggests that collision patterns vary throughout the week, although differences in traffic volume may help explain these results.
+
+For the second research question, I found that reported collisions were generally higher in several years before 2019 and decreased significantly in 2020. I also found that October had the highest total number of collisions across the study period, while September had the highest average number of collisions per day.
+
+One important thing I learned from this analysis is that the way we summarize data can affect our conclusions. For example, comparing monthly totals gave a slightly different result from comparing daily averages. This reminded me that choosing an appropriate measurement is an important part of data analysis.
+
+Overall, this project helped me better understand how to use real-world data to investigate research questions while also considering data quality and the limitations of the conclusions.
+
+# References
+
+Berkeley Police Department. (n.d.). *Collision Data (2011 to Current).* Berkeley Police Transparency Hub. Retrieved December 9, 2026, from https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/traffic-safety
