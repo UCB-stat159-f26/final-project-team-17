@@ -81,7 +81,7 @@ The Crime module can be added to the team's Quarto navigation after its analysis
 
 ## Attribution and licenses
 
-Code in this module is provided under `LICENSE-CODE` (MIT). Original report prose and generated figures are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with attribution to Yanghong Liu. BPD data retain their provider's terms and notices; no new license is applied to the source data.
+Code in this module, including R and Python scripts, functions, tests, the Makefile, and code in the analysis documents, is covered by the repository-wide [BSD-3-Clause license](../LICENSE). Original report prose and generated figures are offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with attribution to Yanghong Liu. BPD data retain their provider's terms and notices; no new license is applied to the source data.
 
 ## AI use
 
