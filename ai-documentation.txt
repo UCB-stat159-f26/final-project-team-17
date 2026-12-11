@@ -31,6 +31,16 @@ The following summarize my original prompts in English.
 3. Review the work against the course requirements. Check whether my section meets the instructor’s deliverables and supports the course’s learning objectives. Keep the submitted materials in English.
 4. Improve readability and organization. Use examples of concise, readable code to guide revisions while preserving accuracy. Organize my files in one folder and use brief, descriptive commit messages when committing changes.
 
-Other team members
+Yanghong Liu — Crime
 
-[Each team member adds their own AI-use documentation here.]
+Tool: OpenAI Codex
+
+I used Codex to discuss our project plan and improve our approach based on those discussions. Codex also helped write and debug the data-cleaning and analysis code. I used it to write tests and interpret the results of the checks.
+
+Jiayi Wu — Collisions
+
+[Member statement to be supplied and confirmed by Jiayi Wu.]
+
+Sheldon Yuan — Stops
+
+[Member statement to be supplied and confirmed by Sheldon Yuan.]

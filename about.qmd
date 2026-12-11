@@ -1,0 +1,105 @@
+---
+title: "Team contributions and reflections"
+subtitle: "STAT 159/259 — Team 17"
+---
+
+# Team and contribution record
+
+This project brings together four analyses of Berkeley Police Department records. The contribution descriptions below summarize the supplied modules. **All four members should review and agree to the contribution descriptions before the final group submission.** The personal reflections supplied by Jiayi Wu and Yanghong Liu are reproduced below; the remaining reflections are explicitly left for their authors to complete.
+
+| Team member | Module | Documented module content |
+|---|---|---|
+| Xiaoyang Yan | Calls for Service | Data preparation, hourly profiles, day/night composition, source and time-boundary checks, reusable functions, tests and four analysis notebooks |
+| Jiayi Wu | Collisions | Weekday, monthly and annual collision analysis, calendar-day normalization, reusable functions, tests, a computational notebook and a report |
+| Yanghong Liu | Crime | Case-level preparation, explicit category mapping, temporal and spatial analysis, sensitivity checks, figures, tests, report and reproducibility support |
+| Sheldon Yuan | Stops | Person-level reasons by perceived race/ethnicity, stop-level timing, data-processing scripts, functions, tests and notebooks |
+
+The shared narrative connects the module findings while preserving their separate observation units and time windows. Module outputs and original author pages remain available alongside it.
+
+# Xiaoyang Yan — Calls for Service
+
+### Research questions
+
+1. How does the number of calls for service vary by hour of day in Berkeley?
+2. How do the most common types of calls for service differ between daytime and nighttime in Berkeley?
+
+### Contribution
+
+The Calls for Service module prepares a fixed snapshot and examines hourly patterns, public versus officer-initiated calls, and differences in call-type composition between day and night. It includes reusable R functions, tests and checks using alternative definitions of night.
+
+### Personal reflection
+
+::: {.callout-note title="To be completed by Xiaoyang Yan"}
+A personal reflection has not yet been supplied for this shared page. Xiaoyang should add an account of their own learning, difficulties and possible improvements before submission.
+:::
+
+# Jiayi Wu — Collisions
+
+### Research questions
+
+1. How does the number of traffic collisions vary by day of the week in Berkeley?
+2. How do traffic collision patterns vary by month and year?
+
+### Author contribution
+
+I was responsible for analyzing the Berkeley Police Department Collision Data. I focused on two research questions: how traffic collision counts vary by day of the week and how collision patterns change across months and years.
+
+I used R to clean the data, calculate collision counts, and create five visualizations using ggplot2. I also wrote four reusable functions for data cleaning and collision counting by weekday, month, and year. I created tests to verify their outputs and organized my analysis into a reproducible Quarto notebook. Finally, I documented my methods and findings in a Quarto research report.
+
+### Personal reflection
+
+Compared to Project 2, where I mainly tried to reproduce existing results, this project gave me more freedom to explore my own research questions. I learned that choosing how to analyze and present data is just as important as writing the code itself.
+
+One challenge I encountered was understanding the different date variables in the original dataset. I noticed that the weekday values did not directly match the dates, so I recalculated the weekdays in R instead of relying on the existing column. I also learned the importance of testing functions. When I tested my data cleaning function on a dataset with only one column, I found an error and fixed it using `drop = FALSE`.
+
+Another interesting part of this project was comparing monthly collision totals with average daily collisions. October had the highest total number of collisions, but September had the highest daily average. This showed me that different ways of summarizing data can lead to different conclusions.
+
+I also improved my code by replacing manually entered monthly calendar days with automatically calculated values. This helped me understand why hard-coded numbers can make an analysis less reproducible. By separating repeated calculations into reusable functions and testing them individually, I learned how to make my code easier to maintain, verify, and share with others.
+
+If I had more time or access to additional data, I would like to investigate whether traffic volume or road conditions help explain these patterns. Overall, this project helped me become more comfortable working with R, organizing my code, testing functions, and thinking critically about the results.
+
+# Yanghong Liu — Crime
+
+### Research questions
+
+1. How did the volume and composition of reported crime types change across the original pre-, during- and post-pandemic-era study windows?
+2. Which areas, originally proposed as ZIP codes or blocks, have the highest concentration of property crimes such as auto burglary and theft, and are those concentrations stable over time?
+
+The implemented module makes the scope explicit: selected recorded cases in 2016–2025, a narrower theft/burglary/vehicle-theft spatial subset, and reported ZIP labels. The Crime report documents these changes from the proposal.
+
+### Contribution
+
+Yanghong Liu's contribution is the Crime module, covering changes in selected recorded cases over time and the concentration and persistence of theft-related records across reported ZIP labels. The module includes data preparation, analysis, figures, tests, a narrative report, and reproducibility support.
+
+### Personal reflection
+
+Whereas my first set of research questions examined changes in Berkeley crime reports during the coronavirus outbreak and whether the hot spots for property crimes remained the same, the final research will retain these two concepts but focus on a more limited set of crime reports.
+
+An essential aspect to consider is which observations should be included. The data file contains 152,001 observations, but only 110,998 different case numbers since one case could have more than one statute. To determine the number of observations, a row-wise approach would yield a different conclusion than counting cases. The cleaning process will check this.
+
+However, the time ratio is also influenced by the denominator. The three periods have 48, 24, and 48 months, so I analyze the ratios based on monthly averages. It is also important for me to distinguish between volume and composition. The average monthly number of property records decreased during 2020-2021, but their percentage of the chosen records increased. This may be because other categories decreased.
+
+The test for windows has altered my response to my initial query. In the primary comparison test, the monthly average in the later period is approximately 1.4% lower than in the baseline period. In contrast, in the alternate comparison test, the monthly average in the later period is roughly 11.5% higher than in the baseline period. Both the baseline and later periods change.
+
+Regarding the question about space, I understand using the baseline top-three ZIP codes as a way to track the same places throughout the period under consideration. The three ZIP codes continue to feature prominently even if the overall proportion is different. However, this does not mean that the people living there have the most personal risk.
+
+The main problem is isolating the effects of any shift in reported cases from changes in actual crime. The same standard for case-cleaning cannot verify that reporting and classification remain constant over time.
+
+If I continued this project, my next steps would focus on documenting the history of reporting and classification before moving on to a more complicated model. This way, I would have a concise record of the decisions regarding categories and denominators, which will influence what the numbers could actually say.
+
+# Sheldon Yuan — Stops
+
+### Research questions
+
+1. How do stop reasons differ by the perceived race or ethnicity of the person stopped?
+2. At what times of day and days of the week do most stops happen?
+
+### Contribution
+
+The Stops module prepares separate person-stop and stop-level datasets. It summarizes reasons within perceived race/ethnicity groups and examines stop counts by hour and weekday, with reusable Python functions, tests and analysis notebooks.
+
+### Personal reflection
+
+::: {.callout-note title="To be completed by Sheldon Yuan"}
+A personal reflection has not yet been supplied for this shared page. Sheldon should add an account of their own learning, difficulties and possible improvements before submission.
+:::
