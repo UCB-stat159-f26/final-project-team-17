@@ -1,4 +1,4 @@
-# Prepare the nine figures used by the main narrative.
+# Prepare the eleven figures used by the main narrative.
 # Run from the repository root: Rscript --vanilla report/prepare_figures.R
 # Saved module summaries are read without modification. Collision summaries are
 # reconstructed with the original processing functions and calendar-day divisor.
@@ -73,7 +73,7 @@ save_report_plot <- function(plot, filename, root, height = 5.0) {
   plot
 }
 
-# Validate the saved evidence and return a named list of the nine exported plots.
+# Validate the saved evidence and return a named list of the eleven exported plots.
 prepare_report_figures <- function(root = repository_root()) {
   if (!requireNamespace("svglite", quietly = TRUE)) stop("Package svglite is required.")
   # Original collision helpers require English weekdays; restore the caller's locale.
@@ -247,7 +247,7 @@ prepare_report_figures <- function(root = repository_root()) {
           legend.title = element_text(size = 13), legend.key.height = grid::unit(1.3, "cm"))
   plots$rq2_stops_heatmap <- save_report_plot(p, "rq2_stops_heatmap.svg", root, 4.8)
 
-  # 7-9. Read the original collision CSV and source only side-effect-free helpers.
+  # 7-11. Read the original collision CSV and source only side-effect-free helpers.
   # Expected vectors are the snapshot totals verified against the module analysis.
   collision_helpers <- new.env(parent = baseenv())
   sys.source(file.path(root, "collision/shared/collision_data_processing.R"), envir = collision_helpers)
@@ -290,10 +290,51 @@ prepare_report_figures <- function(root = repository_root()) {
     labs(x = "Month", y = "Collision records per calendar day") + report_theme()
   plots$monthly_daily_average <- save_report_plot(p, "monthly_daily_average.svg", root)
 
+  # 10. Use the same monthly counts before the calendar-day adjustment.
+  p <- ggplot(month, aes(Month, Collisions)) +
+    geom_col(fill = teal, width = 0.65) +
+    geom_text(aes(label = counts(Collisions)), vjust = -0.6, size = 3.9) +
+    scale_y_continuous(labels = counts, limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
+    labs(x = "Month", y = "Collision records") + report_theme()
+  plots$monthly_collisions <- save_report_plot(p, "monthly_collisions.svg", root)
+
+  # 11. Count records in the original year-month cells, retaining the full grid.
+  # Inputs are occurrence dates after the original 2011-2025 cleaning rule;
+  # output has 180 cells, with months left-to-right and years ascending upward.
+  year_month <- as.data.frame(table(
+    Year = factor(format(collision_clean$Date, "%Y"), levels = as.character(2011:2025)),
+    Month = factor(format(collision_clean$Date, "%m"), levels = sprintf("%02d", 1:12))
+  ), responseName = "Collisions") |>
+    mutate(Year = as.integer(as.character(Year)),
+           Month = factor(month.abb[as.integer(Month)], levels = month.abb))
+  stopifnot(nrow(year_month) == 180L, !anyDuplicated(year_month[c("Year", "Month")]),
+            identical(sort(unique(year_month$Year)), 2011:2025),
+            identical(levels(year_month$Month), month.abb),
+            all(year_month$Collisions >= 0L), !anyNA(year_month))
+  heatmap_year_totals <- year_month |> group_by(Year) |>
+    summarise(Collisions = sum(Collisions), .groups = "drop") |> arrange(Year)
+  heatmap_month_totals <- year_month |> group_by(Month) |>
+    summarise(Collisions = sum(Collisions), .groups = "drop") |> arrange(Month)
+  assert_close(heatmap_year_totals$Collisions, yearly$Collisions, "collision heatmap yearly margins")
+  assert_close(heatmap_month_totals$Collisions, month$Collisions, "collision heatmap monthly margins")
+  assert_close(sum(year_month$Collisions), nrow(collision_clean), "collision heatmap total")
+
+  p <- ggplot(year_month, aes(Month, Year, fill = Collisions)) +
+    geom_tile(colour = "white", linewidth = 0.35) +
+    scale_fill_gradient(low = "#EEF3F5", high = teal, limits = c(0, NA),
+                        name = "Collision\nrecords", labels = counts) +
+    scale_x_discrete(drop = FALSE, expand = expansion(mult = c(0, 0))) +
+    scale_y_continuous(breaks = 2011:2025, expand = expansion(mult = c(0, 0))) +
+    labs(x = "Month", y = "Year") + report_theme() +
+    theme(panel.grid = element_blank(), legend.position = "right",
+          legend.title = element_text(size = 13), legend.key.height = grid::unit(1.3, "cm"))
+  plots$year_month_heatmap <- save_report_plot(p, "year_month_heatmap.svg", root, 6.2)
+
   message("Checks passed: Calls day/night totals = ", sum(types$day_n), "/", sum(types$night_n),
           "; Crime temporal/spatial cases = ", sum(monthly$n), "/", sum(combined$denominator_cases),
           "; Stops person/stop totals = ", sum(count_matrix), "/", sum(stop_matrix),
-          "; Collisions = ", nrow(collision_clean), " across ", length(all_dates), " calendar days.")
+          "; Collisions = ", nrow(collision_clean), " across ", length(all_dates), " calendar days",
+          "; collision heatmap = ", nrow(year_month), " cells with matching year/month margins.")
   invisible(plots)
 }
 

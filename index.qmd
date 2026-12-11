@@ -493,9 +493,13 @@ cannot separate that from reporting changes or other factors.
 ![Annual reported collision records within the 2011–2025 analysis window.](report/figures/yearly_collisions.svg){#fig-collision-year fig-alt="Annual collision records peak in 2017 and are substantially lower in 2020."}
 
 Pooling across years, **October has the largest monthly total (1,500)**,
-and February the smallest (1,218). Months have different lengths, so the
-module also divides each month's total by all calendar days of that month
-represented in 2011–2025, including leap days. After this adjustment,
+and February the smallest (1,218), as shown in @fig-collision-month-total.
+
+![Monthly reported collision totals, pooled across 2011–2025. The bars show counts before accounting for the different numbers of calendar days in each month.](report/figures/monthly_collisions.svg){#fig-collision-month-total fig-alt="October has the largest pooled monthly collision total at 1,500, while February has the smallest at 1,218."}
+
+Months have different lengths, so the module also divides each month's
+total by all calendar days of that month represented in 2011–2025,
+including leap days. After this adjustment,
 **September is highest at about 3.29 records per calendar day**, followed
 by October at 3.23; January is lowest at 2.64 (@fig-collision-month).
 
@@ -503,8 +507,15 @@ by October at 3.23; January is lowest at 2.64 (@fig-collision-month).
 
 Comparing totals with daily averages changes which month appears busiest.
 Calendar days provide a comparison adjusted for month length, but still
-do not measure traffic exposure. Pooling years can hide changes within
-individual years; the module's year-month heatmap provides that detail.
+do not measure traffic exposure.
+
+Pooling years can also hide differences within individual years.
+@fig-collision-year-month shows the counts for every year and month.
+Counts are generally higher across many months in 2015–2018, while 2020
+and 2021 have lower counts across many months. This adds detail to the
+annual series without combining all fifteen years into one monthly total.
+
+![Reported collision counts by year and month, 2011–2025. Each cell shows the total for one year-month combination, using the same cleaned records as the annual and monthly charts.](report/figures/year_month_heatmap.svg){#fig-collision-year-month fig-alt="Year-month heatmap of reported collisions from 2011 through 2025, with generally higher counts around 2015–2018 and lower counts across many months in 2020–2021."}
 
 **Module sources:** [Collision report](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/collision/final_report_collision_analysis.qmd)
 and [analysis notebook](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/collision/jiayi-analysis-notebook.qmd).
@@ -560,7 +571,7 @@ steps would help us decide which further comparisons the data can support.
 # Analysis Materials and Reproduction
 
 This narrative reads saved summary CSVs and displays separate report copies
-of nine module figures. The report copies use common fonts, dimensions and
+of eleven module figures. The report copies use common fonts, dimensions and
 axis formats while preserving the plotted results. Collision values follow
 the module's committed report and original calculation functions. Rendering
 this page does not download data, clean raw records, run bootstrap resampling

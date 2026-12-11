@@ -3,7 +3,7 @@
 `index.qmd` is the team report, in the order Calls for Service (RQ1–2),
 Crime (RQ3–4), Stops (RQ5–6), and Collisions (RQ7–8).
 
-This directory holds presentation copies of its nine figures and a stylesheet
+This directory holds presentation copies of its eleven figures and a stylesheet
 used only by that page. The original module code, data, results and figures
 remain the sources for the analysis. The SVG copies use common fonts, widths,
 legends and percentage axes. Captions and interpretation stay in `index.qmd`.
@@ -45,11 +45,15 @@ Paths below are relative to the repository root. Each output is in
 | `rq2_stops_heatmap.svg` | `stops/data/processed/rq2_stops_by_day_hour.csv`, `rq2_stops_by_day.csv`, `rq2_stops_by_hour.csv` in the same directory |
 | `weekday_collisions.svg` | `collision/data/collision_data.csv`, `collision/shared/collision_data_processing.R` |
 | `yearly_collisions.svg` | Same Collision inputs |
+| `monthly_collisions.svg` | Same Collision inputs |
 | `monthly_daily_average.svg` | Same Collision inputs and calendar-day counts |
+| `year_month_heatmap.svg` | Same Collision inputs, grouped by year and month |
 
 The script checks shares against their counts and denominators, the saved
 Crime trailing mean, the Stops heatmap margins, and Collision weekday,
-year and month totals. These are checks against the current fixed snapshots,
+year and month totals. The Collision heatmap is also checked for all 180
+year-month cells and agreement with both annual and monthly totals.
+These are checks against the current fixed snapshots,
 not checks of historical completeness or the statistical assumptions.
 If the snapshots change, review the results before updating those expected
 values.
