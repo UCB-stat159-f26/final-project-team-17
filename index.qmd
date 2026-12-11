@@ -1,18 +1,485 @@
 ---
-title: "Berkeley Police Data"
-subtitle: "STAT 159 Final Project, Team 17"
+title: "Patterns in Berkeley Police Records"
+subtitle: "Calls for Service, Crime, Stops and Collisions"
+author:
+  - Xiaoyang Yan
+  - Yanghong Liu
+  - Sheldon Yuan
+  - Jiayi Wu
+abstract: >
+  We examine when Berkeley Police Department records concentrate, how their
+  composition differs, and whether prominent locations persist. Calls are most
+  frequent in the afternoon, while noise and alarm calls take larger shares at
+  night. Selected crime records show a lower monthly average in 2020–2021, but
+  the later comparison changes with the years chosen; three ZIP labels remain
+  prominent in theft-related records. Stop reasons differ across perceived
+  race/ethnicity groups, and stop timing differs from collision timing.
+  Calendar-day adjustment also changes the leading collision month. These
+  findings describe recorded activity within each dataset's own population
+  and window, with explicit limits on causal interpretation and risk comparisons.
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    embed-resources: true
+execute:
+  echo: false
+  warning: true
+  error: false
+  cache: false
 ---
 
-::: {.callout-note}
-This page is a placeholder. The team's main narrative will go here.
-:::
+```{r}
+#| label: narrative-saved-results
+#| include: false
+# Read committed summaries only. Cleaning, modeling, bootstrapping and plotting
+# belong to the module notebooks, not this narrative.
+read_saved <- function(path) {
+  if (!file.exists(path)) stop("Required saved result is missing: ", path)
+  read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
+}
+lookup <- function(table, key, key_col = "item", value_col = "value") {
+  value <- table[[value_col]][table[[key_col]] == key]
+  stopifnot(length(value) == 1L)
+  as.character(value)
+}
+number <- function(x, digits = 0L) {
+  formatC(as.numeric(x), format = "f", digits = digits, big.mark = ",")
+}
+calls_audit <- read_saved("calls/results/calls_cleaning_summary.csv")
+calls_hourly <- read_saved("calls/results/calls_hourly_key_numbers.csv")
+calls_types <- read_saved("calls/results/calls_types_day_night.csv")
+calls_test <- read_saved("calls/results/calls_types_chi_square.csv")
+call_value <- function(key) lookup(calls_hourly, key)
+call_type <- function(label, column) {
+  value <- calls_types[calls_types$call_label == label, column]
+  stopifnot(length(value) == 1L)
+  as.numeric(value)
+}
+crime_values <- read_saved("crime/tables/report_values.csv")
+crime_periods <- read_saved("crime/tables/report_period_summary.csv")
+crime_value <- function(key) lookup(crime_values, key, key_col = "key")
+stop_stats <- read_saved("stops/data/processed/rq1_chi_square_results.csv")
+stop_props <- read_saved("stops/data/processed/rq1_reason_by_race_props.csv")
+stop_hours <- read_saved("stops/data/processed/rq2_stops_by_hour.csv")
+stop_days <- read_saved("stops/data/processed/rq2_stops_by_day.csv")
+stop_value <- function(key) lookup(stop_stats, key, key_col = "statistic")
+stop_share <- function(group, reason) {
+  value <- stop_props[stop_props$PerceivedEthnicity == group, reason]
+  stopifnot(length(value) == 1L)
+  100 * value
+}
+# Collision numbers are reported in Jiayi's committed report and figures.
+# This page does not depend on collision/tables/ in the separate integration PR.
+```
 
-This site presents our analysis of data from the
+# Introduction
+
+Police data offer several views of activity in Berkeley. Calls for service
+record requests and officer-initiated work; crime data contain case records;
+stop data describe police contacts and the people recorded within them; and
+collision data describe reported traffic events. We study these four datasets
+to ask **when records are most common, how their composition differs, and
+whether the same locations remain prominent over time**.
+
+Our initial questions focused on daily call patterns, pandemic-era crime
+comparisons and property-crime locations, stop reasons and timing, and the
+calendar patterns of collisions. We retained those themes while making the
+observation units and study windows more precise. An apparent difference can
+depend on whether we count statute rows or cases, compare totals or monthly
+averages, or use a selected subset as the denominator.
+
+The report follows **Calls for Service → Crime → Stops → Collisions**.
+Each section answers two questions before we discuss common findings and
+limitations. The datasets are not linked at the record level: we cannot assume
+that a call became a crime case, that a call labelled Traffic Stop matches a
+Stops observation, or that similar timing has a common cause.
+
+# Data Overview
+
+All four modules use fixed downloads from the
 [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/search).
+We retain their different coverage periods because they reflect the available
+snapshots and the questions each member investigated.
 
-## Calls for Service (Xiaoyang Yan)
+| Dataset and author | Snapshot and analysis window | Observation unit and retained scope |
+|---|---|---|
+| Calls for Service — Xiaoyang Yan | Downloaded December 1, 2026; January 1, 2021–October 31, 2026 | `r number(lookup(calls_audit, "calls_kept"))` call records, including public and officer-initiated activity |
+| Crime — Yanghong Liu | Downloaded December 9, 2026; 2016–2025 for the main comparisons | `r crime_value("selected_crime_main_window")` selected unique cases for time analysis; `r crime_value("spatial_category_cases_main_window")` cases in the narrower spatial subset |
+| Stops — Sheldon Yuan | Repository snapshot dated December 10, 2026; records from January 1, 2024–May 26, 2026 | `r number(stop_value("n_people"))` person-stop observations for reasons; `r number(sum(stop_days$stops))` distinct stop IDs for timing |
+| Collisions — Jiayi Wu | Downloaded December 9, 2026; 2011–2025 | 15,914 reported collision records with valid dates in the selected window |
 
-1. [Getting the data ready](calls/analysis/calls_01_clean.qmd)
-2. [RQ1: How does the number of calls for service vary by hour of day?](calls/analysis/calls_02_hourly.qmd)
-3. [RQ2: How do the most common call types differ between day and night?](calls/analysis/calls_03_day_night.qmd)
-4. [RQ2 robustness checks: public calls and the definition of night](calls/analysis/calls_04_robustness.qmd)
+For Calls, timestamps are converted from UTC to America/Los_Angeles. The
+hourly analysis fills in zero-count hours and excludes 11 daylight-saving
+transition dates, leaving `r number(call_value("days"))` regular-length days.
+The day/night comparison retains all `r number(lookup(calls_audit, "days"))`
+dates. Stops' supplied date and time fields are analyzed as recorded;
+interpreting their clock hours as local time is an assumption because the
+processing does not perform a timezone conversion.
+
+Crime's `r crime_value("raw_statute_rows")` statute rows represent
+`r crime_value("unique_cases_all_dates")` distinct case numbers across the
+snapshot. Counting a case once prevents multiple statutes from inflating the
+case total. The final time analysis includes 27 of 41 incident labels in
+three analytical families. The spatial analysis uses eight theft, burglary
+and vehicle-theft labels and reported ZIPs. This narrows the original broad
+crime question and the proposed “ZIP code / block” choice to explicit,
+documented subsets. The proposed “2022–present” comparison ends in 2025;
+incomplete 2026 records remain in the audit only.
+
+Collision cleaning excludes 101 records without dates, two dated before
+2011 and 622 from 2026, reducing 16,639 source records to 15,914. Weekdays
+are recalculated from dates because the original weekday coding was
+inconsistent with those dates. Selecting complete calendar years removes
+partial-year exposure differences, but does not establish complete reporting.
+
+The [City's data notice](https://berkeleyca.gov/safety-health/police/data-crime-calls-service-stops-and-use-force)
+disclaims completeness and explicitly cautions against comparison over time.
+Our temporal summaries describe these snapshots under stated selection rules;
+they cannot certify historically comparable recording or measure changes in
+all underlying events.
+
+# Research Questions
+
+| Global question | Dataset | Question |
+|---|---|---|
+| RQ1 | Calls for Service | How does the number of calls for service vary by hour of day in Berkeley? |
+| RQ2 | Calls for Service | How do the most common call types differ between daytime and nighttime? |
+| RQ3 | Crime | How do the volume and composition of selected recorded cases differ across 2016–2019, 2020–2021 and 2022–2025? |
+| RQ4 | Crime | Which reported ZIP labels have the greatest concentration of selected theft and burglary records, and do the baseline leaders remain prominent? |
+| RQ5 | Stops | How do recorded stop reasons differ by the perceived race or ethnicity of the person stopped? |
+| RQ6 | Stops | At what recorded hours and on which weekdays do most stops occur? |
+| RQ7 | Collisions | How does the number of reported traffic collisions vary by day of the week? |
+| RQ8 | Collisions | How do reported collision patterns vary by month and year? |
+
+These are team-wide numbers. Individual modules retain their original local
+RQ1/RQ2 filenames and labels.
+
+# Results and Discussion
+
+## Calls for Service
+
+### RQ1: Calls are most frequent in the afternoon
+
+The highest hourly mean is at **`r call_value("busiest_hour")`**, with
+**`r number(call_value("busiest_hour_calls"), 2)` calls in that hour per day**.
+The lowest is at **`r call_value("quietest_hour")`**, with
+`r number(call_value("quietest_hour_calls"), 2)`, a
+`r number(call_value("busiest_to_quietest_ratio"), 2)`-fold difference. The
+figure shows a broad afternoon high rather than one isolated spike. Across
+the regular-length days, `r number(call_value("percent_calls_6am_to_6pm"), 1)`%
+of calls fall between 06:00 and 17:59.
+
+![Mean calls per local hour across 2,119 regular-length days. The shaded region spans the 10th–90th percentiles of individual days, showing day-to-day variation rather than a confidence interval for the mean.](calls/figures/calls_hourly_overall.png){#fig-calls-hour fig-alt="Calls are lowest near 5 am and form a broad afternoon high, with the largest mean at 4 pm."}
+
+The module's source-specific and yearly comparisons help interpret this
+overall pattern: the afternoon concentration is visible across years, while
+officer-initiated activity contributes to the combined curve. About
+`r lookup(calls_audit, "percent_public")`% of retained calls are classified
+as public and `r lookup(calls_audit, "percent_officer")`% as officer-initiated.
+Call creation time measures when a record enters the system, which may
+differ from when the underlying event occurred.
+
+### RQ2: Nighttime composition differs from daytime composition
+
+The primary comparison uses day = 06:00–17:59 and night = 18:00–05:59.
+Shares have separate denominators: `r number(sum(calls_types$day_n))` day
+calls and `r number(sum(calls_types$night_n))` night calls. The ten most common
+types are chosen using the full study window; all remaining labels form an
+“All other types” group.
+
+Noise Disturbance increases from **`r number(call_type("Noise Disturbance", "day_pct"), 2)`%**
+of day calls to **`r number(call_type("Noise Disturbance", "night_pct"), 2)`%**
+of night calls. Audible Alarm also has a larger night share, while Theft,
+Parking Violation and Advice have larger day shares. Among the selected
+ten types, Security Check leads during the day; Disturbance leads at night,
+closely followed by Noise Disturbance and Audible Alarm.
+
+![Shares of day and night calls for the ten most common types. Other labels are omitted from the display but remain in the denominators: all calls within each respective time block.](calls/figures/calls_types_day_night.png){#fig-calls-types fig-alt="Noise disturbance and audible alarms have larger nighttime shares; theft, parking violations and advice have larger daytime shares."}
+
+A larger share does not necessarily imply a larger count. Traffic Stop
+has a higher night share, but its night count
+(`r number(call_type("Traffic Stop", "night_n"))`) is slightly below its
+day count (`r number(call_type("Traffic Stop", "day_n"))`). The total number
+of calls in each time block matters.
+
+The module reports Cramér's V = `r lookup(calls_test, "cramers_v")` for the
+type-by-period table. Its small chi-square p-value is less informative than
+the size and stability of the differences in this large record set. Saved
+share-difference intervals resample whole days 2,000 times with seed 159,
+allowing dependence within a day but assuming sampled days adequately
+represent the variation of interest. This does not address all serial
+dependence or changes in reporting.
+
+The main directions persist when the night boundary shifts to 19:00–07:00
+or follows sunset and sunrise. Public-only comparisons also retain the
+nighttime prominence of noise and alarms, although that check selects its
+own top ten public-call types. Dividing night into evening and late night
+shows further differences, especially for Audible Alarm. The broad
+composition finding does not depend on one precise day/night boundary.
+
+**Module sources:** [hourly analysis](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/calls/analysis/calls_02_hourly.qmd),
+[day/night analysis](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/calls/analysis/calls_03_day_night.qmd)
+and [robustness checks](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/calls/analysis/calls_04_robustness.qmd).
+
+## Crime
+
+### RQ3: Period averages differ, but the later comparison is sensitive to the window
+
+The main comparison uses 2016–2019, 2020–2021 and 2022–2025. Because these
+periods contain 48, 24 and 48 months, respectively, we compare monthly means
+alongside totals.
+
+```{r}
+#| label: tbl-crime-periods
+#| tbl-cap: "Selected unique case records under the main period definitions."
+display_periods <- crime_periods
+names(display_periods) <- c("Period", "Cases", "Months", "Cases per month",
+                          "Change from baseline (%)")
+knitr::kable(display_periods, digits = c(0, 0, 0, 1, 1),
+             format.args = list(big.mark = ","))
+```
+
+Selected cases average **`r crime_value("mean_baseline")`,
+`r crime_value("mean_middle")` and `r crime_value("mean_later")` per month**.
+The middle-period mean is `r sub("^-", "", crime_value("change_middle"))`%
+below baseline, and the later mean is
+`r sub("^-", "", crime_value("change_later"))`% below it. Continuous monthly
+counts show variation hidden by these broad averages.
+
+![Monthly counts of selected unique cases, 2016–2025, with a trailing twelve-month mean. Period boundaries define comparison windows, not an estimated intervention effect.](crime/figures/monthly_total.png){#fig-crime-time fig-alt="Monthly selected crime-case counts and a trailing twelve-month mean, showing variation within each comparison period."}
+
+Volume and composition also move differently. Property-related records
+decline from `r crime_value("property_mean_baseline")` to
+`r crime_value("property_mean_middle")` per month in 2020–2021, while their
+share rises from `r crime_value("property_share_baseline")`% to
+`r crime_value("property_share_middle")`%. The other selected families
+decline more strongly in relative terms. These are analytical groupings of
+recorded labels, not official UCR/NIBRS classifications or legal findings.
+
+The alternative comparison uses 2018–2019, 2020–2021 and 2022–2023, each
+24 months long. Under these windows, the later monthly mean is
+**`r crime_value("equal_change_later")`% above its baseline**, reversing the
+direction of the main later comparison. Both the baseline and later years
+change. The claim that later records returned to or fell below an earlier
+level is therefore sensitive to which years are included. Neither scheme
+isolates a pandemic effect or establishes unchanged reporting practices.
+
+### RQ4: Baseline-leading ZIP labels remain prominent, with changing shares
+
+The spatial question uses `r crime_value("spatial_category_cases_main_window")`
+cases from eight theft, burglary and vehicle-theft labels. The baseline
+leaders are **`r crime_value("hotspot_zips")`**. We select these labels using
+2016–2019 only, then follow the same set in the later periods.
+
+Their combined share changes from **`r crime_value("hotspot_share_baseline")`%**
+to **`r crime_value("hotspot_share_middle")`%** and
+**`r crime_value("hotspot_share_later")`%**. They remain the top-three set,
+but their combined share falls and their internal ranking changes in the
+middle period. Persistent prominence therefore coexists with redistribution.
+
+![Shares of selected spatial cases for the three baseline-leading ZIP labels and their combined total. The labels are fixed using 2016–2019; each period's eligible spatial cases form its denominator.](crime/figures/baseline_hotspot_tracking.png){#fig-crime-space fig-alt="The fixed baseline top-three ZIP labels remain prominent, while their combined share falls from 65.0 percent to 61.7 percent."}
+
+The leading location also depends on the offense group. In 2022–2025,
+94704 leads for vehicle break-ins, building burglary and other theft,
+whereas 94703 leads for vehicle theft. Restricting the denominator to the
+baseline's eight largest ZIP labels changes the combined top-three share
+by at most `r crime_value("spatial_sensitivity_max_pp")` percentage points.
+That supports stability to this denominator choice, but does not validate
+ZIP geography. These are reported ZIP attributes rather than validated
+geographic boundaries. Population, parking and travel exposure are
+unmeasured; their shares do not measure an individual's victimization risk.
+
+**Module sources:** [Crime report](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/crime/final_report_crime_analysis.qmd),
+[category and source definitions](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/crime/data/README.md)
+and [saved result tables](https://github.com/UCB-stat159-f26/final-project-team-17/tree/main/crime/tables).
+
+## Stops
+
+### RQ5: Recorded reasons differ across perceived race/ethnicity groups
+
+This analysis uses `r number(stop_value("n_people"))` **person-stop
+observations**. The same person may appear in different stops, so this is
+not a count of unique residents. Reasons are derived from recorded
+traffic-violation, suspicion and probable-cause fields; observations with
+none of these populated remain “Other/not recorded.” Perceived
+race/ethnicity is the officer-recorded perception. Groups with fewer than
+200 observations are combined into Other for the comparison.
+
+Traffic violations account for **`r number(stop_share("Asian", "Traffic violation"), 1)`%**
+of observations labelled Asian and
+**`r number(stop_share("Black/African American", "Traffic violation"), 1)`%**
+of those labelled Black/African American. Reasonable suspicion accounts for
+`r number(stop_share("Black/African American", "Reasonable suspicion"), 1)`%
+of the latter group, compared with
+`r number(stop_share("Asian", "Reasonable suspicion"), 1)`% of the former.
+The denominator in each comparison is that group's recorded person-stop
+observations.
+
+![Recorded stop-reason shares within each perceived race/ethnicity group. Small groups are combined into Other; missing or unclassified reasons remain visible.](stops/figures/rq1_reason_by_race.png){#fig-stops-reasons fig-alt="Conditional reason shares differ across perceived race and ethnicity groups, including a larger reasonable-suspicion share among Black person-stop observations."}
+
+The module's chi-square statistic is
+`r number(stop_value("chi_square"), 1)` with
+`r number(stop_value("df"))` degrees of freedom and a nominal p-value of
+approximately `r format(as.numeric(stop_value("p_value")), scientific = TRUE, digits = 3)`.
+Its reference distribution assumes independent observations. People within
+the same stop may be dependent, and repeated people across stops cannot be
+identified here. We treat the test as exploratory evidence of association,
+emphasizing observed shares rather than interpreting the p-value as a
+fully calibrated measure of uncertainty.
+
+The records describe reasons among people already stopped. They lack a
+benchmark for who was exposed to possible stops and do not establish
+population stop rates, otherwise comparable treatment, or whether
+discrimination explains the differences.
+
+### RQ6: Stops concentrate at particular recorded hours and weekdays
+
+The timing analysis collapses multiple people in the same event to one
+stop ID, giving **`r number(sum(stop_days$stops))` stops**. The largest
+hourly total is **13:00–13:59**, with
+**`r number(stop_hours$all_stops[stop_hours$hour == 13])` stops** across the
+window; 05:00–05:59 has
+`r number(stop_hours$all_stops[stop_hours$hour == 5])`. **Wednesday** has
+the largest weekday total,
+`r number(stop_days$stops[stop_days$day_of_week == "Wednesday"])`
+(`r number(stop_days$share_pct[stop_days$day_of_week == "Wednesday"], 1)`%),
+and Sunday the smallest,
+`r number(stop_days$stops[stop_days$day_of_week == "Sunday"])`.
+
+![Distinct recorded stops by weekday and hour across January 2024–May 2026. Cells are totals over the full window, not average stops per calendar day.](stops/figures/rq2_stops_heatmap.png){#fig-stops-time fig-alt="Heatmap of stop counts by weekday and recorded hour; the largest individual cell is Wednesday from 8 to 9 am."}
+
+The largest hour after summing over weekdays need not coincide with the
+largest individual weekday-hour cell. These patterns describe recorded
+police contacts. They may reflect deployment, travel or other conditions,
+but this dataset does not measure those explanations. The Calls curve and
+Stops heatmap also use different windows and scales: calls per hour per
+day versus total stops. Their heights cannot be compared as a common
+workload or risk rate.
+
+**Module sources:** [Stops report](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/main%20narrative/main.ipynb),
+[stop-reason notebook](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/stops/notebooks/rq1_stop_reason_by_race.ipynb),
+[stop-timing notebook](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/stops/notebooks/rq2_stop_time.ipynb)
+and [saved summaries](https://github.com/UCB-stat159-f26/final-project-team-17/tree/main/stops/data/processed).
+
+## Collisions
+
+### RQ7: Friday has the most reported collision records
+
+Across 2011–2025, **Friday has 2,620 collision records**, the largest
+weekday total, while **Sunday has 1,660**, the smallest. Tuesday and
+Wednesday also have relatively high totals, at 2,474 and 2,465.
+
+![Reported collision records by weekday, 2011–2025. Weekdays are recalculated from valid dates; these are pooled totals rather than exposure-adjusted rates.](collision/RQ1_weekday/weekday_collisions.png){#fig-collision-weekday fig-alt="Friday has the highest total collision count and Sunday the lowest."}
+
+This differs from Stops, where Wednesday has the largest total. The
+datasets describe different events over different windows, so the
+difference does not demonstrate that enforcement and collisions are
+misaligned. Collision weekday totals also have slightly unequal numbers
+of calendar days. Travel volume could contribute to the pattern, but
+without trips, vehicles or distance travelled we cannot infer risk per trip.
+
+### RQ8: Annual variation and month length both affect the summary
+
+The annual series reaches its largest count in **2017, with 1,423
+records**, and drops to **587 in 2020**. Counts rise again in 2021 and
+2022 while remaining below the earlier peak. The timing is compatible
+with changes in travel during the pandemic, but the data cannot separate
+that explanation from reporting changes or other conditions.
+
+![Annual reported collision records within the 2011–2025 analysis window.](collision/RQ2_month_year/yearly_collisions.png){#fig-collision-year fig-alt="Annual collision records peak in 2017 and are substantially lower in 2020."}
+
+Pooling across years, **October has the largest monthly total (1,500)**,
+and February the smallest (1,218). Months have different lengths, so the
+module also divides each month's total by all calendar days of that month
+represented in 2011–2025, including leap days. After this adjustment,
+**September is highest at about 3.29 records per calendar day**, followed
+by October at 3.23; January is lowest at 2.64.
+
+![Collision records per calendar day by month, pooled over 2011–2025. Calendar-day adjustment changes the leading month from October to September.](collision/RQ2_month_year/monthly_daily_average.png){#fig-collision-month fig-alt="September has the largest calendar-day-adjusted collision average, followed by October; January has the smallest."}
+
+The changed ranking shows why a denominator belongs in the conclusion.
+Calendar days provide a comparison adjusted for month length, but still
+do not measure traffic exposure. Pooling years can hide changes within
+individual years; the module's year-month heatmap provides that detail.
+
+**Module sources:** [Collision report](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/collision/final_report_collision_analysis.qmd)
+and [analysis notebook](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/collision/jiayi-analysis-notebook.qmd).
+
+# Limitations and Shared Interpretation
+
+The strongest connection across modules is the role of the **observation
+unit and denominator**. A statute row differs from a case; a person-stop
+observation differs from a stop event; a type's share differs from its
+count; and a pooled month total differs from records per calendar day.
+Making these choices explicit changes what each result can answer.
+
+Four limitations apply across the project:
+
+1. **Records reflect reporting and administrative processes.** Unreported
+   events, delayed entry, classification and enforcement can affect the
+   snapshots. A month containing records does not prove complete coverage,
+   and code checks cannot establish unchanged historical practice.
+2. **The populations and windows differ.** The datasets cannot be added
+   into a single crime total or treated as successive stages of the same
+   incidents. Calls include officer-initiated activity, and Stops covers
+   only part of 2026.
+3. **Exposure measures are missing.** ZIP shares lack population and
+   opportunity denominators; stop-reason shares condition on being stopped;
+   collision counts lack traffic exposure. Each describes concentration in
+   records rather than a comparable measure of personal risk.
+4. **Uncertainty depends on assumptions.** Whole-day resampling for Calls
+   addresses within-day clustering but not all temporal dependence. Stops'
+   nominal chi-square inference relies on independence that may fail.
+   Crime and Collisions primarily use descriptive counts; sensitivity
+   checks assess specific choices, not every source of uncertainty.
+
+The checks differ in what they establish. Calls' broad composition pattern
+persists across source restrictions and definitions of night. Crime's
+later-period temporal conclusion changes with the window, while its
+leading ZIP set is less sensitive to excluding low-volume labels.
+Collision month rankings change after calendar adjustment. These checks
+identify which summaries are stable and which require qualification.
+
+# Conclusion
+
+The eight questions reveal distinct patterns in Berkeley's published
+police records. Calls concentrate in afternoon hours, while noise and
+alarms take larger shares at night. Selected crime cases have a lower
+monthly average in 2020–2021, but the later comparison depends on the
+years chosen. Three ZIP labels remain prominent for selected theft-related
+cases even as their shares change. Stop-reason composition differs across
+perceived race/ethnicity groups among recorded person-stop observations,
+and stops have their own hourly and weekday concentration. Collisions
+peak on Friday by total count, and the leading
+pooled month changes after accounting for calendar length.
+
+Together, these findings support a more specific account of recorded
+activity than a single citywide total would provide. Stronger claims would
+require documented reporting and classification histories, validated
+geographic units, exposure measures and a design appropriate for causal or
+population comparisons. Those additions would address limitations that
+more complex models alone cannot resolve.
+
+# Analysis Materials and Reproduction
+
+This narrative reads saved summary CSVs and references figures already
+produced by the modules. Collision values are taken from its committed
+report and figures. It does not download data, clean raw records, run
+bootstrap resampling or fit models. The linked module sources provide
+the detailed methods, computations and checks.
+
+| Module | Saved materials and methods |
+|---|---|
+| Calls for Service | [Module README](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/calls/README.md), [results](https://github.com/UCB-stat159-f26/final-project-team-17/tree/main/calls/results) |
+| Crime | [Module README](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/crime/README.md), [analysis notebooks](https://github.com/UCB-stat159-f26/final-project-team-17/tree/main/crime/analysis) |
+| Stops | [Preparation notebook](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/stops/notebooks/stop_data.ipynb), [processing functions](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/stops/src/stop_functions.py) |
+| Collisions | [Analysis notebook](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/collision/jiayi-analysis-notebook.qmd), [processing functions](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/collision/shared/collision_data_processing.R) |
+
+# References
+
+- Berkeley Police Department. [Calls for Service](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/cfs-stats). Module snapshot downloaded December 1, 2026.
+- Berkeley Police Department. [Berkeley PD Cases 2016 to Current](https://www.arcgis.com/home/item.html?id=2501f4e4924046afa2a2be6a685bc9b2). Module snapshot downloaded December 9, 2026; [source manifest](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/crime/data/source_manifest.json).
+- Berkeley Police Department. [Stop Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/stop-data). Repository snapshot dated December 10, 2026, covering records through May 26, 2026.
+- Berkeley Police Department. [Traffic Safety: Collision Data](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/pages/traffic-safety). Download date recorded in the module report: December 9, 2026.
+- City of Berkeley. [Data on Crime, Calls for Service, Stops, and Use of Force](https://berkeleyca.gov/safety-health/police/data-crime-calls-service-stops-and-use-force). Dataset context and limitations.
