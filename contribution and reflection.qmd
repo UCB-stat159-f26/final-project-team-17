@@ -39,6 +39,8 @@ I am also responsible for setting up Binder so readers can open and run our note
 
 ### Sheldon
 
+I was responsible for the Stop Data analysis. I chose the Stop Data (2024 – Current) dataset, and explored its structure. I wrote six documented functions for loading, cleaning, and summarizing the data, along with pytest tests for them, and two processing scripts that save intermediate results for the analysis notebooks. I then analyzed how stop reasons differ by perceived race (using a chi-square test and standardized residuals) and when stops happen by hour and day of week .
+
 I am also responsible for organizing the team’s analysis notebooks and main report into a Quarto website. My role includes setting up the site navigation so readers can move from the main findings to the supporting analyses, and publishing the website on GitHub Pages.
 
 ## Personal Reflections
@@ -78,3 +80,11 @@ If I continued this project, my next steps would focus on documenting the histor
 I learned that small data choices matter: leaving times in UTC would shift every hourly result, and percentages are fairer than counts because nights have fewer calls. The hardest part was merging four projects built with different tools into one website. Next time, I would agree on a shared folder layout in the first week and open pull requests earlier.
 
 ### Sheldon
+
+The main thing I learned in this project was how to use branches to collaborate. In the last project, my teammate and I didn't communicate well, so we never really used branches collaboratively. This time I learned the details of working on my own branch and merging into main through pull requests. One practical lesson was that it is much cleaner to keep all of my work inside one folder that represents my part of the project. Otherwise, the repository ends up messy, with several folders of the same name (like notebooks/ or data/) containing files from different team members.
+
+I also learned how much of data analysis happens before any statistics. The Stop Data had no single "reason for stop" column, and each row was a person rather than a stop, so I had to decide how to build the variables and what to count for each question before I could analyze anything.
+
+At first I wasn't sure how to organize the files for my part. I originally thought it would be better for the whole team to share one notebooks/ folder, one data/ folder, and so on. After seeing that each of my teammates had put their work into their own folder, I realized that this makes pull requests and merging much easier, because people are much less likely to edit the same files. For the analysis itself, it was confusing that the Transparency Hub has three different stop datasets covering different years, and the project prompt didn't say which one to use.
+
+In terms of what I would do differently, I would agree on the repository structure with my team at the very beginning. I ended up moving all my files into a stops/ folder after the merge to match everyone else's layout, which could have been avoided. I would also commit my changes before switching branches, check file names and paths before running code, and write the tests together with each function instead of afterward.
