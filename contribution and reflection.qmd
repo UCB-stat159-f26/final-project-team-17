@@ -21,7 +21,7 @@ jupyter:
 
 I was responsible for analyzing the Berkeley Police Department Collision Data. I focused on two research questions: how traffic collision counts vary by day of the week and how collision patterns change across months and years. I used R to clean the data, calculate collision counts, and create five visualizations using ggplot2. I also wrote four reusable functions for data cleaning and collision counting by weekday, month, and year. I created tests to verify their outputs and organized my analysis into a reproducible Quarto notebook. Finally, I documented my methods and findings in a Quarto research report.
 
-I updated environment.yml to include the R and Python packages used by our team and wrote the setup and testing instructions in the README. I updated the Makefile to run the function tests for all four analyses and verified that they passed in the shared environment. I also combined all team members' contributions, personal reflections, and AI documentation, and helped coordinate the integration of our work through GitHub.
+I updated environment.yml to include the R and Python packages used by our team and wrote the setup and testing instructions in the README. I updated the Makefile to run the function tests for all four analyses and verified that they passed in the shared environment. I also combined all team members' contributions, personal reflections, and AI documentation, and helped coordinate the integration of our work through GitHub. I also tested the complete project workflow from a fresh clone on DataHub and verified that all four modules passed their tests, all eleven report figures were regenerated, and all fifteen website pages rendered successfully.
 
 ### Yanghong Liu
 

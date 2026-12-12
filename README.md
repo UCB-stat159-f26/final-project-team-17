@@ -145,8 +145,10 @@ make all
 The generated website is stored in the `_site/` directory and can be
 viewed by opening `_site/index.html`.
 
-The Makefile runs the data processing and notebook workflows
-and renders the project website.
+The Makefile runs the data processing and analysis notebooks, regenerates
+all eleven main report figures, and renders the project website.
+
+The complete workflow was successfully tested from a fresh clone on DataHub.
 
 ## Project Website and Binder
 
