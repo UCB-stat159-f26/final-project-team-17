@@ -587,7 +587,7 @@ The figure script and its input list are documented in `report/README.md`.
 |---|---|
 | Calls for Service | [Module README](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/calls/README.md), [results](https://github.com/UCB-stat159-f26/final-project-team-17/tree/main/calls/results) |
 | Crime | [Module README](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/crime/README.md), [analysis notebooks](https://github.com/UCB-stat159-f26/final-project-team-17/tree/main/crime/analysis) |
-| Stops | [Preparation notebook](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/stops/notebooks/stop_data.ipynb), [processing functions](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/stops/src/stop_functions.py) |
+| Stops | [Data overview notebook](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/stops/notebooks/stop_data.ipynb), [processing functions](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/stops/src/stop_functions.py) |
 | Collisions | [Analysis notebook](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/collision/jiayi-analysis-notebook.qmd), [processing functions](https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/collision/shared/collision_data_processing.R) |
 
 # References

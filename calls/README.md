@@ -14,7 +14,7 @@ Research questions:
 | `R/` | Functions used by the notebooks: `calls.R` (analysis), `plotting.R` (figure style), `download.R` (data download) |
 | `tests/` | `testthat` tests for the functions in `R/` |
 | `data/raw/` | Snapshot of the BPD table, downloaded on December 1, 2026 |
-| `data/processed/` | Clean table written by `calls_01_clean.qmd` and read by the other two notebooks |
+| `data/processed/` | Clean table written by `calls_01_clean.qmd` and read by the other three notebooks |
 | `results/` | Result tables (CSV) written by the notebooks |
 | `figures/` | Figures (PNG) written by the notebooks |
 | `scripts/` | `download_calls.R`, to download a new snapshot (not needed to reproduce the report) |
