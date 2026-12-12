@@ -145,16 +145,18 @@ make all
 The generated website is stored in the `_site/` directory and can be
 viewed by opening `_site/index.html`.
 
-The complete automated workflow and website configuration are being
-finalized as the four analysis modules are integrated.
+The Makefile runs the data processing and analysis notebooks, regenerates
+all eleven main report figures, and renders the project website.
+
+The complete workflow was successfully tested from a fresh clone on DataHub.
 
 ## Project Website and Binder
 
-The final report and supporting analysis notebooks will be available
-through our Quarto website hosted on GitHub Pages.
+- [Project Website](https://ucb-stat159-f26.github.io/final-project-team-17/)
+- [Launch Binder](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-17/HEAD)
 
-A Binder link will also be provided to allow readers to access the
-computational environment and run the notebooks online.
+The project website is hosted on GitHub Pages. Binder allows readers
+to access the computational environment and reproduce our analyses.
 
 ## Author Contributions and Reflections
 

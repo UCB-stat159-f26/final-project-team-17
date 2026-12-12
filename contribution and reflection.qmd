@@ -21,7 +21,7 @@ jupyter:
 
 I was responsible for analyzing the Berkeley Police Department Collision Data. I focused on two research questions: how traffic collision counts vary by day of the week and how collision patterns change across months and years. I used R to clean the data, calculate collision counts, and create five visualizations using ggplot2. I also wrote four reusable functions for data cleaning and collision counting by weekday, month, and year. I created tests to verify their outputs and organized my analysis into a reproducible Quarto notebook. Finally, I documented my methods and findings in a Quarto research report.
 
-I updated environment.yml to include the R and Python packages used by our team and wrote the setup and testing instructions in the README. I also updated the Makefile so that make test runs both the calls for service R tests and the police stops Python tests. I verified that both passed in the shared environment. My remaining responsibilities include bringing everyone’s contributions and reflections into one notebook and testing the full project workflow after the team’s changes are merged.
+I updated environment.yml to include the R and Python packages used by our team and wrote the setup and testing instructions in the README. I updated the Makefile to run the function tests for all four analyses and verified that they passed in the shared environment. I also combined all team members' contributions, personal reflections, and AI documentation, and helped coordinate the integration of our work through GitHub. I also tested the complete project workflow from a fresh clone on DataHub and verified that all four modules passed their tests, all eleven report figures were regenerated, and all fifteen website pages rendered successfully.
 
 ### Yanghong Liu
 
@@ -35,9 +35,9 @@ In addition to the crime analysis, I am responsible for writing the team’s mai
 
 I chose the Calls for Service dataset and wrote two research questions about call volume by hour and how call types differ between day and night. I cleaned the data, built the analysis and robustness check notebooks in R and Quarto, and added helper functions and tests. 
 
-I am also responsible for setting up Binder so readers can open and run our notebooks in a browser. I am also responsible for cleaning up the repository before submission and adding the project’s licensing information to the LICENSE file.
+I set up Binder so readers can open and run our notebooks in a browser, cleaned up the repository, and added the project's licensing information to the LICENSE file.
 
-### Sheldon
+### Sheldon Yuan
 
 I was responsible for the Stop Data analysis. I chose the Stop Data (2024 – Current) dataset, and explored its structure. I wrote six documented functions for loading, cleaning, and summarizing the data, along with pytest tests for them, and two processing scripts that save intermediate results for the analysis notebooks. I then analyzed how stop reasons differ by perceived race (using a chi-square test and standardized residuals) and when stops happen by hour and day of week .
 
@@ -79,7 +79,7 @@ If I continued this project, my next steps would focus on documenting the histor
 
 I learned that small data choices matter: leaving times in UTC would shift every hourly result, and percentages are fairer than counts because nights have fewer calls. The hardest part was merging four projects built with different tools into one website. Next time, I would agree on a shared folder layout in the first week and open pull requests earlier.
 
-### Sheldon
+### Sheldon Yuan
 
 The main thing I learned in this project was how to use branches to collaborate. In the last project, my teammate and I didn't communicate well, so we never really used branches collaboratively. This time I learned the details of working on my own branch and merging into main through pull requests. One practical lesson was that it is much cleaner to keep all of my work inside one folder that represents my part of the project. Otherwise, the repository ends up messy, with several folders of the same name (like notebooks/ or data/) containing files from different team members.
 
