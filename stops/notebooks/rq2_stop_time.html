@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0b8b1b5b7c7264101cabbc81d2474f7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-2d6878a0cbbbb92baba035c51c0899be.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -346,8 +346,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Data: <em>Berkeley PD Stop Data (2024 - Current)</em>, Jan 2024 – May 2026, prepared by <code>scripts/process_rq2_data.py</code>. Counts are <strong>per stop</strong> (one row per <code>LEA_Record_ID</code>), so a stop involving 3 people counts once.</p>
-<div id="94f25e15-4961-47d6-974d-f565364c6c34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:35.811368Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:35.811154Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:37.664145Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:37.663054Z&quot;}}" data-execution_count="1">
+<p>Data: <em>Berkeley PD Stop Data (2024 - Current)</em>, January 1, 2024 – May 26, 2026, prepared by <code>scripts/process_rq2_data.py</code>. This module’s RQ2 corresponds to <strong>RQ6 in the main report</strong>. Counts are <strong>per stop</strong> (one row per <code>LEA_Record_ID</code>), so a stop involving 3 people counts once. The heatmap and marginal totals accumulate stops across the full study window; they are not per-calendar-day rates.</p>
+<div id="94f25e15-4961-47d6-974d-f565364c6c34" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:14.750675Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:14.750448Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:15.088572Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:15.088190Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -368,7 +368,7 @@ Date range: 2024-01-01 to 2026-05-26</code></pre>
 </div>
 <section id="stops-by-day-of-week-and-hour" class="level2">
 <h2 class="anchored" data-anchor-id="stops-by-day-of-week-and-hour">Stops by day of week and hour</h2>
-<div id="4036f5a4-eb4b-40e9-b026-aab6602aac05" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:37.666320Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:37.665989Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:38.228809Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:38.227901Z&quot;}}" data-execution_count="2">
+<div id="4036f5a4-eb4b-40e9-b026-aab6602aac05" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:15.089768Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:15.089694Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:15.263226Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:15.262885Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">4</span>))</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> ax.imshow(time_table, aspect<span class="op">=</span><span class="st">"auto"</span>, cmap<span class="op">=</span><span class="st">"viridis"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>ax.set_yticks(<span class="bu">range</span>(<span class="dv">7</span>))</span>
@@ -392,7 +392,7 @@ Date range: 2024-01-01 to 2026-05-26</code></pre>
 </section>
 <section id="totals-by-hour-and-by-day" class="level2">
 <h2 class="anchored" data-anchor-id="totals-by-hour-and-by-day">Totals by hour and by day</h2>
-<div id="0ab4a4e2-6a88-4da0-b029-d4fab257bd51" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:38.231780Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:38.231505Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:38.826666Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:38.825353Z&quot;}}" data-execution_count="3">
+<div id="0ab4a4e2-6a88-4da0-b029-d4fab257bd51" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:15.264389Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:15.264326Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:15.445647Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:15.445270Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>by_hour <span class="op">=</span> time_table.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>by_day <span class="op">=</span> time_table.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -417,7 +417,7 @@ Date range: 2024-01-01 to 2026-05-26</code></pre>
 </div>
 </div>
 </div>
-<div id="2b523684-e1fd-471e-b8fa-ee431e419137" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:38.828644Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:38.828447Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:38.842153Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:38.841224Z&quot;}}" data-execution_count="4">
+<div id="2b523684-e1fd-471e-b8fa-ee431e419137" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:15.446690Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:15.446621Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:15.450805Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:15.450385Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Busiest hour:"</span>, by_hour.idxmax(), <span class="st">"with"</span>, by_hour.<span class="bu">max</span>(), <span class="st">"stops"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Quietest hour:"</span>, by_hour.idxmin(), <span class="st">"with"</span>, by_hour.<span class="bu">min</span>(), <span class="st">"stops"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -490,8 +490,8 @@ Quietest hour: 5 with 68 stops</code></pre>
 </section>
 <section id="weekdays-vs.-weekends" class="level2">
 <h2 class="anchored" data-anchor-id="weekdays-vs.-weekends">Weekdays vs.&nbsp;weekends</h2>
-<p>The heatmap suggests different daily rhythms on weekdays and weekends. Each line is the average of the day rows in that group.|</p>
-<div id="92e1fba9-eb34-4ac5-8611-a9bfb3febd13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:38.844013Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:38.843837Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:39.231628Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:39.230521Z&quot;}}" data-execution_count="5">
+<p>The heatmap suggests different hourly patterns on weekdays and weekends. At each hour, the weekday line averages the five full-window counts for Monday–Friday, and the weekend line averages the two full-window counts for Saturday–Sunday. These are means of cumulative day-of-week counts, not average stops per calendar day: the calculation divides by five or two weekday labels, not by the number of observed calendar dates.</p>
+<div id="92e1fba9-eb34-4ac5-8611-a9bfb3febd13" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:15.451810Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:15.451751Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:15.581139Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:15.580763Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>weekday <span class="op">=</span> time_table.loc[[<span class="st">"Monday"</span>, <span class="st">"Tuesday"</span>, <span class="st">"Wednesday"</span>, <span class="st">"Thursday"</span>, <span class="st">"Friday"</span>]].mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>weekend <span class="op">=</span> time_table.loc[[<span class="st">"Saturday"</span>, <span class="st">"Sunday"</span>]].mean(axis<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -500,7 +500,7 @@ Quietest hour: 5 with 68 stops</code></pre>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>ax.plot(weekend.index, weekend.values, marker<span class="op">=</span><span class="st">"o"</span>, label<span class="op">=</span><span class="st">"Weekend (Sat–Sun)"</span>)</span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>ax.set_xticks(<span class="bu">range</span>(<span class="dv">24</span>))</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Hour of day"</span>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Stops (average over days in group)"</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Mean full-window count per day-of-week label"</span>)</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Hourly stop pattern: weekdays vs. weekends (BPD, 2024–2026)"</span>)</span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
@@ -517,7 +517,7 @@ Quietest hour: 5 with 68 stops</code></pre>
 </section>
 <section id="save-results-for-the-main-report" class="level2">
 <h2 class="anchored" data-anchor-id="save-results-for-the-main-report">Save results for the main report</h2>
-<div id="572c0b6b-9d3f-4064-9c90-ed4b486d7ff8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:39.233562Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:39.233376Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:39.266932Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:39.265750Z&quot;}}" data-execution_count="6">
+<div id="572c0b6b-9d3f-4064-9c90-ed4b486d7ff8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:15.582275Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:15.582216Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:15.588589Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:15.588174Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>hour_summary <span class="op">=</span> pd.DataFrame({<span class="st">"all_stops"</span>: by_hour,</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"weekday_avg"</span>: weekday.<span class="bu">round</span>(<span class="dv">1</span>),</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                             <span class="st">"weekend_avg"</span>: weekend.<span class="bu">round</span>(<span class="dv">1</span>)})</span>

@@ -50,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0b8b1b5b7c7264101cabbc81d2474f7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2d6878a0cbbbb92baba035c51c0899be.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -553,13 +553,13 @@ Figure&nbsp;4: Sensitivity to which baseline and later years are included.
 <section id="where-selected-theft-and-burglary-records-concentrate" class="level2">
 <h2 class="anchored" data-anchor-id="where-selected-theft-and-burglary-records-concentrate">Where selected theft and burglary records concentrate</h2>
 <p>The spatial analysis groups eight labels into vehicle break-ins, vehicle theft, building burglary and other theft. It retains the 15 reported ZIP labels observed in the main-window case dataset; 13 contain at least one case in the spatial subset. These categories cover 58,909 cases with usable ZIPs. A ZIP share is the fraction of those selected records, not an area density or a person’s probability of victimization.</p>
-<div id="fig-zips" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ZIP shares of selected theft, burglary and vehicle-theft cases in the three study periods.">
+<div id="fig-zips" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Mean selected theft, burglary and vehicle-theft cases per calendar month across reported ZIP labels in the three study periods.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-zips-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/zip_period.png" class="img-fluid figure-img" alt="ZIP shares of selected theft, burglary and vehicle-theft cases in the three study periods.">
+<img src="figures/zip_period.png" class="img-fluid figure-img" alt="Mean selected theft, burglary and vehicle-theft cases per calendar month across reported ZIP labels in the three study periods.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zips-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Distribution of selected spatial records across reported ZIP labels.
+Figure&nbsp;5: Mean selected cases per calendar month by reported ZIP label and period.
 </figcaption>
 </figure>
 </div>
@@ -648,7 +648,7 @@ Figure&nbsp;7: The fixed baseline top-three labels remain prominent, with changi
 <section id="reproducibility-and-contribution" class="level1">
 <h1>Reproducibility and contribution</h1>
 <p>The executable audit, temporal and spatial notebooks call documented functions in separate R scripts. The source snapshot is losslessly compressed and checksum-verified; intermediate cases, summary CSVs and figures are regenerated in dependency order. This narrative only reads saved summaries and figures. From the repository root, <code>make -C crime all</code> runs the module tests and renders the three analysis notebooks followed by this report and the contribution/reflection page. The module README documents the environment, alternative analysis-only command and output locations.</p>
-<p>The member contribution and personal reflection are available in <a href="author_contribution_and_reflection.html">Yanghong Liu: Contribution and reflection</a>.</p>
+<p>The member contribution and personal reflection are available in <a href="https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/crime/author_contribution_and_reflection.qmd">Yanghong Liu: Contribution and reflection</a>.</p>
 <p>I used Codex to discuss our project plan and improve our approach based on those discussions. Codex also helped write and debug the data-cleaning and analysis code. I used it to write tests and interpret the results of the checks.</p>
 </section>
 <section id="references" class="level1">

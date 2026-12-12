@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0b8b1b5b7c7264101cabbc81d2474f7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-2d6878a0cbbbb92baba035c51c0899be.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -283,14 +283,14 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#jiayi-wu" id="toc-jiayi-wu" class="nav-link" data-scroll-target="#jiayi-wu">Jiayi Wu</a></li>
   <li><a href="#yanghong-liu" id="toc-yanghong-liu" class="nav-link" data-scroll-target="#yanghong-liu">Yanghong Liu</a></li>
   <li><a href="#xiaoyang-yan" id="toc-xiaoyang-yan" class="nav-link" data-scroll-target="#xiaoyang-yan">Xiaoyang Yan</a></li>
-  <li><a href="#sheldon" id="toc-sheldon" class="nav-link" data-scroll-target="#sheldon">Sheldon</a></li>
+  <li><a href="#sheldon-yuan" id="toc-sheldon-yuan" class="nav-link" data-scroll-target="#sheldon-yuan">Sheldon Yuan</a></li>
   </ul></li>
   <li><a href="#personal-reflections" id="toc-personal-reflections" class="nav-link" data-scroll-target="#personal-reflections">Personal Reflections</a>
   <ul class="collapse">
   <li><a href="#jiayi-wu-1" id="toc-jiayi-wu-1" class="nav-link" data-scroll-target="#jiayi-wu-1">Jiayi Wu</a></li>
   <li><a href="#yanghong-liu-1" id="toc-yanghong-liu-1" class="nav-link" data-scroll-target="#yanghong-liu-1">Yanghong Liu</a></li>
   <li><a href="#xiaoyang-yan-1" id="toc-xiaoyang-yan-1" class="nav-link" data-scroll-target="#xiaoyang-yan-1">Xiaoyang Yan</a></li>
-  <li><a href="#sheldon-1" id="toc-sheldon-1" class="nav-link" data-scroll-target="#sheldon-1">Sheldon</a></li>
+  <li><a href="#sheldon-yuan-1" id="toc-sheldon-yuan-1" class="nav-link" data-scroll-target="#sheldon-yuan-1">Sheldon Yuan</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/contribution and reflection.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
@@ -322,7 +322,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="jiayi-wu" class="level3">
 <h3 class="anchored" data-anchor-id="jiayi-wu">Jiayi Wu</h3>
 <p>I was responsible for analyzing the Berkeley Police Department Collision Data. I focused on two research questions: how traffic collision counts vary by day of the week and how collision patterns change across months and years. I used R to clean the data, calculate collision counts, and create five visualizations using ggplot2. I also wrote four reusable functions for data cleaning and collision counting by weekday, month, and year. I created tests to verify their outputs and organized my analysis into a reproducible Quarto notebook. Finally, I documented my methods and findings in a Quarto research report.</p>
-<p>I updated environment.yml to include the R and Python packages used by our team and wrote the setup and testing instructions in the README. I also updated the Makefile so that make test runs both the calls for service R tests and the police stops Python tests. I verified that both passed in the shared environment. My remaining responsibilities include bringing everyone’s contributions and reflections into one notebook and testing the full project workflow after the team’s changes are merged.</p>
+<p>I updated environment.yml to include the R and Python packages used by our team and wrote the setup and testing instructions in the README. I updated the Makefile to run the function tests for all four analyses and verified that they passed in the shared environment. I also combined all team members’ contributions, personal reflections, and AI documentation, and helped coordinate the integration of our work through GitHub. I also tested the complete project workflow from a fresh clone on DataHub and verified that all four modules passed their tests, all eleven report figures were regenerated, and all fifteen website pages rendered successfully.</p>
 </section>
 <section id="yanghong-liu" class="level3">
 <h3 class="anchored" data-anchor-id="yanghong-liu">Yanghong Liu</h3>
@@ -332,10 +332,10 @@ ul.task-list li input[type="checkbox"] {
 <section id="xiaoyang-yan" class="level3">
 <h3 class="anchored" data-anchor-id="xiaoyang-yan">Xiaoyang Yan</h3>
 <p>I chose the Calls for Service dataset and wrote two research questions about call volume by hour and how call types differ between day and night. I cleaned the data, built the analysis and robustness check notebooks in R and Quarto, and added helper functions and tests.</p>
-<p>I am also responsible for setting up Binder so readers can open and run our notebooks in a browser. I am also responsible for cleaning up the repository before submission and adding the project’s licensing information to the LICENSE file.</p>
+<p>I set up Binder so readers can open and run our notebooks in a browser, cleaned up the repository, and added the project’s licensing information to the LICENSE file.</p>
 </section>
-<section id="sheldon" class="level3">
-<h3 class="anchored" data-anchor-id="sheldon">Sheldon</h3>
+<section id="sheldon-yuan" class="level3">
+<h3 class="anchored" data-anchor-id="sheldon-yuan">Sheldon Yuan</h3>
 <p>I was responsible for the Stop Data analysis. I chose the Stop Data (2024 – Current) dataset, and explored its structure. I wrote six documented functions for loading, cleaning, and summarizing the data, along with pytest tests for them, and two processing scripts that save intermediate results for the analysis notebooks. I then analyzed how stop reasons differ by perceived race (using a chi-square test and standardized residuals) and when stops happen by hour and day of week .</p>
 <p>I am also responsible for organizing the team’s analysis notebooks and main report into a Quarto website. My role includes setting up the site navigation so readers can move from the main findings to the supporting analyses, and publishing the website on GitHub Pages.</p>
 </section>
@@ -364,8 +364,8 @@ ul.task-list li input[type="checkbox"] {
 <h3 class="anchored" data-anchor-id="xiaoyang-yan-1">Xiaoyang Yan</h3>
 <p>I learned that small data choices matter: leaving times in UTC would shift every hourly result, and percentages are fairer than counts because nights have fewer calls. The hardest part was merging four projects built with different tools into one website. Next time, I would agree on a shared folder layout in the first week and open pull requests earlier.</p>
 </section>
-<section id="sheldon-1" class="level3">
-<h3 class="anchored" data-anchor-id="sheldon-1">Sheldon</h3>
+<section id="sheldon-yuan-1" class="level3">
+<h3 class="anchored" data-anchor-id="sheldon-yuan-1">Sheldon Yuan</h3>
 <p>The main thing I learned in this project was how to use branches to collaborate. In the last project, my teammate and I didn’t communicate well, so we never really used branches collaboratively. This time I learned the details of working on my own branch and merging into main through pull requests. One practical lesson was that it is much cleaner to keep all of my work inside one folder that represents my part of the project. Otherwise, the repository ends up messy, with several folders of the same name (like notebooks/ or data/) containing files from different team members.</p>
 <p>I also learned how much of data analysis happens before any statistics. The Stop Data had no single “reason for stop” column, and each row was a person rather than a stop, so I had to decide how to build the variables and what to count for each question before I could analyze anything.</p>
 <p>At first I wasn’t sure how to organize the files for my part. I originally thought it would be better for the whole team to share one notebooks/ folder, one data/ folder, and so on. After seeing that each of my teammates had put their work into their own folder, I realized that this makes pull requests and merging much easier, because people are much less likely to edit the same files. For the analysis itself, it was confusing that the Transparency Hub has three different stop datasets covering different years, and the project prompt didn’t say which one to use.</p>

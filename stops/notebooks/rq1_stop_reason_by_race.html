@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0b8b1b5b7c7264101cabbc81d2474f7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-2d6878a0cbbbb92baba035c51c0899be.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -347,8 +347,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Data: <em>Berkeley PD Stop Data (2024 - Current)</em>, Jan 2024 – May 2026, prepared by <code>scripts/process_rq1_data.py</code>. Counts are <strong>per person stopped</strong>, since perceived race is recorded for each person. Race groups with fewer than 200 people (Multiracial, Pacific Islander, Native American) are combined into “Other”.</p>
-<div id="fa59f39c-854c-4103-944c-beeba52f0ec8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:25.056918Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:25.056458Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:30.640333Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:30.639460Z&quot;}}" data-execution_count="1">
+<p>Data: <em>Berkeley PD Stop Data (2024 - Current)</em>, January 1, 2024 – May 26, 2026, prepared by <code>scripts/process_rq1_data.py</code>. This module’s RQ1 corresponds to <strong>RQ5 in the main report</strong>. Counts are <strong>person-stop observations</strong>, since perceived race is recorded for each person at each stop. The 10,931 observations do not necessarily represent 10,931 distinct people; a person may appear in more than one stop. Race groups with fewer than 200 person-stop observations (Multiracial, Pacific Islander, Native American) are combined into “Other”. Each percentage uses that group’s recorded person-stop observations as its denominator, not its population or exposure to police.</p>
+<div id="fa59f39c-854c-4103-944c-beeba52f0ec8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:12.697707Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:12.697468Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:13.768954Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:13.768420Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -364,7 +364,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="counts-and-percentages" class="level2">
 <h2 class="anchored" data-anchor-id="counts-and-percentages">Counts and percentages</h2>
-<div id="52575358-f6fe-490d-be54-c94f40d6852f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:30.642352Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:30.642154Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:30.659951Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:30.659106Z&quot;}}" data-execution_count="2">
+<div id="52575358-f6fe-490d-be54-c94f40d6852f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:13.770117Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:13.770050Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:13.774181Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:13.773843Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>counts</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div>
@@ -436,7 +436,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="782c71df-685d-414c-b5f7-fcee9244049e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:30.662304Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:30.662057Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:30.668484Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:30.667740Z&quot;}}" data-execution_count="3">
+<div id="782c71df-685d-414c-b5f7-fcee9244049e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:13.775054Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:13.774985Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:13.778017Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:13.777712Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>(props <span class="op">*</span> <span class="dv">100</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
@@ -511,9 +511,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="make-bar-chart" class="level2">
 <h2 class="anchored" data-anchor-id="make-bar-chart">Make bar chart</h2>
-<div id="be545864-9146-4059-9033-660197430cc7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:30.670402Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:30.670212Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:31.096976Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:31.096092Z&quot;}}" data-execution_count="4">
+<div id="be545864-9146-4059-9033-660197430cc7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:13.778986Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:13.778928Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:13.937124Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:13.936630Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> props.plot(kind<span class="op">=</span><span class="st">"barh"</span>, stacked<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>), colormap<span class="op">=</span><span class="st">"tab20c"</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Share of people stopped"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Share of person-stop observations within group"</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Perceived race/ethnicity"</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Reason for stop by perceived race/ethnicity (BPD, 2024–2026)"</span>)</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">"Stop reason"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">1.02</span>, <span class="dv">1</span>), loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
@@ -531,9 +531,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="chi-square-test-of-independence" class="level2">
 <h2 class="anchored" data-anchor-id="chi-square-test-of-independence">Chi-square test of independence</h2>
-<p>H0: stop reason is independent of perceived race/ethnicity.</p>
-<p>With ~11,000 people almost any difference is “significant”, so the p-value alone doesn’t say how <em>big</em> the differences are. We use the percentages above and the standardized residuals below for that, and check that every expected count is at least 5.</p>
-<div id="7a860e3f-eb1b-4a20-b5cd-34180c7db2a9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:31.098983Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:31.098797Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:31.103381Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:31.102710Z&quot;}}" data-execution_count="5">
+<p>H0: recorded stop reason is independent of perceived race/ethnicity among the person-stop observations in this dataset.</p>
+<p>The chi-square reference distribution assumes independent observations. People within the same stop may have related observations, and a person may appear in multiple stops. These administrative records are not a random sample of Berkeley residents, so the nominal p-value is exploratory evidence of association within the records, not a population stop-risk estimate or proof of causation or discriminatory treatment.</p>
+<p>With about 11,000 person-stop observations, a large sample can make small differences statistically significant. The p-value alone does not describe the size of the differences; we use the conditional percentages above and standardized residuals below, and check that every expected count is at least 5.</p>
+<div id="7a860e3f-eb1b-4a20-b5cd-34180c7db2a9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:13.938157Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:13.938087Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:13.940757Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:13.940394Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>chi2, p, dof, expected <span class="op">=</span> chi2_contingency(counts)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> counts.values.<span class="bu">sum</span>()</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -547,8 +548,8 @@ Smallest expected count = 7.6</code></pre>
 </section>
 <section id="standardized-residuals" class="level2">
 <h2 class="anchored" data-anchor-id="standardized-residuals">Standardized residuals</h2>
-<p>(observed − expected) / √expected. Positive = more stops of that reason than independence predicts; |residual| &gt; 2 is notable.</p>
-<div id="5fec706f-e822-4393-98a9-e4181c0687e3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:31.105448Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:31.105238Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:31.112316Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:31.111536Z&quot;}}" data-execution_count="6">
+<p>(observed − expected) / √expected. Positive values indicate more person-stop observations of that reason than independence predicts. Values with |residual| &gt; 2 are descriptive flags, not separate confirmatory tests.</p>
+<div id="5fec706f-e822-4393-98a9-e4181c0687e3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:13.941702Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:13.941646Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:13.944966Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:13.944603Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>residuals <span class="op">=</span> (counts <span class="op">-</span> expected) <span class="op">/</span> np.sqrt(expected)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>residuals.<span class="bu">round</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
@@ -621,7 +622,7 @@ Smallest expected count = 7.6</code></pre>
 </div>
 </div>
 </div>
-<div id="0925bd6d-c0a2-4d9c-ae01-b4f042572f15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:31.114016Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:31.113854Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:31.547068Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:31.546166Z&quot;}}" data-execution_count="7">
+<div id="0925bd6d-c0a2-4d9c-ae01-b4f042572f15" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:13.945856Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:13.945801Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:14.103461Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:14.103117Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">4.5</span>))</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>lim <span class="op">=</span> np.<span class="bu">abs</span>(residuals.values).<span class="bu">max</span>()</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> ax.imshow(residuals, cmap<span class="op">=</span><span class="st">"RdBu_r"</span>, vmin<span class="op">=-</span>lim, vmax<span class="op">=</span>lim, aspect<span class="op">=</span><span class="st">"auto"</span>)</span>
@@ -651,7 +652,7 @@ Smallest expected count = 7.6</code></pre>
 </section>
 <section id="save-results-for-the-report" class="level2">
 <h2 class="anchored" data-anchor-id="save-results-for-the-report">Save results for the report</h2>
-<div id="30c81217-0786-415d-a995-bbedffadb9ac" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-11T20:42:31.549005Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T20:42:31.548791Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T20:42:31.582358Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T20:42:31.581620Z&quot;}}" data-execution_count="8">
+<div id="30c81217-0786-415d-a995-bbedffadb9ac" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T02:02:14.104819Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T02:02:14.104743Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T02:02:14.108508Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T02:02:14.108140Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>residuals.to_csv(<span class="st">"../data/processed/rq1_std_residuals.csv"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>test_results <span class="op">=</span> pd.DataFrame({</span>

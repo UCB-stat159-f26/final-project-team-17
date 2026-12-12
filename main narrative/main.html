@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0b8b1b5b7c7264101cabbc81d2474f7a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2d6878a0cbbbb92baba035c51c0899be.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -279,11 +279,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#research-question-7-research-question-8" id="toc-research-question-7-research-question-8" class="nav-link active" data-scroll-target="#research-question-7-research-question-8">Research Question 7 &amp; Research Question 8</a></li>
+  <li><a href="#research-question-5-research-question-6" id="toc-research-question-5-research-question-6" class="nav-link active" data-scroll-target="#research-question-5-research-question-6">Research Question 5 &amp; Research Question 6</a></li>
   <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#the-data-and-how-it-was-collected" id="toc-the-data-and-how-it-was-collected" class="nav-link" data-scroll-target="#the-data-and-how-it-was-collected">The data and how it was collected</a></li>
-  <li><a href="#rq7-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped" id="toc-rq7-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped" class="nav-link" data-scroll-target="#rq7-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped">RQ7: How do stop reasons differ by the perceived race or ethnicity of the person stopped?</a></li>
-  <li><a href="#rq8-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen" id="toc-rq8-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen" class="nav-link" data-scroll-target="#rq8-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen">RQ8: At what times of day and days of the week do most stops happen?</a></li>
+  <li><a href="#rq5-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped" id="toc-rq5-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped" class="nav-link" data-scroll-target="#rq5-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped">RQ5: How do stop reasons differ by the perceived race or ethnicity of the person stopped?</a></li>
+  <li><a href="#rq6-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen" id="toc-rq6-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen" class="nav-link" data-scroll-target="#rq6-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen">RQ6: At what times of day and days of the week do most stops happen?</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/UCB-stat159-f26/final-project-team-17/blob/main/main narrative/main.ipynb" class="toc-action"><i class="bi bi-github"></i>View source</a></li></ul></div></nav>
     </div>
@@ -309,30 +309,31 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="research-question-7-research-question-8" class="level2">
-<h2 class="anchored" data-anchor-id="research-question-7-research-question-8">Research Question 7 &amp; Research Question 8</h2>
+<section id="research-question-5-research-question-6" class="level2">
+<h2 class="anchored" data-anchor-id="research-question-5-research-question-6">Research Question 5 &amp; Research Question 6</h2>
 </section>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>This section analyzes the Berkeley Police Department’s <strong>Stop Data (2024 – Current)</strong> from the BPD Transparency Hub. It covers <strong>10,931 people</strong> involved in <strong>10,650 stops</strong> between January 1, 2024 and May 26, 2026. We ask two main research questions:</p>
+<p>This section analyzes the Berkeley Police Department’s <strong>Stop Data (2024 – Current)</strong> from the BPD Transparency Hub. It covers <strong>10,931 person-stop observations</strong> from <strong>10,650 stops</strong> between January 1, 2024 and May 26, 2026. These are not necessarily 10,931 distinct people: the same person may appear in more than one stop. We ask two main research questions:</p>
 <ul>
-<li><strong>RQ1:</strong> How do the reasons for a stop differ by the perceived race or ethnicity of the person stopped?</li>
-<li><strong>RQ2:</strong> At what times of day and on which days of the week do most stops happen?</li>
+<li><strong>RQ5:</strong> How do the reasons for a stop differ by the perceived race or ethnicity of the person stopped?</li>
+<li><strong>RQ6:</strong> At what times of day and on which days of the week do most stops happen?</li>
 </ul>
+<p>These are labelled RQ1 and RQ2, respectively, within the Stops module’s analysis notebooks.</p>
 </section>
 <section id="the-data-and-how-it-was-collected" class="level2">
 <h2 class="anchored" data-anchor-id="the-data-and-how-it-was-collected">The data and how it was collected</h2>
 <ol type="1">
-<li><strong>Rows are people, not stops.</strong> A stop with three people produces three rows sharing one <code>LEA_Record_ID</code>. We count <strong>people</strong> for RQ1, because race is recorded per person, and <strong>stops</strong> for RQ2, because a stop happens at one time no matter how many people are involved (<code>one_row_per_stop()</code>).</li>
+<li><strong>Rows are person-stop observations.</strong> A stop with three people produces three rows sharing one <code>LEA_Record_ID</code>. We count <strong>person-stop observations</strong> for RQ5, because perceived race is recorded for each person at a stop, and <strong>stops</strong> for RQ6, because a stop happens at one time no matter how many people are involved (<code>one_row_per_stop()</code>).</li>
 <li><strong>Race is perceived, not self-reported.</strong> <code>PerceivedEthnicity</code> is the officer’s perception of the person, which is the relevant quantity when studying officer decisions but may differ from how people identify themselves.</li>
-<li><strong>There is no single “reason for stop” column.</strong> The reason is spread across three fields, and each person has at most one of them filled in. We combine them into one variable (<code>derive_stop_reason()</code>):</li>
+<li><strong>There is no single “reason for stop” column.</strong> The reason is spread across three fields, and each person-stop observation in this snapshot has at most one of them filled in. We combine them into one variable (<code>derive_stop_reason()</code>):</li>
 </ol>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Field filled in</th>
 <th>Stop reason</th>
-<th>People</th>
+<th>Person-stop observations</th>
 </tr>
 </thead>
 <tbody>
@@ -360,13 +361,13 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p>The “Other / not recorded” group is mostly pedestrian stops ending in warrant arrests or psychiatric holds, so it likely covers reasons such as known warrants, probation/parole checks, or welfare-related contacts.</p>
 </section>
-<section id="rq7-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped" class="level2">
-<h2 class="anchored" data-anchor-id="rq7-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped">RQ7: How do stop reasons differ by the perceived race or ethnicity of the person stopped?</h2>
-<p>Groups with fewer than 200 people (Multiracial, Pacific Islander, Native American; 241 people in total) are combined into “Other” so that every cell of the table is large enough for a chi-square test.</p>
+<section id="rq5-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped" class="level2">
+<h2 class="anchored" data-anchor-id="rq5-how-do-stop-reasons-differ-by-the-perceived-race-or-ethnicity-of-the-person-stopped">RQ5: How do stop reasons differ by the perceived race or ethnicity of the person stopped?</h2>
+<p>Groups with fewer than 200 person-stop observations (Multiracial, Pacific Islander, Native American; 241 observations in total) are combined into “Other” to reduce sparse cells in the chi-square comparison. The expected-count check is reported in the analysis notebook.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../stops/figures/rq1_reason_by_race.png" class="img-fluid figure-img"></p>
-<figcaption>Share of each stop reason within each perceived race/ethnicity group.</figcaption>
+<figcaption>Share of each stop reason within each perceived race/ethnicity group’s recorded person-stop observations.</figcaption>
 </figure>
 </div>
 <table class="caption-top table">
@@ -431,34 +432,34 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>The mix of stop reasons differs clearly across groups. Almost nine in ten Asian and Middle Eastern/South Asian people stopped were stopped for a traffic violation. For Black people stopped, about half of stops were for traffic violations and about one in three was based on <strong>reasonable suspicion</strong>, roughly five times the rate for Asian or Middle Eastern/South Asian people.</p>
-<p>A <strong>chi-square test of independence</strong> rejects the hypothesis that stop reason and perceived race are independent (χ² = 807.6, df = 15, p &lt; 0.001). With almost 11,000 people, even small differences would be significant, so the size of the differences is better judged from the percentages above and the standardized residuals below, which show which cells are higher (red) or lower (blue) than independence would predict. Values beyond ±2 are notable.</p>
+<p>The mix of recorded stop reasons differs clearly across groups. Almost nine in ten person-stop observations labelled Asian or Middle Eastern/South Asian have traffic violation as the recorded reason. Among observations labelled Black/African American, about half have traffic violation as the reason and about one in three has <strong>reasonable suspicion</strong>, roughly five times the corresponding share among observations labelled Asian or Middle Eastern/South Asian. These percentages are conditional on appearing in the stop records; they are not population stop rates.</p>
+<p>Under the usual independence assumptions, a <strong>chi-square test of independence</strong> rejects the hypothesis that recorded stop reason and perceived race are independent (χ² = 807.6, df = 15, nominal p &lt; 0.001). However, people within the same stop may have related observations, and the same person may appear in multiple stops. These administrative records are not a random sample of Berkeley residents. We therefore treat the p-value as exploratory evidence of association within the records, not as proof of causation or discriminatory treatment. With almost 11,000 person-stop observations, a large sample can make small differences statistically significant, so the percentages above are more useful for judging the size of the differences. The standardized residuals below show which cells are higher (red) or lower (blue) than independence would predict; values beyond ±2 are descriptive flags, not separate confirmatory tests.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../stops/figures/rq1_residuals.png" class="img-fluid figure-img"></p>
-<figcaption>Standardized residuals from the chi-square test.</figcaption>
+<figcaption>Standardized residuals for person-stop observation counts in the chi-square comparison.</figcaption>
 </figure>
 </div>
 <ul>
-<li><strong>Black/African American:</strong> far more reasonable-suspicion stops than expected (+13.3), more probable-cause (+5.5) and other stops (+4.8), and fewer traffic stops (−10.4).</li>
-<li><strong>Asian and Middle Eastern/South Asian:</strong> the opposite pattern — more traffic stops (+7.5 and +7.3) and far fewer reasonable-suspicion stops (−9.6 and −9.8).</li>
-<li><strong>Hispanic/Latine:</strong> more traffic stops (+5.6), fewer suspicion-based and other stops.</li>
-<li><strong>White:</strong> close to expected, except more “Other / not recorded” stops (+3.5).</li>
+<li><strong>Black/African American:</strong> far more reasonable-suspicion observations than expected (+13.3), more probable-cause (+5.5) and other observations (+4.8), and fewer traffic-violation observations (−10.4).</li>
+<li><strong>Asian and Middle Eastern/South Asian:</strong> the opposite pattern — more traffic-violation observations (+7.5 and +7.3) and far fewer reasonable-suspicion observations (−9.6 and −9.8).</li>
+<li><strong>Hispanic/Latine:</strong> more traffic-violation observations (+5.6), fewer suspicion-based and other observations.</li>
+<li><strong>White:</strong> close to expected, except more “Other / not recorded” observations (+3.5).</li>
 </ul>
 </section>
-<section id="rq8-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen" class="level2">
-<h2 class="anchored" data-anchor-id="rq8-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen">RQ8: At what times of day and days of the week do most stops happen?</h2>
-<p>Each stop is counted once (10,650 stops). Stop times are assumed to be in local Pacific time.</p>
+<section id="rq6-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen" class="level2">
+<h2 class="anchored" data-anchor-id="rq6-at-what-times-of-day-and-days-of-the-week-do-most-stops-happen">RQ6: At what times of day and days of the week do most stops happen?</h2>
+<p>Each stop is counted once (10,650 stops). Stop times are assumed to be in local Pacific time. The heatmap and marginal totals count stops across the full study window, not per calendar day.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../stops/figures/rq2_stops_heatmap.png" class="img-fluid figure-img"></p>
-<figcaption>Number of stops by day of week and hour of day.</figcaption>
+<figcaption>Total stops across the study window by day of week and hour of day.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../stops/figures/rq2_stops_by_hour_and_day.png" class="img-fluid figure-img"></p>
-<figcaption>Total stops by hour of day (left) and by day of week (right).</figcaption>
+<figcaption>Full-window total stops by hour of day (left) and by day of week (right).</figcaption>
 </figure>
 </div>
 <table class="caption-top table">
@@ -508,19 +509,19 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <ul>
-<li><strong>Time of day:</strong> stops are rare in the early morning, with the fewest at 5 a.m. (68 stops), and rise sharply from 7 a.m. The busiest hour is 1 p.m. (694 stops), and activity stays high into the late evening (about 550–600 stops per hour from 9 p.m. to midnight).</li>
+<li><strong>Time of day:</strong> stops are rare in the early morning, with the fewest at 5 a.m. (68 stops), and rise sharply from 7 a.m. The busiest hour is 1 p.m. (694 stops), and activity stays high into the late evening (about 550–600 stops in each hourly bin from 9 p.m. until midnight, accumulated across the full window).</li>
 <li><strong>Day of week:</strong> Tuesday through Thursday are the busiest days, led by Wednesday (18.0% of stops). Weekends are the quietest, with Sunday lowest (10.1%).</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../stops/figures/rq2_weekday_vs_weekend.png" class="img-fluid figure-img"></p>
-<figcaption>Average stops per hour on weekdays vs.&nbsp;weekends.</figcaption>
+<figcaption>Hourly cumulative stop counts averaged across the five weekday labels or two weekend labels; these are not per-calendar-day rates.</figcaption>
 </figure>
 </div>
-<p>Weekdays and weekends follow different daily rhythms:</p>
+<p>Weekdays and weekends follow different hourly patterns. At each hour, the weekday line averages the five full-window Monday–Friday counts, and the weekend line averages the two full-window Saturday–Sunday counts. These means compare cumulative day-of-week counts, not stops per calendar day.</p>
 <ul>
 <li><strong>Weekdays</strong> have peaks at 8–9 a.m., around 1 p.m., and at 5 p.m., matching commute and daytime hours.</li>
-<li><strong>Weekends</strong> stay low through the morning and midday, then rise in the evening; from 7 p.m. onward weekend activity matches or exceeds weekdays, and between midnight and 3 a.m. weekend nights have clearly more stops (about 70 vs.&nbsp;46 stops at midnight).</li>
+<li><strong>Weekends</strong> stay low through the morning and midday, then rise in the evening. The weekend mean is higher at 7–8 p.m.; at 9–11 p.m. it is close to, but slightly below, the weekday mean. Between midnight and 3 a.m. the weekend mean is higher. At midnight the means are about 70 vs.&nbsp;46, respectively, using the cumulative weekday-label averages described above, not calendar-day rates.</li>
 </ul>
 
 
