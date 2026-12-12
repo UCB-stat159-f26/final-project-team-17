@@ -44,7 +44,7 @@ The following summarize my original prompts in English.
 4. Improve readability and organization. Use examples of concise, readable code to guide revisions while preserving accuracy. Organize my files in one folder and use brief, descriptive commit messages when committing changes.
 
 
-Sheldon Yuan — Stop Data (RQ7 and RQ8)
+Sheldon Yuan — Stop Data (RQ5 and RQ6)
 Tools used: Claude Sonnet 5
 
 Prompts and output include:
